@@ -13,7 +13,7 @@ import {
   FormsModule
 } from '@angular/forms';
 
-
+import { environment } from '../../../environments/environment';
 interface EventPackage {
   _id: string;
   name: string;
@@ -45,8 +45,7 @@ interface ApiResponse<T> {
 })
 export class PackageAdmin implements OnInit {
 
-  private apiUrl =
-    'http://localhost:5000/api/packages';
+  private apiUrl = `${environment.apiUrl}/packages`;
 
 
   packages: EventPackage[] = [];

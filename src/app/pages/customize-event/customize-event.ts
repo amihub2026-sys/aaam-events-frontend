@@ -16,7 +16,7 @@ import {
   EVENTS
 } from '../../core/data/events.data';
 
-
+import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-customize-event',
   standalone: true,
@@ -78,8 +78,7 @@ export class CustomizeEvent {
   ];
 
 
-  private apiUrl =
-    'http://localhost:5000/api/customize';
+  private apiUrl = `${environment.apiUrl}/customize`;
 
 
   constructor(

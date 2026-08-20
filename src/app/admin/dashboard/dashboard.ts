@@ -24,7 +24,7 @@ import {
 import {
   EnquiryService
 } from '../../core/services/enquiry.service';
-
+import { environment } from '../../../environments/environment';
 
 interface SimpleApiResponse<T> {
   success: boolean;
@@ -107,7 +107,7 @@ export class Dashboard implements OnInit {
         this.http.get<
           SimpleApiResponse<any[]>
         >(
-          'http://localhost:5000/api/packages/admin',
+          `${environment.apiUrl}/packages/admin`,
           {
             headers
           }
@@ -117,7 +117,7 @@ export class Dashboard implements OnInit {
         this.http.get<
           SimpleApiResponse<any[]>
         >(
-          'http://localhost:5000/api/testimonials/admin',
+          `${environment.apiUrl}/testimonials/admin`,
           {
             headers
           }

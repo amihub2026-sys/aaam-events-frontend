@@ -13,7 +13,7 @@ import {
 import {
   FormsModule
 } from '@angular/forms';
-
+import { environment } from '../../../environments/environment';
 
 interface Testimonial {
   _id: string;
@@ -49,8 +49,7 @@ interface ApiResponse<T> {
 export class TestimonialAdmin implements OnInit {
 
   private apiUrl =
-    'http://localhost:5000/api/testimonials';
-
+  `${environment.apiUrl}/testimonials`;
 
   testimonials: Testimonial[] = [];
 

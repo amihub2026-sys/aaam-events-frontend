@@ -16,6 +16,10 @@ import {
   GalleryPhoto
 } from '../models/site.models';
 
+import {
+  environment
+} from '../../../environments/environment';
+
 
 interface ApiResponse<T> {
   success: boolean;
@@ -30,7 +34,7 @@ interface ApiResponse<T> {
 export class GalleryStoreService {
 
   private apiUrl =
-    'http://localhost:5000/api/gallery';
+    `${environment.apiUrl}/gallery`;
 
   private subject =
     new BehaviorSubject<GalleryPhoto[]>([]);
@@ -43,10 +47,6 @@ export class GalleryStoreService {
     private http: HttpClient
   ) {}
 
-
-  /* =========================================
-     PUBLIC GALLERY
-  ========================================= */
 
   loadPublicGallery(
     section?: 'HOME' | 'ABOUT' | 'EVENT',
@@ -78,17 +78,18 @@ export class GalleryStoreService {
       )
       .pipe(
         tap(response => {
+
           if (response.success) {
-            this.subject.next(response.data);
+            this.subject.next(
+              response.data
+            );
           }
+
         })
       );
+
   }
 
-
-  /* =========================================
-     ADMIN GALLERY
-  ========================================= */
 
   loadAdminGallery(
     section?: 'HOME' | 'ABOUT' | 'EVENT',
@@ -114,27 +115,28 @@ export class GalleryStoreService {
         ? `?${params.join('&')}`
         : '';
 
-    return this.http.get<
-      ApiResponse<GalleryPhoto[]>
-    >(
-      `${this.apiUrl}/admin${query}`,
-      {
-        headers: this.getAuthHeaders()
-      }
-    )
-    .pipe(
-      tap(response => {
-        if (response.success) {
-          this.subject.next(response.data);
+    return this.http
+      .get<ApiResponse<GalleryPhoto[]>>(
+        `${this.apiUrl}/admin${query}`,
+        {
+          headers:
+            this.getAuthHeaders()
         }
-      })
-    );
+      )
+      .pipe(
+        tap(response => {
+
+          if (response.success) {
+            this.subject.next(
+              response.data
+            );
+          }
+
+        })
+      );
+
   }
 
-
-  /* =========================================
-     UPLOAD PHOTOS WITH PROGRESS
-  ========================================= */
 
   uploadPhotos(
     files: File[],
@@ -150,7 +152,6 @@ export class GalleryStoreService {
     const formData =
       new FormData();
 
-
     files.forEach(file => {
 
       formData.append(
@@ -159,7 +160,6 @@ export class GalleryStoreService {
       );
 
     });
-
 
     formData.append(
       'section',
@@ -181,7 +181,6 @@ export class GalleryStoreService {
       String(displayOrder)
     );
 
-
     if (section === 'EVENT') {
 
       formData.append(
@@ -190,7 +189,6 @@ export class GalleryStoreService {
       );
 
     }
-
 
     return this.http.post<
       ApiResponse<GalleryPhoto[]>
@@ -211,10 +209,6 @@ export class GalleryStoreService {
 
   }
 
-
-  /* =========================================
-     UPDATE PHOTO
-  ========================================= */
 
   updatePhoto(
     id: string,
@@ -237,10 +231,6 @@ export class GalleryStoreService {
   }
 
 
-  /* =========================================
-     DELETE PHOTO
-  ========================================= */
-
   deletePhoto(
     id: string
   ): Observable<
@@ -260,10 +250,6 @@ export class GalleryStoreService {
   }
 
 
-  /* =========================================
-     LOCAL SUBJECT HELPERS
-  ========================================= */
-
   getCurrentPhotos():
     GalleryPhoto[] {
 
@@ -279,10 +265,6 @@ export class GalleryStoreService {
   }
 
 
-  /* =========================================
-     AUTH HEADER
-  ========================================= */
-
   private getAuthHeaders():
     HttpHeaders {
 
@@ -290,7 +272,6 @@ export class GalleryStoreService {
       localStorage.getItem(
         'aaam_admin_token'
       );
-
 
     return new HttpHeaders({
 

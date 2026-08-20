@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
+import { environment } from '../../../environments/environment';
+
 export interface AdminLoginResponse {
   success: boolean;
   token: string;
@@ -18,31 +20,51 @@ export interface AdminLoginResponse {
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:5000/api/auth';
+  private apiUrl = `${environment.apiUrl}/auth`;
 
   constructor(private http: HttpClient) {}
 
-  login(email: string, password: string): Observable<AdminLoginResponse> {
+  login(
+    email: string,
+    password: string
+  ): Observable<AdminLoginResponse> {
+
     return this.http
-      .post<AdminLoginResponse>(`${this.apiUrl}/login`, {
-        email,
-        password
-      })
+      .post<AdminLoginResponse>(
+        `${this.apiUrl}/login`,
+        {
+          email,
+          password
+        }
+      )
       .pipe(
         tap(response => {
-          if (response.success && response.token) {
-            localStorage.setItem('aaam_admin_token', response.token);
+
+          if (
+            response.success &&
+            response.token
+          ) {
+
+            localStorage.setItem(
+              'aaam_admin_token',
+              response.token
+            );
+
             localStorage.setItem(
               'aaam_admin',
               JSON.stringify(response.admin)
             );
+
           }
+
         })
       );
   }
 
   getToken(): string | null {
-    return localStorage.getItem('aaam_admin_token');
+    return localStorage.getItem(
+      'aaam_admin_token'
+    );
   }
 
   isLoggedIn(): boolean {
@@ -50,7 +72,14 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('aaam_admin_token');
-    localStorage.removeItem('aaam_admin');
+
+    localStorage.removeItem(
+      'aaam_admin_token'
+    );
+
+    localStorage.removeItem(
+      'aaam_admin'
+    );
+
   }
 }

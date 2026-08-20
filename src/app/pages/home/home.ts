@@ -12,7 +12,7 @@ import { EVENTS } from '../../core/data/events.data';
 import {
   PhotoGallery
 } from '../../shared/photo-gallery/photo-gallery';
-
+import { environment } from '../../../environments/environment';
 
 interface Testimonial {
   _id: string;
@@ -58,9 +58,7 @@ export class Home implements OnInit {
 
 
   private testimonialsApi =
-    'http://localhost:5000/api/testimonials';
-
-
+  `${environment.apiUrl}/testimonials`;
   constructor(
     private http: HttpClient,
     private cdr: ChangeDetectorRef

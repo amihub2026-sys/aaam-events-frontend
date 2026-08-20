@@ -6,7 +6,7 @@ import {
 
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-
+import { environment } from '../../../environments/environment';
 interface EventPackage {
   _id: string;
   name: string;
@@ -38,9 +38,7 @@ export class Packages implements OnInit {
 
   errorMessage = '';
 
-  private apiUrl =
-    'http://localhost:5000/api/packages';
-
+  private apiUrl = `${environment.apiUrl}/packages`;
 
   constructor(
     private http: HttpClient,

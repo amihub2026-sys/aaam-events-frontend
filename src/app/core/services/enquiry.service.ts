@@ -9,6 +9,14 @@ import {
   Observable
 } from 'rxjs';
 
+import {
+  environment
+} from '../../../environments/environment';
+
+
+/* =========================================
+   BOOKING INTERFACE
+========================================= */
 
 export interface BookingEnquiry {
 
@@ -43,6 +51,10 @@ export interface BookingEnquiry {
 }
 
 
+/* =========================================
+   REFERENCE PHOTO
+========================================= */
+
 export interface ReferencePhoto {
 
   url: string;
@@ -55,6 +67,10 @@ export interface ReferencePhoto {
 
 }
 
+
+/* =========================================
+   CUSTOMIZE INTERFACE
+========================================= */
 
 export interface CustomizeEnquiry {
 
@@ -93,6 +109,10 @@ export interface CustomizeEnquiry {
 }
 
 
+/* =========================================
+   CONTACT INTERFACE
+========================================= */
+
 export interface ContactEnquiry {
 
   _id: string;
@@ -118,6 +138,10 @@ export interface ContactEnquiry {
 }
 
 
+/* =========================================
+   API RESPONSE
+========================================= */
+
 interface ApiResponse<T> {
 
   success: boolean;
@@ -129,42 +153,53 @@ interface ApiResponse<T> {
 }
 
 
+/* =========================================
+   SERVICE
+========================================= */
+
 @Injectable({
   providedIn: 'root'
 })
 export class EnquiryService {
 
   private apiUrl =
-    'http://localhost:5000/api';
+    environment.apiUrl;
 
 
   constructor(
     private http: HttpClient
   ) {}
 
-/* =========================================
-   PUBLIC - SUBMIT BOOKING
-========================================= */
 
-submitBooking(data: {
-  name: string;
-  phone: string;
-  email?: string;
-  eventType: string;
-  eventDate?: string;
-  venue?: string;
-  guests?: number | null;
-  message?: string;
-}): Observable<ApiResponse<BookingEnquiry>> {
+  /* =========================================
+     PUBLIC - SUBMIT BOOKING
+  ========================================= */
 
-  return this.http.post<
+  submitBooking(
+    data: {
+      name: string;
+      phone: string;
+      email?: string;
+      eventType: string;
+      eventDate?: string;
+      venue?: string;
+      guests?: number | null;
+      message?: string;
+    }
+  ): Observable<
     ApiResponse<BookingEnquiry>
-  >(
-    `${this.apiUrl}/bookings`,
-    data
-  );
+  > {
 
-}
+    return this.http.post<
+      ApiResponse<BookingEnquiry>
+    >(
+      `${this.apiUrl}/bookings`,
+      data
+    );
+
+  }
+
+
   /* =========================================
      ADMIN - GET BOOKINGS
   ========================================= */
@@ -246,11 +281,9 @@ submitBooking(data: {
       ApiResponse<BookingEnquiry>
     >(
       `${this.apiUrl}/bookings/${id}/status`,
-
       {
         status
       },
-
       {
         headers:
           this.getAuthHeaders()
@@ -275,11 +308,9 @@ submitBooking(data: {
       ApiResponse<CustomizeEnquiry>
     >(
       `${this.apiUrl}/customize/${id}/status`,
-
       {
         status
       },
-
       {
         headers:
           this.getAuthHeaders()
@@ -304,11 +335,9 @@ submitBooking(data: {
       ApiResponse<ContactEnquiry>
     >(
       `${this.apiUrl}/contact/${id}/status`,
-
       {
         status
       },
-
       {
         headers:
           this.getAuthHeaders()
