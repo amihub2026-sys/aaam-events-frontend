@@ -1,0 +1,240 @@
+<h1>
+  Package Management
+</h1>
+
+<p>
+  Create and manage event packages.
+  No pricing is displayed.
+</p>
+
+@if (successMessage) {
+  <div class="success-message">
+    {{ successMessage }}
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="error-message">
+    {{ errorMessage }}
+  </div>
+}
+
+<div class="package-manager">
+
+  <!-- =========================
+       ADD PACKAGE
+  ========================= -->
+
+  <section class="package-form">
+
+    <h2>
+      Add Package
+    </h2>
+
+    <label>
+      Package Name
+
+      <input
+        type="text"
+        [(ngModel)]="name"
+        placeholder="Example: Wedding Celebration Package"
+      >
+    </label>
+
+    <label>
+      Subtitle
+
+      <input
+        type="text"
+        [(ngModel)]="subtitle"
+        placeholder="Example: Complete wedding event support"
+      >
+    </label>
+
+    <label>
+      Included Services
+
+      <textarea
+        [(ngModel)]="itemsText"
+        rows="8"
+        placeholder="Enter one service per line&#10;Stage Decoration&#10;Photography&#10;Entertainment"
+      ></textarea>
+    </label>
+
+    <label>
+      Display Order
+
+      <input
+        type="number"
+        [(ngModel)]="displayOrder"
+        min="0"
+      >
+    </label>
+
+    <button
+      type="button"
+      class="add-package-btn"
+      (click)="addPackage()"
+      [disabled]="saving"
+    >
+      {{
+        saving
+          ? 'Creating Package...'
+          : 'Create Package'
+      }}
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       EXISTING PACKAGES
+  ========================= -->
+
+  <section class="package-list">
+
+    <div class="list-heading">
+
+      <div>
+        <span>
+          CURRENT PACKAGES
+        </span>
+
+        <h2>
+          Manage Packages
+        </h2>
+      </div>
+
+      <strong>
+        {{ packages.length }}
+      </strong>
+
+    </div>
+
+
+    @if (loading) {
+
+      <div class="empty-state">
+        Loading packages...
+      </div>
+
+    }
+
+
+    @for (pack of packages; track pack._id) {
+
+      <article
+        class="package-card"
+        [class.inactive]="!pack.active"
+      >
+
+        <div class="package-top">
+
+          <div>
+
+            <small>
+              {{
+                pack.subtitle ||
+                'AAAM EVENT PACKAGE'
+              }}
+            </small>
+
+            <h3>
+              {{ pack.name }}
+            </h3>
+
+          </div>
+
+          <span
+            class="status"
+            [class.off]="!pack.active"
+          >
+            {{
+              pack.active
+                ? 'ACTIVE'
+                : 'INACTIVE'
+            }}
+          </span>
+
+        </div>
+
+
+        <div class="package-items">
+
+          @for (item of pack.items; track item) {
+
+            <span>
+              ✓ {{ item }}
+            </span>
+
+          }
+
+        </div>
+
+
+        <div class="package-order">
+
+          <label>
+            Display Order
+
+            <div>
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="pack.displayOrder"
+              >
+
+              <button
+                type="button"
+                (click)="updateOrder(pack)"
+              >
+                Save
+              </button>
+            </div>
+
+          </label>
+
+        </div>
+
+
+        <div class="package-actions">
+
+          <button
+            type="button"
+            class="toggle-btn"
+            [class.enable]="!pack.active"
+            (click)="toggleActive(pack)"
+          >
+            {{
+              pack.active
+                ? 'Disable'
+                : 'Enable'
+            }}
+          </button>
+
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deletePackage(pack)"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </article>
+
+    }
+
+
+    @if (!loading && !packages.length) {
+
+      <div class="empty-state">
+        No packages created yet.
+      </div>
+
+    }
+
+  </section>
+
+</div>

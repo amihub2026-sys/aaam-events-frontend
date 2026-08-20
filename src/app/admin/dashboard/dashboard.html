@@ -1,0 +1,258 @@
+<section class="dashboard-head">
+
+  <div>
+    <span class="eyebrow">
+      AAAM ADMIN
+    </span>
+
+    <h1>
+      Events Dashboard
+    </h1>
+
+    <p>
+      Live overview of gallery content, enquiries,
+      packages and testimonials.
+    </p>
+  </div>
+
+  <button
+    type="button"
+    class="refresh-btn"
+    (click)="loadDashboard()"
+    [disabled]="loading"
+  >
+    {{
+      loading
+        ? 'Refreshing...'
+        : 'Refresh Data'
+    }}
+  </button>
+
+</section>
+
+
+@if (errorMessage) {
+
+  <div class="error-message">
+    {{ errorMessage }}
+  </div>
+
+}
+
+
+@if (loading) {
+
+  <div class="loading-card">
+    Loading dashboard data...
+  </div>
+
+}
+
+
+<div class="cards">
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/home"
+  >
+
+    <span class="card-label">
+      HOME PHOTOS
+    </span>
+
+    <b>
+      {{ homePhotos }}
+    </b>
+
+    <small>
+      Dynamic home gallery photos
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/about"
+  >
+
+    <span class="card-label">
+      ABOUT PHOTOS
+    </span>
+
+    <b>
+      {{ aboutPhotos }}
+    </b>
+
+    <small>
+      About story gallery
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/events"
+  >
+
+    <span class="card-label">
+      EVENT PHOTOS
+    </span>
+
+    <b>
+      {{ eventPhotos }}
+    </b>
+
+    <small>
+      Category-based event photos
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/gallery"
+  >
+
+    <span class="card-label">
+      TOTAL GALLERY
+    </span>
+
+    <b>
+      {{ totalGalleryPhotos }}
+    </b>
+
+    <small>
+      All uploaded gallery records
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/enquiries"
+  >
+
+    <span class="card-label">
+      BOOKINGS
+    </span>
+
+    <b>
+      {{ bookings }}
+    </b>
+
+    <small>
+      Booking enquiries received
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/enquiries"
+  >
+
+    <span class="card-label">
+      CUSTOMIZE REQUESTS
+    </span>
+
+    <b>
+      {{ customizeRequests }}
+    </b>
+
+    <small>
+      Custom event requirements
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/packages"
+  >
+
+    <span class="card-label">
+      PACKAGES
+    </span>
+
+    <b>
+      {{ packages }}
+    </b>
+
+    <small>
+      Event packages
+    </small>
+
+  </a>
+
+
+  <a
+    class="dashboard-card"
+    routerLink="/admin/testimonials"
+  >
+
+    <span class="card-label">
+      TESTIMONIALS
+    </span>
+
+    <b>
+      {{ testimonials }}
+    </b>
+
+    <small>
+      Client reviews
+    </small>
+
+  </a>
+
+</div>
+
+
+<section class="dashboard-summary">
+
+  <div>
+
+    <span>
+      CONTENT
+    </span>
+
+    <strong>
+      {{
+        totalGalleryPhotos +
+        packages +
+        testimonials
+      }}
+    </strong>
+
+    <p>
+      Total managed content records
+    </p>
+
+  </div>
+
+
+  <div>
+
+    <span>
+      LEADS
+    </span>
+
+    <strong>
+      {{
+        bookings +
+        customizeRequests
+      }}
+    </strong>
+
+    <p>
+      Total booking and customize leads
+    </p>
+
+  </div>
+
+</section>

@@ -1,0 +1,79 @@
+<section class="head">
+
+  <span>
+    FLEXIBLE EVENT PACKAGES
+  </span>
+
+  <h1>
+    Start with a package.<br>
+    <em>Make it yours.</em>
+  </h1>
+
+  <p>
+    No fixed price display — choose the experience,
+    then customize it around your event.
+  </p>
+
+</section>
+
+
+<section class="packs">
+
+  @if (loading) {
+
+    <article>
+      <h2>Loading packages...</h2>
+    </article>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <article>
+      <h2>{{ errorMessage }}</h2>
+    </article>
+
+  }
+
+
+  @for (pack of packages; track pack._id; let i = $index) {
+
+    <article
+      [class.featured]="i === 1"
+    >
+
+      <small>
+        {{ pack.subtitle || 'AAAM EVENT PACKAGE' }}
+      </small>
+
+      <h2>
+        {{ pack.name }}
+      </h2>
+
+      <p>
+        @for (item of pack.items; track item; let last = $last) {
+          {{ item }}@if (!last) { · }
+        }
+      </p>
+
+      <a routerLink="/customize-event">
+        Customize Package →
+      </a>
+
+    </article>
+
+  }
+
+
+  @if (!loading && !errorMessage && !packages.length) {
+
+    <article>
+      <h2>
+        Packages will appear here soon.
+      </h2>
+    </article>
+
+  }
+
+</section>

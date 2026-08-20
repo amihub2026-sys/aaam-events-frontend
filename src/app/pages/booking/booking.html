@@ -1,0 +1,230 @@
+<section class="form-hero">
+
+  <span>
+    BOOK AAAM EVENTS
+  </span>
+
+  <h1>
+    Let's Plan Your Celebration
+  </h1>
+
+  <p>
+    Share the essentials. Our team can take the conversation forward from there.
+  </p>
+
+</section>
+
+
+<section class="form-wrap">
+
+  @if (sent) {
+
+    <!-- =========================
+         SUCCESS
+    ========================= -->
+
+    <div class="success">
+
+      <b>✓</b>
+
+      <h2>
+        Thank you.
+      </h2>
+
+      <p>
+        Your booking enquiry has been sent successfully.
+        Our team will contact you soon.
+      </p>
+
+    </div>
+
+  } @else {
+
+    <!-- =========================
+         BOOKING FORM
+    ========================= -->
+
+    <form (ngSubmit)="submit()">
+
+
+      <!-- NAME -->
+
+      <label>
+
+        Your Name
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="model.name"
+          required
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- PHONE -->
+
+      <label>
+
+        Mobile Number
+
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="model.phone"
+          required
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- EMAIL -->
+
+      <label>
+
+        Email
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="model.email"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- EVENT TYPE -->
+
+      <label>
+
+        Event Type
+
+        <select
+          name="eventType"
+          [(ngModel)]="model.eventType"
+          required
+          [disabled]="submitting"
+        >
+
+          <option value="">
+            Choose event
+          </option>
+
+          @for (e of events; track e.slug) {
+
+            <option [value]="e.slug">
+              {{ e.title }}
+            </option>
+
+          }
+
+        </select>
+
+      </label>
+
+
+      <!-- EVENT DATE -->
+
+      <label>
+
+        Event Date
+
+        <input
+          type="date"
+          name="eventDate"
+          [(ngModel)]="model.eventDate"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- VENUE -->
+
+      <label>
+
+        Venue / Location
+
+        <input
+          type="text"
+          name="venue"
+          [(ngModel)]="model.venue"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- GUESTS -->
+
+      <label>
+
+        Expected Guests
+
+        <input
+          type="number"
+          name="guests"
+          min="1"
+          [(ngModel)]="model.guests"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- MESSAGE -->
+
+      <label class="wide">
+
+        Tell Us Your Idea
+
+        <textarea
+          rows="5"
+          name="message"
+          [(ngModel)]="model.message"
+          [disabled]="submitting"
+        ></textarea>
+
+      </label>
+
+
+      <!-- ERROR -->
+
+      @if (errorMessage) {
+
+        <div class="error-message wide">
+          {{ errorMessage }}
+        </div>
+
+      }
+
+
+      <!-- SUBMIT -->
+
+      <button
+        class="btn yellow"
+        type="submit"
+        [disabled]="submitting"
+      >
+
+        @if (submitting) {
+
+          Sending...
+
+        } @else {
+
+          Send Booking Enquiry
+
+        }
+
+      </button>
+
+    </form>
+
+  }
+
+</section>

@@ -1,0 +1,347 @@
+<section class="form-hero">
+
+  <span>
+    BUILD IT YOUR WAY
+  </span>
+
+  <h1>
+    Customize Your Event
+  </h1>
+
+  <p>
+    Choose the event, tell us what you need,
+    and give AAAM the idea you want us to build.
+  </p>
+
+</section>
+
+
+<section class="form-wrap">
+
+  @if (sent) {
+
+    <div class="success">
+
+      <b>✓</b>
+
+      <h2>
+        Thank you.
+      </h2>
+
+      <p>
+        Your customized event requirement has been sent successfully.
+        Our team will contact you soon.
+      </p>
+
+    </div>
+
+  } @else {
+
+    <form (ngSubmit)="submit()">
+
+
+      <!-- NAME -->
+
+      <label>
+
+        Your Name
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="model.name"
+          required
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- PHONE -->
+
+      <label>
+
+        Mobile Number
+
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="model.phone"
+          required
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- EMAIL -->
+
+      <label>
+
+        Email
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="model.email"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- EVENT TYPE -->
+
+      <label>
+
+        Event Type
+
+        <select
+          name="eventType"
+          [(ngModel)]="model.eventType"
+          required
+          [disabled]="submitting"
+        >
+
+          <option value="">
+            Choose event
+          </option>
+
+          @for (e of events; track e.slug) {
+
+            <option [value]="e.slug">
+              {{ e.title }}
+            </option>
+
+          }
+
+        </select>
+
+      </label>
+
+
+      <!-- EVENT DATE -->
+
+      <label>
+
+        Event Date
+
+        <input
+          type="date"
+          name="eventDate"
+          [(ngModel)]="model.eventDate"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- VENUE -->
+
+      <label>
+
+        Venue / Location
+
+        <input
+          type="text"
+          name="venue"
+          [(ngModel)]="model.venue"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- GUESTS -->
+
+      <label>
+
+        Expected Guests
+
+        <input
+          type="number"
+          min="1"
+          name="guests"
+          [(ngModel)]="model.guests"
+          [disabled]="submitting"
+        >
+
+      </label>
+
+
+      <!-- REQUIREMENTS -->
+
+      <div class="checks">
+
+        <b>
+          What do you need?
+        </b>
+
+        <div class="check-grid">
+
+          @for (o of options; track o) {
+
+            <label>
+
+              <input
+                type="checkbox"
+                [disabled]="submitting"
+                (change)="toggle(o, $event)"
+              >
+
+              {{ o }}
+
+            </label>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <!-- MESSAGE -->
+
+      <label class="wide">
+
+        Tell Us Your Idea
+
+        <textarea
+          rows="5"
+          name="message"
+          [(ngModel)]="model.message"
+          [disabled]="submitting"
+        ></textarea>
+
+      </label>
+
+
+      <!-- REFERENCE PHOTOS -->
+
+      <label class="wide">
+
+        Reference Photos
+
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/avif"
+          multiple
+          (change)="chooseFiles($event)"
+          [disabled]="submitting"
+        >
+
+        <small>
+          You can upload up to 8 reference photos.
+        </small>
+
+      </label>
+
+
+      @if (selectedFiles.length) {
+
+        <div class="selected-files wide">
+
+          <strong>
+            {{ selectedFiles.length }}
+            reference photo(s) selected
+          </strong>
+
+          <div class="selected-file-list">
+
+            @for (file of selectedFiles; track file.name) {
+
+              <span>
+                {{ file.name }}
+              </span>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+
+      <!-- UPLOAD PROGRESS -->
+
+      @if (submitting) {
+
+        <div class="upload-progress wide">
+
+          <div class="progress-info">
+
+            <span>
+              {{
+                processing
+                  ? 'Processing your request...'
+                  : 'Uploading reference photos...'
+              }}
+            </span>
+
+            <b>
+              {{
+                processing
+                  ? 'Please wait'
+                  : uploadProgress + '%'
+              }}
+            </b>
+
+          </div>
+
+          <div class="progress-track">
+
+            <div
+              class="progress-fill"
+              [style.width.%]="uploadProgress"
+              [class.processing]="processing"
+            >
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+
+      <!-- ERROR -->
+
+      @if (errorMessage) {
+
+        <div class="error-message wide">
+          {{ errorMessage }}
+        </div>
+
+      }
+
+
+      <!-- SUBMIT -->
+
+      <button
+        class="btn yellow"
+        type="submit"
+        [disabled]="submitting"
+      >
+
+        @if (submitting) {
+
+          @if (processing) {
+            Processing...
+          } @else {
+            Sending... {{ uploadProgress }}%
+          }
+
+        } @else {
+
+          Submit Requirement
+
+        }
+
+      </button>
+
+    </form>
+
+  }
+
+</section>

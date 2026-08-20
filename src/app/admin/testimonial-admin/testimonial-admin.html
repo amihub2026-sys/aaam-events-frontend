@@ -1,0 +1,289 @@
+<h1>
+  Testimonial Management
+</h1>
+
+<p>
+  Add and manage client testimonials with optional photos.
+</p>
+
+@if (successMessage) {
+  <div class="success-message">
+    {{ successMessage }}
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="error-message">
+    {{ errorMessage }}
+  </div>
+}
+
+<div class="testimonial-manager">
+
+  <section class="testimonial-form">
+
+    <h2>
+      Add Testimonial
+    </h2>
+
+    <label>
+      Customer Name
+
+      <input
+        type="text"
+        [(ngModel)]="customerName"
+        placeholder="Enter customer name"
+      >
+    </label>
+
+    <label>
+      Event Type
+
+      <input
+        type="text"
+        [(ngModel)]="eventType"
+        placeholder="Example: Wedding"
+      >
+    </label>
+
+    <label>
+      Review
+
+      <textarea
+        [(ngModel)]="review"
+        rows="6"
+        placeholder="Enter client review"
+      ></textarea>
+    </label>
+
+    <label>
+      Customer / Event Photo
+
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        (change)="choosePhoto($event)"
+      >
+    </label>
+
+    @if (preview) {
+      <img
+        class="preview"
+        [src]="preview"
+        alt="Testimonial preview"
+      >
+    }
+
+    <label>
+      Display Order
+
+      <input
+        type="number"
+        min="0"
+        [(ngModel)]="displayOrder"
+      >
+    </label>
+
+    @if (uploading) {
+
+      <div class="upload-progress">
+
+        <div class="progress-info">
+
+          <span>
+            {{
+              processing
+                ? 'Processing testimonial...'
+                : 'Uploading...'
+            }}
+          </span>
+
+          <b>
+            {{
+              processing
+                ? 'Please wait'
+                : uploadProgress + '%'
+            }}
+          </b>
+
+        </div>
+
+        <div class="progress-track">
+
+          <div
+            class="progress-fill"
+            [style.width.%]="uploadProgress"
+            [class.processing]="processing"
+          >
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+    <button
+      type="button"
+      class="add-btn"
+      (click)="addTestimonial()"
+      [disabled]="uploading"
+    >
+      {{
+        uploading
+          ? (
+              processing
+                ? 'Processing...'
+                : 'Uploading... ' + uploadProgress + '%'
+            )
+          : 'Create Testimonial'
+      }}
+    </button>
+
+  </section>
+
+
+  <section class="testimonial-list">
+
+    <div class="list-heading">
+
+      <div>
+        <span>
+          CLIENT REVIEWS
+        </span>
+
+        <h2>
+          Manage Testimonials
+        </h2>
+      </div>
+
+      <strong>
+        {{ testimonials.length }}
+      </strong>
+
+    </div>
+
+    @if (loading) {
+      <div class="empty-state">
+        Loading testimonials...
+      </div>
+    }
+
+    @for (item of testimonials; track item._id) {
+
+      <article
+        class="testimonial-card"
+        [class.inactive]="!item.active"
+      >
+
+        @if (item.photoUrl) {
+
+          <div class="testimonial-image">
+
+            <img
+              [src]="item.photoUrl"
+              [alt]="item.customerName"
+            >
+
+          </div>
+
+        }
+
+        <div class="testimonial-info">
+
+          <div class="testimonial-top">
+
+            <div>
+
+              <small>
+                {{ item.eventType || 'AAAM EVENT' }}
+              </small>
+
+              <h3>
+                {{ item.customerName }}
+              </h3>
+
+            </div>
+
+            <span
+              class="status"
+              [class.off]="!item.active"
+            >
+              {{
+                item.active
+                  ? 'ACTIVE'
+                  : 'INACTIVE'
+              }}
+            </span>
+
+          </div>
+
+          <p>
+            {{ item.review }}
+          </p>
+
+          <label class="order-field">
+
+            Display Order
+
+            <div>
+
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="item.displayOrder"
+              >
+
+              <button
+                type="button"
+                (click)="updateOrder(item)"
+              >
+                Save
+              </button>
+
+            </div>
+
+          </label>
+
+          <div class="actions">
+
+            <button
+              type="button"
+              class="toggle-btn"
+              [class.enable]="!item.active"
+              (click)="toggleActive(item)"
+            >
+              {{
+                item.active
+                  ? 'Disable'
+                  : 'Enable'
+              }}
+            </button>
+
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="deleteTestimonial(item)"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+    @if (!loading && !testimonials.length) {
+
+      <div class="empty-state">
+        No testimonials added yet.
+      </div>
+
+    }
+
+  </section>
+
+</div>

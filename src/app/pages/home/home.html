@@ -1,0 +1,142 @@
+<div class="home-video">
+ <video autoplay muted loop playsinline poster="/assets/images/home/video-poster.jpg"><source src="/assets/videos/aaam-home.mp4" type="video/mp4"></video>
+ <div class="video-shade"></div>
+</div>
+<main class="home-story">
+ <section class="hero panel">
+  <div><span class="kicker">AAAM EVENTS · MADURAI</span><h1>Your Celebration.<br><em>Our Creation.</em></h1><p>Thoughtful planning, creative experiences and joyful execution — all in one place.</p><div class="actions"><a class="btn yellow" routerLink="/events/wedding-traditional">Explore Events</a><a class="btn glass" routerLink="/customize-event">Plan Your Event</a></div></div>
+  <div class="scroll">SCROLL TO EXPERIENCE ↓</div>
+ </section>
+
+ <section class="panel intro glass-panel">
+  <span class="kicker">YOU THINK · WE CREATE · ALL CELEBRATE</span>
+  <h2>We don't just organize events.<br><em>We create moments people remember.</em></h2>
+  <p>From intimate family functions to grand celebrations and professional events, AAAM brings creativity, coordination and care together.</p>
+  <a routerLink="/about">Discover AAAM →</a>
+ </section>
+
+ <section class="panel events-panel">
+  <div class="heading"><span class="kicker">EXPLORE AAAM</span><h2>Every kind of celebration.<br><em>One creative team.</em></h2></div>
+  <div class="event-grid">@for(event of events;track event.slug){<a [routerLink]="['/events',event.slug]"><small>{{event.eyebrow}}</small><h3>{{event.title}}</h3><span>Explore →</span></a>}</div>
+ </section>
+
+ <section class="panel moments">
+  <div class="heading"><span class="kicker">MOMENTS WE'VE CREATED</span><h2>Real celebrations.<br><em>Real memories.</em></h2></div>
+  <app-photo-gallery section="HOME"></app-photo-gallery>
+ </section>
+
+ <section class="panel why">
+   <div class="heading"><span class="kicker">WHY AAAM</span><h2>Big ideas.<br><em>Zero-stress execution.</em></h2></div>
+   <div class="stats"><div><b>1000+</b><span>Event Concepts</span></div><div><b>360°</b><span>Celebration Support</span></div><div><b>1 Team</b><span>End-to-End Coordination</span></div><div><b>∞</b><span>Ways to Celebrate</span></div></div>
+ </section>
+<section class="panel testimonials">
+
+  <div class="heading">
+
+    <span class="kicker">
+      WHAT OUR CLIENTS SAY
+    </span>
+
+    <h2>
+      Celebrations they loved.<br>
+      <em>Stories they remember.</em>
+    </h2>
+
+  </div>
+
+  @if (testimonialsLoading) {
+
+    <div class="testimonial-state">
+      Loading testimonials...
+    </div>
+
+  }
+
+  @if (testimonialsError) {
+
+    <div class="testimonial-state">
+      {{ testimonialsError }}
+    </div>
+
+  }
+
+  @if (!testimonialsLoading && testimonials.length) {
+
+    <div class="testimonial-grid">
+
+      @for (item of testimonials; track item._id) {
+
+        <article class="testimonial-card">
+
+          @if (item.photoUrl) {
+
+            <div class="testimonial-photo">
+
+              <img
+                [src]="item.photoUrl"
+                [alt]="item.customerName"
+              >
+
+            </div>
+
+          }
+
+          <div class="testimonial-content">
+
+            <span class="quote-mark">
+              “
+            </span>
+
+            <p>
+              {{ item.review }}
+            </p>
+
+            <div class="testimonial-person">
+
+              <strong>
+                {{ item.customerName }}
+              </strong>
+
+              @if (item.eventType) {
+
+                <small>
+                  {{ item.eventType }}
+                </small>
+
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+  @if (
+    !testimonialsLoading &&
+    !testimonialsError &&
+    !testimonials.length
+  ) {
+
+    <div class="testimonial-state">
+      Client stories will appear here soon.
+    </div>
+
+  }
+
+</section>
+ <section class="panel capture">
+  <div class="capture-card">
+   <span class="kicker">CAPTURE THE MOMENT</span><h2>The celebration passes.<br><em>The story stays.</em></h2><p>Photography, videography, photo booths and 360° experiences built around the moments you never want to forget.</p><a class="btn yellow" routerLink="/events/photography">Enter Capture Experience</a>
+  </div>
+ </section>
+
+ <section class="panel final">
+  <span class="kicker">HAVE AN EVENT IN MIND?</span><h2>Tell us the idea.<br>We'll build the experience.</h2><div><a class="btn yellow" routerLink="/customize-event">Customize My Event</a><a class="btn glass" routerLink="/booking">Book AAAM</a></div>
+ </section>
+</main>

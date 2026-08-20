@@ -1,0 +1,235 @@
+<h1>
+  Gallery Management
+</h1>
+
+<p>
+  Manage all uploaded Home, About and Event photos
+  from one place.
+</p>
+
+
+@if (successMessage) {
+
+  <div class="success-message">
+    {{ successMessage }}
+  </div>
+
+}
+
+
+@if (errorMessage) {
+
+  <div class="error-message">
+    {{ errorMessage }}
+  </div>
+
+}
+
+
+<!-- =========================================
+     FILTERS
+========================================= -->
+
+<div class="gallery-filters">
+
+  <label>
+
+    Section
+
+    <select
+      [(ngModel)]="sectionFilter"
+      (change)="applyFilters()"
+    >
+
+      <option value="ALL">
+        All Sections
+      </option>
+
+      <option value="HOME">
+        Home
+      </option>
+
+      <option value="ABOUT">
+        About
+      </option>
+
+      <option value="EVENT">
+        Events
+      </option>
+
+    </select>
+
+  </label>
+
+
+  <label>
+
+    Event Category
+
+    <select
+      [(ngModel)]="eventFilter"
+      (change)="applyFilters()"
+    >
+
+      <option value="ALL">
+        All Events
+      </option>
+
+      @for (event of events; track event.slug) {
+
+        <option
+          [value]="event.slug"
+        >
+          {{ event.title }}
+        </option>
+
+      }
+
+    </select>
+
+  </label>
+
+</div>
+
+
+<!-- =========================================
+     LOADING
+========================================= -->
+
+@if (loading) {
+
+  <div class="gallery-state">
+    Loading gallery...
+  </div>
+
+}
+
+
+<!-- =========================================
+     PHOTO GRID
+========================================= -->
+
+@if (!loading) {
+
+  <div class="gallery-admin-grid">
+
+    @for (photo of filtered; track photo._id) {
+
+      <article class="gallery-admin-card">
+
+
+        <!-- PHOTO -->
+
+        <div class="gallery-admin-image">
+
+          <img
+            [src]="photo.imageUrl"
+            [alt]="photo.altText || photo.title"
+          >
+
+          <span
+            class="status-badge"
+            [class.inactive]="!photo.active"
+          >
+            {{
+              photo.active
+                ? 'ACTIVE'
+                : 'INACTIVE'
+            }}
+          </span>
+
+        </div>
+
+
+        <!-- INFO -->
+
+        <div class="gallery-admin-info">
+
+          <small>
+            {{
+              photo.section === 'EVENT'
+                ? photo.eventType
+                : photo.section
+            }}
+          </small>
+
+          <h3>
+            {{ photo.title }}
+          </h3>
+
+
+          <!-- DISPLAY ORDER -->
+
+          <label class="order-field">
+
+            Display Order
+
+            <div>
+
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="photo.displayOrder"
+              >
+
+              <button
+                type="button"
+                class="save-order"
+                (click)="updateOrder(photo)"
+              >
+                Save
+              </button>
+
+            </div>
+
+          </label>
+
+
+          <!-- ACTIONS -->
+
+          <div class="gallery-admin-actions">
+
+            <button
+              type="button"
+              class="toggle-button"
+              [class.enable]="!photo.active"
+              (click)="toggleActive(photo)"
+            >
+
+              {{
+                photo.active
+                  ? 'Disable'
+                  : 'Enable'
+              }}
+
+            </button>
+
+
+            <button
+              type="button"
+              class="delete-button"
+              (click)="deletePhoto(photo)"
+            >
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+}
+
+
+@if (!loading && !filtered.length) {
+
+  <div class="gallery-state">
+    No photos found for this filter.
+  </div>
+
+}

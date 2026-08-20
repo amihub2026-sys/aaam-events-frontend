@@ -1,0 +1,102 @@
+<section class="top">
+
+  <span>
+    AAAM EVENT GALLERY
+  </span>
+
+  <h1>
+    Moments speak<br>
+    louder than words.
+  </h1>
+
+</section>
+
+
+<section class="gallery-page">
+
+  <div class="filters">
+
+    @for (f of filters; track f) {
+
+      <button
+        type="button"
+        [class.active]="filter === f"
+        (click)="apply(f)"
+      >
+
+        {{ f.replaceAll('-', ' ') }}
+
+      </button>
+
+    }
+
+  </div>
+
+
+  @if (loading) {
+
+    <p>
+      Loading gallery...
+    </p>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <p>
+      {{ errorMessage }}
+    </p>
+
+  }
+
+
+  <div class="grid">
+
+    @for (p of filtered; track p._id) {
+
+      <button
+        type="button"
+        (click)="selected = p"
+      >
+
+        <img
+          [src]="p.imageUrl"
+          [alt]="p.altText || p.title"
+        >
+
+        <span>
+          {{ p.title }}
+        </span>
+
+      </button>
+
+    }
+
+  </div>
+
+</section>
+
+
+@if (selected) {
+
+  <div
+    class="lightbox"
+    (click)="selected = null"
+  >
+
+    <img
+      [src]="selected.imageUrl"
+      [alt]="selected.altText || selected.title"
+    >
+
+    <button
+      type="button"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+  </div>
+
+}

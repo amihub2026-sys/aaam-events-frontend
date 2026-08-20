@@ -1,0 +1,72 @@
+<div class="gallery">
+
+  @if (loading) {
+    <div class="empty">
+      Loading gallery...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="empty">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @for (photo of photos; track photo._id) {
+
+    <button
+      class="shot"
+      type="button"
+      (click)="selected = photo"
+    >
+
+      <img
+        [src]="photo.imageUrl"
+        [alt]="photo.altText || photo.title"
+      >
+
+      <span>
+        {{ photo.title }}
+      </span>
+
+    </button>
+
+  }
+
+  @if (!loading && !errorMessage && !photos.length) {
+
+    <div class="empty">
+      Real event photos will appear here when uploaded from Admin.
+    </div>
+
+  }
+
+</div>
+
+
+@if (selected) {
+
+  <div
+    class="lightbox"
+    (click)="selected = null"
+  >
+
+    <button
+      type="button"
+      aria-label="Close preview"
+    >
+      ×
+    </button>
+
+    <img
+      [src]="selected.imageUrl"
+      [alt]="selected.altText || selected.title"
+    >
+
+    <p>
+      {{ selected.title }}
+    </p>
+
+  </div>
+
+}

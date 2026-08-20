@@ -1,0 +1,189 @@
+<h1>
+  {{
+    section === 'HOME'
+      ? 'Home Photo Management'
+      : section === 'ABOUT'
+      ? 'About Photo Management'
+      : 'Event Photo Management'
+  }}
+</h1>
+
+<p>
+  Photos are now uploaded through the Node backend,
+  stored in Cloudflare R2, and saved in MongoDB.
+</p>
+
+@if (uploadMessage) {
+  <div class="success-message">
+    {{ uploadMessage }}
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="error-message">
+    {{ errorMessage }}
+  </div>
+}
+
+<div class="manager">
+
+  <div class="form">
+
+    @if (section === 'EVENT') {
+
+      <label>
+        Event Category
+
+        <select
+          [(ngModel)]="eventType"
+          (change)="eventChanged()"
+        >
+          @for (e of events; track e.slug) {
+            <option [value]="e.slug">
+              {{ e.title }}
+            </option>
+          }
+        </select>
+      </label>
+
+    }
+
+    <label>
+      Photo Title
+
+      <input
+        type="text"
+        [(ngModel)]="title"
+        placeholder="Enter photo title"
+      >
+    </label>
+
+    <label>
+      Choose Photo
+
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        (change)="choose($event)"
+      >
+    </label>
+
+    @if (preview) {
+      <img
+        class="preview"
+        [src]="preview"
+        alt="Selected photo preview"
+      >
+    }
+
+    @if (uploading) {
+
+      <div class="upload-progress">
+
+        <div class="progress-info">
+
+          <span>
+            {{
+              processing
+                ? 'Processing image...'
+                : 'Uploading photo...'
+            }}
+          </span>
+
+          <b>
+            {{
+              processing
+                ? 'Please wait'
+                : uploadProgress + '%'
+            }}
+          </b>
+
+        </div>
+
+        <div class="progress-track">
+
+          <div
+            class="progress-fill"
+            [style.width.%]="uploadProgress"
+            [class.processing]="processing"
+          >
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+    <button
+      type="button"
+      (click)="add()"
+      [disabled]="uploading"
+    >
+      {{
+        uploading
+          ? (
+              processing
+                ? 'Processing image...'
+                : 'Uploading... ' + uploadProgress + '%'
+            )
+          : 'Upload Photo'
+      }}
+    </button>
+
+  </div>
+
+
+  <div class="list">
+
+    @if (loadingPhotos && !photos.length) {
+      <p>
+        Loading photos...
+      </p>
+    }
+
+    @for (p of photos; track p._id) {
+
+      <article>
+
+        <img
+          [src]="p.imageUrl"
+          [alt]="p.altText || p.title"
+        >
+
+        <div>
+
+          <b>
+            {{ p.title }}
+          </b>
+
+          <small>
+            {{
+              section === 'EVENT'
+                ? p.eventType
+                : p.section
+            }}
+          </small>
+
+        </div>
+
+        <button
+          type="button"
+          (click)="remove(p._id)"
+        >
+          Delete
+        </button>
+
+      </article>
+
+    }
+
+    @if (!loadingPhotos && !photos.length) {
+      <p>
+        No photos uploaded yet.
+      </p>
+    }
+
+  </div>
+
+</div>

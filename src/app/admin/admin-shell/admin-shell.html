@@ -1,0 +1,62 @@
+<div class="admin">
+
+  <aside>
+
+    <h2>
+      AAAM <span>ADMIN</span>
+    </h2>
+
+    <a routerLink="/admin/dashboard">
+      Dashboard
+    </a>
+
+    <a routerLink="/admin/home">
+      Home Photos
+    </a>
+
+    <a routerLink="/admin/about">
+      About Photos
+    </a>
+
+    <a routerLink="/admin/events">
+      Event Photos
+    </a>
+
+    <a routerLink="/admin/gallery">
+      Gallery
+    </a>
+
+    <a routerLink="/admin/packages">
+      Packages
+    </a>
+
+    <a routerLink="/admin/testimonials">
+      Testimonials
+    </a>
+
+    <a routerLink="/admin/enquiries">
+      Enquiries
+    </a>
+
+    <a routerLink="/">
+      ← Website
+    </a>
+
+    <button
+      type="button"
+      class="logout-btn"
+      (click)="logout()"
+    >
+      Logout
+    </button>
+
+  </aside>
+
+
+  <main>
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

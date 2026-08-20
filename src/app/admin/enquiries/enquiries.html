@@ -1,0 +1,342 @@
+<h1>Enquiries</h1>
+
+<p>
+  View and manage Booking, Customize Event and Contact enquiries.
+</p>
+
+@if (successMessage) {
+  <div class="success-message">
+    {{ successMessage }}
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="error-message">
+    {{ errorMessage }}
+  </div>
+}
+
+
+<!-- =========================
+     FILTER TABS
+========================= -->
+
+<div class="enquiry-tabs">
+
+  <button
+    type="button"
+    [class.active]="activeTab === 'ALL'"
+    (click)="applyTab('ALL')"
+  >
+    All
+    <span>{{ count('ALL') }}</span>
+  </button>
+
+  <button
+    type="button"
+    [class.active]="activeTab === 'BOOKING'"
+    (click)="applyTab('BOOKING')"
+  >
+    Bookings
+    <span>{{ count('BOOKING') }}</span>
+  </button>
+
+  <button
+    type="button"
+    [class.active]="activeTab === 'CUSTOMIZE'"
+    (click)="applyTab('CUSTOMIZE')"
+  >
+    Customize
+    <span>{{ count('CUSTOMIZE') }}</span>
+  </button>
+
+  <!-- <button
+    type="button"
+    [class.active]="activeTab === 'CONTACT'"
+    (click)="applyTab('CONTACT')"
+  >
+    Contact
+    <span>{{ count('CONTACT') }}</span>
+  </button> -->
+
+</div>
+
+
+@if (loading) {
+
+  <div class="empty-state">
+    Loading enquiries...
+  </div>
+
+}
+
+
+@if (!loading) {
+
+  <div class="enquiry-list">
+
+    @for (item of filteredItems; track item.type + item._id) {
+
+      <article class="enquiry-card">
+
+        <!-- HEADER -->
+
+        <div class="enquiry-header">
+
+          <div>
+
+            <span class="type-badge">
+              {{ item.type }}
+            </span>
+
+            <h2>
+              {{ item.name }}
+            </h2>
+
+            <small>
+              {{ formatDate(item.createdAt) }}
+            </small>
+
+          </div>
+
+
+          <label class="status-control">
+
+            Status
+
+            <select
+              [ngModel]="item.status"
+              (ngModelChange)="updateStatus(item, $event)"
+            >
+
+              @for (
+                status of getStatusOptions(item);
+                track status
+              ) {
+
+                <option [value]="status">
+                  {{ status }}
+                </option>
+
+              }
+
+            </select>
+
+          </label>
+
+        </div>
+
+
+        <!-- BASIC INFO -->
+
+        <div class="details-grid">
+
+          @if (item.phone) {
+
+            <div>
+              <span>Phone</span>
+
+              <strong>
+                {{ item.phone }}
+              </strong>
+            </div>
+
+          }
+
+          @if (item.email) {
+
+            <div>
+              <span>Email</span>
+
+              <strong>
+                {{ item.email }}
+              </strong>
+            </div>
+
+          }
+
+          @if (item.eventType) {
+
+            <div>
+              <span>Event Type</span>
+
+              <strong>
+                {{ item.eventType }}
+              </strong>
+            </div>
+
+          }
+
+          @if (item.eventDate) {
+
+            <div>
+              <span>Event Date</span>
+
+              <strong>
+                {{ formatDate(item.eventDate) }}
+              </strong>
+            </div>
+
+          }
+
+          @if (item.venue) {
+
+            <div>
+              <span>Venue</span>
+
+              <strong>
+                {{ item.venue }}
+              </strong>
+            </div>
+
+          }
+
+          @if (item.guests !== null) {
+
+            <div>
+              <span>Guests</span>
+
+              <strong>
+                {{ item.guests }}
+              </strong>
+            </div>
+
+          }
+
+          @if (item.subject) {
+
+            <div>
+              <span>Subject</span>
+
+              <strong>
+                {{ item.subject }}
+              </strong>
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- REQUIREMENTS -->
+
+        @if (item.requirements.length) {
+
+          <div class="requirements">
+
+            <h3>
+              Requirements
+            </h3>
+
+            <div>
+
+              @for (
+                requirement of item.requirements;
+                track requirement
+              ) {
+
+                <span>
+                  {{ requirement }}
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+
+        <!-- MESSAGE -->
+
+        @if (item.message) {
+
+          <div class="message-box">
+
+            <span>
+              Message
+            </span>
+
+            <p>
+              {{ item.message }}
+            </p>
+
+          </div>
+
+        }
+
+
+        <!-- REFERENCE PHOTOS -->
+
+        @if (item.referencePhotos.length) {
+
+          <div class="reference-section">
+
+            <h3>
+              Reference Photos
+            </h3>
+
+            <div class="reference-grid">
+
+              @for (
+                photo of item.referencePhotos;
+                track photo.key
+              ) {
+
+                <a
+                  [href]="photo.url"
+                  target="_blank"
+                  rel="noopener"
+                >
+
+                  <img
+                    [src]="photo.url"
+                    [alt]="photo.originalName || 'Reference photo'"
+                  >
+
+                </a>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+
+        <!-- DELETE CUSTOMIZE -->
+
+        @if (item.type === 'CUSTOMIZE') {
+
+          <div class="card-actions">
+
+            <button
+              type="button"
+              class="delete-btn"
+              (click)="deleteCustomize(item)"
+            >
+              Delete Customize Request
+            </button>
+
+          </div>
+
+        }
+
+      </article>
+
+    }
+
+  </div>
+
+}
+
+
+@if (!loading && !filteredItems.length) {
+
+  <div class="empty-state">
+    No enquiries found.
+  </div>
+
+}

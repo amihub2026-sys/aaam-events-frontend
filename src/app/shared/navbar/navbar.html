@@ -1,0 +1,25 @@
+<header class="nav">
+  <a class="brand" routerLink="/" (click)="open=false">
+    <span class="mark">A³M</span><span><b>AAAM</b><small>EVENTS · MADURAI</small></span>
+  </a>
+  <button class="menu" (click)="open=!open" aria-label="Menu">☰</button>
+  <nav [class.open]="open">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <div class="events" (mouseenter)="eventsOpen=true" (mouseleave)="eventsOpen=false">
+      <button (click)="eventsOpen=!eventsOpen">Events <span>⌄</span></button>
+      @if(eventsOpen){
+        <div class="mega">
+          @for(event of events; track event.slug){
+            <a [routerLink]="['/events',event.slug]" (click)="open=false;eventsOpen=false">{{event.title}}</a>
+          }
+        </div>
+      }
+    </div>
+    <a routerLink="/gallery" routerLinkActive="active">Gallery</a>
+    <a routerLink="/packages" routerLinkActive="active">Packages</a>
+    <a routerLink="/customize-event" routerLinkActive="active">Customize</a>
+    <a routerLink="/booking" routerLinkActive="active">Booking</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  </nav>
+</header>

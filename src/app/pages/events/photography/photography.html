@@ -1,0 +1,695 @@
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="capture-hero">
+
+    <div class="capture-hero-content">
+
+        <span class="hero-label">
+            AAAM EVENTS · VISUAL STORIES
+        </span>
+
+        <h1>
+
+            Capture
+
+            <em>
+                the Moment.
+            </em>
+
+        </h1>
+
+        <p>
+
+            Some moments happen only once.
+
+            Capture the smile,
+            the laughter,
+            the celebration
+            and the memory.
+
+        </p>
+
+        <a
+            href="#capture-experience"
+            class="btn yellow">
+
+            Enter the Experience
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     INTRO
+========================================= -->
+
+<section class="capture-intro">
+
+    <span class="eyebrow">
+
+        CAPTURE EVERY MOMENT
+
+    </span>
+
+    <h2>
+
+        Don't just photograph
+        the event.
+
+        <em>
+            Capture the story.
+        </em>
+
+    </h2>
+
+    <p>
+
+        Photography · Videography ·
+        Photo Booth · Selfie Booth ·
+        360° Camera Experience
+
+    </p>
+
+</section>
+
+
+
+<!-- =========================================
+     CAPTURE EXPERIENCE
+========================================= -->
+
+<section
+    id="capture-experience"
+    class="capture-experience">
+
+
+    <!-- =====================================
+         VIDEO
+    ====================================== -->
+
+    <video
+
+        #captureVideo
+
+        autoplay
+        muted
+        loop
+        playsinline
+
+        poster=
+        "/assets/images/home/video-poster.jpg">
+
+        <source
+
+            src=
+            "/assets/videos/capture-story.mp4"
+
+            type=
+            "video/mp4">
+
+    </video>
+
+
+    <div class="video-overlay">
+    </div>
+
+
+
+    <!-- =====================================
+         CAMERA SCREEN
+    ====================================== -->
+
+    <div class="camera-screen">
+
+
+        <!-- LIVE -->
+
+        <div class="live">
+
+            <span>
+            </span>
+
+            LIVE MOMENT
+
+        </div>
+
+
+
+        <!-- FRAME CORNERS -->
+
+        <span class="frame tl">
+        </span>
+
+        <span class="frame tr">
+        </span>
+
+        <span class="frame bl">
+        </span>
+
+        <span class="frame br">
+        </span>
+
+
+
+        <!-- CENTER -->
+
+        <div class="camera-center">
+
+            <div class="focus">
+
+                <span>
+                </span>
+
+            </div>
+
+
+            <small>
+
+                FIND YOUR MOMENT
+
+            </small>
+
+
+            <h2>
+
+                The moment
+                is ready.
+
+            </h2>
+
+
+            <p>
+
+                Press the shutter
+                when you feel it.
+
+            </p>
+
+
+
+            <!-- SHUTTER -->
+
+            <button
+
+                type="button"
+
+                class="shutter"
+
+                (click)="captureMoment()"
+
+                aria-label=
+                "Capture the moment">
+
+                <span>
+                </span>
+
+            </button>
+
+
+            <div class="shutter-label">
+
+                TAP TO CAPTURE
+
+            </div>
+
+        </div>
+
+
+        <!-- COUNTER -->
+
+        <div class="capture-counter">
+
+            {{ capturedMemories.length
+                .toString()
+                .padStart(2, '0') }}
+
+            CAPTURED
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- FLASH -->
+
+    <div
+
+        class="camera-flash"
+
+        [class.active]="isFlashing">
+
+    </div>
+
+
+
+    <!-- HIDDEN CANVAS -->
+
+    <canvas
+
+        #captureCanvas
+
+        class="capture-canvas">
+
+    </canvas>
+
+
+</section>
+
+
+
+<!-- =========================================
+     LATEST CAPTURE
+========================================= -->
+
+@if (
+    isCaptured &&
+    capturedImage
+) {
+
+<section
+    id="captured-result"
+    class="captured-result">
+
+
+    <div class="result-heading">
+
+        <span class="eyebrow">
+
+            MOMENT CAPTURED
+
+        </span>
+
+        <h2>
+
+            You caught
+
+            <em>
+                the moment.
+            </em>
+
+        </h2>
+
+        <p>
+
+            This exact frame has also
+            been added to your
+            Event Film below.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="latest-frame">
+
+
+        <div class="photo-frame">
+
+            <img
+
+                [src]="capturedImage"
+
+                alt=
+                "Captured AAAM event moment">
+
+
+            <div class="frame-brand">
+
+                <strong>
+
+                    AAAM EVENTS
+
+                </strong>
+
+                <span>
+
+                    Capture the Moment
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="latest-actions">
+
+            <button
+
+                type="button"
+
+                class="btn yellow"
+
+                (click)="captureAgain()">
+
+                Capture Another Moment
+
+            </button>
+
+
+            <a
+
+                class=
+                "btn dark-btn"
+
+                href=
+                "#event-film">
+
+                View Event Film
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+}
+
+
+
+<!-- =========================================
+     EVENT FILM / CAPTURED MEMORY LIST
+========================================= -->
+
+<section
+    id="event-film"
+    class="event-film">
+
+
+    <div class="film-heading">
+
+
+        <div>
+
+            <span class="eyebrow">
+
+                YOUR EVENT FILM
+
+            </span>
+
+
+            <h2>
+
+                Moments you've
+
+                <em>
+                    captured.
+                </em>
+
+            </h2>
+
+        </div>
+
+
+
+        <div class="film-count">
+
+            <strong>
+
+                {{ capturedMemories.length
+                    .toString()
+                    .padStart(2, '0') }}
+
+            </strong>
+
+            <span>
+
+                CAPTURED
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+
+    @if (
+        capturedMemories.length === 0
+    ) {
+
+        <div class="empty-film">
+
+            <div class="empty-camera">
+
+                ◎
+
+            </div>
+
+            <h3>
+
+                Your Event Film
+                is waiting.
+
+            </h3>
+
+            <p>
+
+                Capture a moment above
+                and your memories
+                will appear here.
+
+            </p>
+
+        </div>
+
+    }
+
+
+
+    @if (
+        capturedMemories.length > 0
+    ) {
+
+        <div class="memory-list">
+
+
+            @for (
+                memory
+                of capturedMemories;
+
+                track memory.id;
+
+                let i = $index
+            ) {
+
+
+                <article
+                    class="memory-card">
+
+
+                    <div class="memory-number">
+
+                        {{
+                            (
+                                capturedMemories.length
+                                - i
+                            )
+                            .toString()
+                            .padStart(
+                                2,
+                                '0'
+                            )
+                        }}
+
+                    </div>
+
+
+
+                    <div class="memory-image">
+
+                        <img
+
+                            [src]="memory.image"
+
+                            [alt]="memory.title">
+
+                    </div>
+
+
+
+                    <div class="memory-info">
+
+                        <small>
+
+                            CAPTURED MEMORY
+
+                        </small>
+
+                        <h3>
+
+                            {{
+                                memory.title
+                            }}
+
+                        </h3>
+
+                        <p>
+
+                            A moment
+                            worth keeping.
+
+                        </p>
+
+                        <span>
+
+                            {{
+                                memory.capturedAt
+                            }}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <button
+
+                        type="button"
+
+                        class="delete-memory"
+
+                        (click)=
+                        "deleteMemory(
+                            memory.id
+                        )">
+
+                        ×
+
+                    </button>
+
+
+                </article>
+
+
+            }
+
+
+        </div>
+
+    }
+
+
+
+    @if (
+        capturedMemories.length > 0
+    ) {
+
+        <div class="film-actions">
+
+
+            <button
+
+                type="button"
+
+                class="btn yellow"
+
+                (click)="captureAgain()">
+
+                Capture More Moments
+
+            </button>
+
+
+        </div>
+
+    }
+
+
+</section>
+
+
+
+<!-- =========================================
+     REAL DYNAMIC PHOTOGRAPHY GALLERY
+========================================= -->
+
+<section class="photography-gallery">
+
+
+    <div class="gallery-heading">
+
+        <span class="eyebrow">
+
+            AAAM CAPTURED STORIES
+
+        </span>
+
+        <h2>
+
+            Real celebrations.
+
+            <em>
+                Real memories.
+            </em>
+
+        </h2>
+
+        <p>
+
+            Photography uploaded
+            through Event Management
+            will appear here dynamically.
+
+        </p>
+
+    </div>
+
+
+    <app-photo-gallery
+
+        eventType=
+        "photography">
+
+    </app-photo-gallery>
+
+
+</section>
+
+
+
+<!-- =========================================
+     FINAL CTA
+========================================= -->
+
+<section class="photography-cta">
+
+    <span>
+
+        YOUR STORY DESERVES
+        TO BE REMEMBERED
+
+    </span>
+
+    <h2>
+
+        Ready to capture
+        your celebration?
+
+    </h2>
+
+    <a
+
+        routerLink="/booking"
+
+        class="btn yellow">
+
+        Book Photography
+
+    </a>
+
+</section>

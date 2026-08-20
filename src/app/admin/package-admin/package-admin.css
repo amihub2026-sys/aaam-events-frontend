@@ -1,0 +1,451 @@
+:host {
+  display: block;
+}
+
+h1 {
+  margin: 0 0 8px;
+  color: var(--blue);
+}
+
+:host > p {
+  margin: 0 0 25px;
+  color: #667085;
+}
+
+
+/* =========================
+   MESSAGES
+========================= */
+
+.success-message {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #ecfdf3;
+  color: #067647;
+  font-weight: 700;
+}
+
+.error-message {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #fff1f1;
+  color: #b42318;
+  font-weight: 700;
+}
+
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.package-manager {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+
+/* =========================
+   ADD PACKAGE FORM
+========================= */
+
+.package-form {
+  position: sticky;
+  top: 20px;
+
+  padding: 25px;
+  border-radius: 18px;
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.package-form h2 {
+  margin: 0 0 22px;
+  color: var(--blue);
+  font-size: 22px;
+}
+
+.package-form label {
+  display: block;
+  margin-bottom: 18px;
+
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.package-form input,
+.package-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  margin-top: 7px;
+  padding: 12px 13px;
+
+  border: 1px solid #d9dfe8;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #101828;
+
+  font: inherit;
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.package-form textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.6;
+}
+
+.package-form input:focus,
+.package-form textarea:focus {
+  border-color: var(--yellow);
+}
+
+.add-package-btn {
+  width: 100%;
+  padding: 13px 18px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: var(--yellow);
+  color: #111827;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-package-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   PACKAGE LIST
+========================= */
+
+.package-list {
+  min-width: 0;
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+  padding: 20px 22px;
+
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.list-heading span {
+  color: #98a2b3;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+}
+
+.list-heading h2 {
+  margin: 4px 0 0;
+  color: var(--blue);
+}
+
+.list-heading strong {
+  display: grid;
+  place-items: center;
+
+  min-width: 44px;
+  height: 44px;
+
+  padding: 0 8px;
+
+  border-radius: 12px;
+
+  background: var(--yellow);
+  color: #111827;
+
+  font-size: 18px;
+}
+
+
+/* =========================
+   PACKAGE CARD
+========================= */
+
+.package-card {
+  margin-bottom: 16px;
+  padding: 22px;
+
+  border: 1px solid #edf0f4;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.package-card.inactive {
+  opacity: 0.7;
+}
+
+.package-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 18px;
+}
+
+.package-top small {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #98a2b3;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.package-top h3 {
+  margin: 0;
+
+  color: var(--blue);
+
+  font-size: 21px;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  flex-shrink: 0;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background: #dcfae6;
+  color: #067647;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.05em;
+}
+
+.status.off {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+
+/* =========================
+   INCLUDED ITEMS
+========================= */
+
+.package-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.package-items span {
+  padding: 7px 10px;
+
+  border-radius: 8px;
+
+  background: #f5f7fa;
+  color: #475467;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   DISPLAY ORDER
+========================= */
+
+.package-order {
+  padding-top: 17px;
+
+  border-top: 1px solid #edf0f4;
+}
+
+.package-order label {
+  color: #475467;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.package-order label > div {
+  display: flex;
+  gap: 8px;
+
+  margin-top: 7px;
+}
+
+.package-order input {
+  width: 100px;
+
+  padding: 9px 10px;
+
+  border: 1px solid #d9dfe8;
+  border-radius: 8px;
+
+  outline: none;
+}
+
+.package-order button {
+  padding: 9px 15px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: var(--yellow);
+  color: #111827;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.package-actions {
+  display: flex;
+  gap: 9px;
+
+  margin-top: 18px;
+}
+
+.package-actions button {
+  flex: 1;
+
+  padding: 10px 14px;
+
+  border: 0;
+  border-radius: 9px;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.toggle-btn {
+  background: #fff4cc;
+  color: #7a5b00;
+}
+
+.toggle-btn.enable {
+  background: #dcfae6;
+  color: #067647;
+}
+
+.delete-btn {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+
+/* =========================
+   EMPTY / LOADING
+========================= */
+
+.empty-state {
+  padding: 45px 20px;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+  color: #667085;
+
+  text-align: center;
+  font-weight: 600;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+  .package-manager {
+    grid-template-columns: 320px 1fr;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 800px) {
+
+  .package-manager {
+    grid-template-columns: 1fr;
+  }
+
+  .package-form {
+    position: static;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+  .package-form,
+  .package-card {
+    padding: 18px;
+  }
+
+  .package-top {
+    flex-direction: column;
+  }
+
+  .package-actions {
+    flex-direction: column;
+  }
+
+  .package-order label > div {
+    flex-direction: column;
+  }
+
+  .package-order input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+}
