@@ -1,25 +1,129 @@
 <header class="nav">
-  <a class="brand" routerLink="/" (click)="open=false">
-    <span class="mark">A³M</span><span><b>AAAM</b><small>EVENTS · MADURAI</small></span>
+
+  <a
+    class="brand"
+    routerLink="/"
+    (click)="open=false; eventsOpen=false"
+  >
+    <span class="mark">A³M</span>
+
+    <span>
+      <b>AAAM</b>
+      <small>EVENTS · MADURAI</small>
+    </span>
   </a>
-  <button class="menu" (click)="open=!open" aria-label="Menu">☰</button>
+
+
+  <button
+    class="menu"
+    (click)="open=!open"
+    aria-label="Menu"
+  >
+    ☰
+  </button>
+
+
   <nav [class.open]="open">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
-    <a routerLink="/about" routerLinkActive="active">About</a>
-    <div class="events" (mouseenter)="eventsOpen=true" (mouseleave)="eventsOpen=false">
-      <button (click)="eventsOpen=!eventsOpen">Events <span>⌄</span></button>
+
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact:true}"
+      (click)="open=false; eventsOpen=false"
+    >
+      Home
+    </a>
+
+
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+      (click)="open=false; eventsOpen=false"
+    >
+      About
+    </a>
+
+
+  <div
+  class="events"
+  (click)="$event.stopPropagation()"
+>
+<button
+  type="button"
+  class="events-toggle"
+  (click)="eventsOpen = !eventsOpen"
+>
+  <span>Events</span>
+  <span class="events-arrow">⌄</span>
+</button>
+
+
       @if(eventsOpen){
+
         <div class="mega">
+
           @for(event of events; track event.slug){
-            <a [routerLink]="['/events',event.slug]" (click)="open=false;eventsOpen=false">{{event.title}}</a>
+
+            <a
+              [routerLink]="['/events',event.slug]"
+              (click)="open=false; eventsOpen=false"
+            >
+              {{event.title}}
+            </a>
+
           }
+
         </div>
+
       }
+
     </div>
-    <a routerLink="/gallery" routerLinkActive="active">Gallery</a>
-    <a routerLink="/packages" routerLinkActive="active">Packages</a>
-    <a routerLink="/customize-event" routerLinkActive="active">Customize</a>
-    <a routerLink="/booking" routerLinkActive="active">Booking</a>
-    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+
+
+    <a
+      routerLink="/gallery"
+      routerLinkActive="active"
+      (click)="open=false; eventsOpen=false"
+    >
+      Gallery
+    </a>
+
+
+    <a
+      routerLink="/packages"
+      routerLinkActive="active"
+      (click)="open=false; eventsOpen=false"
+    >
+      Packages
+    </a>
+
+
+    <a
+      routerLink="/customize-event"
+      routerLinkActive="active"
+      (click)="open=false; eventsOpen=false"
+    >
+      Customize
+    </a>
+
+
+    <a
+      routerLink="/booking"
+      routerLinkActive="active"
+      (click)="open=false; eventsOpen=false"
+    >
+      Booking
+    </a>
+
+
+    <a
+      routerLink="/contact"
+      routerLinkActive="active"
+      (click)="open=false; eventsOpen=false"
+    >
+      Contact
+    </a>
+
   </nav>
+
 </header>
