@@ -1,12 +1,43 @@
-<section class="event-hero" [style.background-image]="'linear-gradient(90deg,rgba(7,26,61,.88),rgba(7,26,61,.35)),url('+event.heroImage+')'">
- <div class="wrap"><span class="eyebrow">{{event.eyebrow}}</span><h1>{{event.title}}</h1><p>{{event.intro}}</p><a class="btn yellow" routerLink="/customize-event">Customize This Event</a></div>
+<section
+  class="event-hero"
+  [style.background-image]="'linear-gradient(90deg,rgba(7,26,61,.88),rgba(7,26,61,.35)),url('+event.heroImage+')'"
+>
+  <div class="wrap">
+    <span class="eyebrow">{{event.eyebrow}}</span>
+    <h1>{{event.title}}</h1>
+    <p>{{event.intro}}</p>
+    <a class="btn yellow" routerLink="/customize-event">Customize This Event</a>
+  </div>
 </section>
 <section class="section">
- <div class="section-head"><span class="eyebrow dark">WHAT WE MANAGE</span><h2>Everything your celebration needs,<br><em>beautifully coordinated.</em></h2></div>
- <div class="programs">@for(item of event.programs;track item){<div><span>✦</span><b>{{item}}</b></div>}</div>
+  <div class="section-head">
+    <span class="eyebrow dark">WHAT WE MANAGE</span>
+    <h2>
+      Everything your celebration needs,<br /><em>beautifully coordinated.</em>
+    </h2>
+  </div>
+  <div class="programs">
+    @for(item of event.programs;track item){
+    <div><span>✦</span><b>{{item}}</b></div>
+    }
+  </div>
 </section>
 <section class="section pale">
- <div class="section-head"><span class="eyebrow dark">REAL EVENT MOMENTS</span><h2>See the experience.</h2><p>Photos in this section are category-based and ready for dynamic Admin uploads.</p></div>
- <app-photo-gallery [eventType]="event.slug"></app-photo-gallery>
+  <div class="section-head">
+    <span class="eyebrow dark">REAL EVENT MOMENTS</span>
+    <h2>See the experience.</h2>
+    <p>
+      Photos in this section are category-based and ready for dynamic Admin
+      uploads.
+    </p>
+  </div>
+  <app-photo-gallery [eventType]="event.slug"></app-photo-gallery>
 </section>
-<section class="cta"><span>READY WHEN YOU ARE</span><h2>Let's turn your idea into a celebration.</h2><div><a class="btn yellow" routerLink="/booking">Book Your Event</a><a class="btn outline" routerLink="/contact">Talk to AAAM</a></div></section>
+<section class="cta">
+  <span>READY WHEN YOU ARE</span>
+  <h2>Let's turn your idea into a celebration.</h2>
+  <div>
+    <a class="btn yellow" routerLink="/booking">Book Your Event</a
+    ><a class="btn outline" routerLink="/contact">Talk to AAAM</a>
+  </div>
+</section>
