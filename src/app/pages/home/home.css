@@ -180,11 +180,19 @@ h2 em {
   font-size: 18px;
 }
 .final {
-  background: var(--blue);
+  position: relative;
+
+  /* IMPORTANT — show existing home background video */
+  background: transparent;
+
   text-align: center;
   align-items: center;
+  justify-content: center;
+
   min-height: 80vh;
+  color: #ffffff;
 }
+
 .final h2 {
   max-width: 900px;
 }
