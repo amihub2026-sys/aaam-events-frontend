@@ -1,0 +1,117 @@
+<div class="admin-page-title">
+  <div>
+    <h1>{{label()}}</h1>
+    <p class="muted">
+      Search, create, review and manage records. Changes are saved to protected
+      backend APIs.
+    </p>
+  </div>
+  <button class="button" (click)="add()">+ Add New</button>
+</div>
+@if(notice()){
+<p class="admin-notice" role="status">{{notice()}}</p>
+} @if(editing()){
+<div class="admin-card">
+  <div class="admin-page-title">
+    <h2>{{model['_id']?'Edit':'Add'}} {{label()}}</h2>
+    <button (click)="editing.set(false)">✕ Close</button>
+  </div>
+  <form class="resource-form" (ngSubmit)="save()">
+    @for(field of schema();track field.key){
+    <div class="resource-field">
+      @if(field.type==='translated'){
+      <div class="form-grid">
+        <label class="form-field"
+          >{{field.label}} · English<input
+            [name]="field.key+'En'"
+            [(ngModel)]="model[field.key].en"
+            [required]="field.required||false" /></label
+        ><label class="form-field"
+          >{{field.label}} · தமிழ்<input
+            [name]="field.key+'Ta'"
+            [(ngModel)]="model[field.key].ta"
+            [required]="field.required||false"
+        /></label>
+      </div>
+      } @else if(field.type==='image'||field.type==='video'){<app-media-uploader
+        [label]="field.label"
+        [accept]="field.type==='video'?'video/*':'image/*,video/*'"
+        [url]="model[field.key]||''"
+        (urlChange)="setValue(field.key,$event)"
+      />} @else if(field.type==='checkbox'){<label class="check-field"
+        ><input
+          type="checkbox"
+          [name]="field.key"
+          [(ngModel)]="model[field.key]"
+        />
+        {{field.label}}</label
+      >} @else if(field.type==='select'){<label class="form-field"
+        >{{field.label}}<select
+          [name]="field.key"
+          [(ngModel)]="model[field.key]"
+        >
+          @for(opt of field.options||[];track opt){
+          <option [value]="opt">{{opt}}</option>
+          }
+        </select></label
+      >} @else if(field.type==='textarea'||field.type==='json'){<label
+        class="form-field"
+        >{{field.label}}<textarea
+          [name]="field.key"
+          [(ngModel)]="model[field.key]"
+          rows="4"
+        ></textarea></label
+      >} @else{<label class="form-field"
+        >{{field.label}}<input
+          [type]="field.type||'text'"
+          [name]="field.key"
+          [(ngModel)]="model[field.key]"
+          [required]="field.required||false"
+          [autocomplete]="field.type==='password'?'new-password':'off'" /></label
+      >}
+    </div>
+    } @if(resource==='users'){
+    <p class="admin-notice">
+      Passwords are set/reset, never displayed. Only Super Admins should be
+      allowed to manage Admin users; the backend must enforce this permission.
+    </p>
+    }
+    <div class="admin-actions">
+      <button type="submit" class="primary" [disabled]="busy()">
+        {{busy()?'Saving…':'Save Record'}}</button
+      ><button type="button" (click)="editing.set(false)">Cancel</button>
+    </div>
+  </form>
+</div>
+}@else{
+<div class="admin-card">
+  <div class="resource-search">
+    <input
+      type="search"
+      placeholder="Search records"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+      aria-label="Search records"
+    /><span>{{filtered.length}} records</span>
+  </div>
+  <div class="record-list">
+    @for(item of filtered;track item['_id']){
+    <div class="record-row">
+      <div>
+        <strong>{{heading(item)}}</strong
+        ><small
+          >{{item['phone']||item['status']||item['title']?.ta||item['role']||''}}</small
+        >
+      </div>
+      <div class="admin-actions">
+        <button (click)="edit(item)">View / Edit</button
+        ><button (click)="delete(item)" class="danger">Delete</button>
+      </div>
+    </div>
+    }
+  </div>
+  @if(!filtered.length){
+  <p class="empty">No records found.</p>
+  }
+</div>
+}

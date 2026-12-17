@@ -1,0 +1,1 @@
+@media(max-width:800px){.media-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.media-grid{grid-template-columns:1fr}}

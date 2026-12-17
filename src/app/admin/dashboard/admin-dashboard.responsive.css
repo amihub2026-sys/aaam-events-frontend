@@ -1,0 +1,142 @@
+
+/* =========================================
+   AAAM EVENTS — ADMIN DASHBOARD
+   RESPONSIVE CSS
+========================================= */
+
+/* SMALL LAPTOP / TABLET */
+
+@media (max-width: 1100px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-card {
+    padding: 22px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .admin-page-title {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 32px;
+  }
+
+  .admin-page-title > .button {
+    min-height: 43px;
+    padding: 11px 19px;
+  }
+
+  .dashboard-cards {
+    gap: 13px;
+  }
+
+  .dashboard-cards .admin-card {
+    min-height: 145px;
+    padding: 21px;
+  }
+
+  .dashboard-cards .admin-card > strong {
+    font-size: 36px;
+  }
+
+  .quick-actions {
+    gap: 11px;
+  }
+
+  .quick-actions a {
+    min-height: 55px;
+    padding: 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .admin-page-title {
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 29px;
+  }
+
+  .admin-page-title .muted {
+    font-size: 12px;
+  }
+
+  .admin-page-title > .button {
+    width: 100%;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 19px;
+  }
+
+  .dashboard-cards .admin-card {
+    min-height: 132px;
+    gap: 18px;
+    padding: 18px 15px 18px 19px;
+    border-radius: 12px;
+  }
+
+  .dashboard-cards .admin-card > span {
+    font-size: 11px;
+  }
+
+  .dashboard-cards .admin-card > strong {
+    font-size: 29px;
+  }
+
+  .admin-card {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .admin-card h2 {
+    font-size: 19px;
+    margin-bottom: 16px;
+  }
+
+  .quick-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .quick-actions a {
+    min-height: 51px;
+    padding: 13px 15px;
+    font-size: 12px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .dashboard-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-cards .admin-card {
+    min-height: 115px;
+  }
+
+  .dashboard-cards .admin-card > strong {
+    font-size: 34px;
+  }
+}

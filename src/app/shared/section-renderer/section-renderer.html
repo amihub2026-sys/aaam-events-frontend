@@ -1,0 +1,84 @@
+@for(section of sections;track
+section._id||section.id||$index){@if(section.active){
+<section
+  class="dynamic-section"
+  [class.has-image]="section.background?.type==='image'"
+  [style.background-image]="section.background?.type==='image' && section.background?.imageUrl ? 'url(' + section.background?.imageUrl + ')' : ''"
+  [style.background-color]="section.background?.type==='color' ? section.background?.color : ''"
+  [style.background-position]="section.background?.position || 'center'"
+>
+  @if(section.background?.type==='video'&&section.background?.videoUrl){<video
+    class="section-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    [attr.poster]="section.background?.posterUrl||null"
+  >
+    <source [src]="section.background?.videoUrl" type="video/mp4" /></video
+  >}
+  @if(section.background?.mobileImageUrl&&section.background?.type==='image'){
+  <div
+    class="section-mobile-image"
+    [style.background-image]="'url('+section.background?.mobileImageUrl+')'"
+  ></div>
+  } @if((section.background?.overlayOpacity||0)>0){
+  <div
+    class="section-overlay"
+    [style.opacity]="section.background?.overlayOpacity||0"
+  ></div>
+  }
+  <div class="section-content container" appReveal>
+    @if(section.type==='gallery'){
+    <div class="section-title">
+      <span class="eyebrow">AAAM EVENTS</span>
+      <h2>{{language.t(section.title)}}</h2>
+      <p>{{language.t(section.subtitle)}}</p>
+    </div>
+    <app-showcase-gallery [items]="section.media||[]" />
+       } @else if (section.type === 'cards' || section.type === 'services' || section.type === 'stats') {
+    <div class="section-title">
+      <span class="eyebrow">AAAM EVENTS</span>
+      <h2>{{language.t(section.title)}}</h2>
+      <p>{{language.t(section.body)}}</p>
+    </div>
+    <div class="section-cards">
+      @for(item of section.items||[];track $index){
+      <article class="section-card">
+        @if(item.imageUrl){<img
+          [src]="item.imageUrl"
+          [alt]="language.t(item.title)"
+          loading="lazy"
+        />}
+        <div class="section-card-body">
+          <h3>{{language.t(item.title)}}</h3>
+          <p>{{language.t(item.body)}}</p>
+        </div>
+      </article>
+      }
+    </div>
+    }@else{
+    <div class="section-copy" [class.split]="section.imageUrl">
+      <div>
+        <span class="eyebrow">AAAM EVENTS</span>
+        <h2>{{language.t(section.title)}}</h2>
+        @if(section.subtitle){
+        <h3>{{language.t(section.subtitle)}}</h3>
+        }
+        <p class="rich-text">{{language.t(section.body)}}</p>
+        @if(section.buttonUrl){<a
+          class="button"
+          [routerLink]="section.buttonUrl"
+          >{{language.t(section.buttonText)||'Explore'}} →</a
+        >}
+      </div>
+      @if(section.imageUrl){<img
+        [src]="section.imageUrl"
+        [alt]="language.t(section.title)"
+        loading="lazy"
+      />}
+    </div>
+    }
+  </div>
+</section>
+}}

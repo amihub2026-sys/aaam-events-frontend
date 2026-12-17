@@ -1,242 +1,32 @@
-import { Routes } from '@angular/router';
-
-import { Home } from './pages/home/home';
-import { About } from './pages/about/about';
-import { Gallery } from './pages/gallery/gallery';
-import { Packages } from './pages/packages/packages';
-import { CustomizeEvent } from './pages/customize-event/customize-event';
-import { Booking } from './pages/booking/booking';
-import { Contact } from './pages/contact/contact';
-
-import { WeddingTraditional } from './pages/events/wedding-traditional/wedding-traditional';
-import { Celebrations } from './pages/events/celebrations/celebrations';
-import { Corporate } from './pages/events/corporate/corporate';
-import { SchoolCollege } from './pages/events/school-college/school-college';
-import { ExhibitionFestival } from './pages/events/exhibition-festival/exhibition-festival';
-import { Commercial } from './pages/events/commercial/commercial';
-import { WelcomeStalls } from './pages/events/welcome-stalls/welcome-stalls';
-import { WeddingStalls } from './pages/events/wedding-stalls/wedding-stalls';
-import { FoodStalls } from './pages/events/food-stalls/food-stalls';
-import { Entertainment } from './pages/events/entertainment/entertainment';
-import { Decoration } from './pages/events/decoration/decoration';
-import { EntryConcepts } from './pages/events/entry-concepts/entry-concepts';
-import { Infrastructure } from './pages/events/infrastructure/infrastructure';
-import { CompleteManagement } from './pages/events/complete-management/complete-management';
-import { Photography } from './pages/events/photography/photography';
-
-import { AdminLogin } from './admin/admin-login/admin-login';
-
-import { AdminShell } from './admin/admin-shell/admin-shell';
-import { Dashboard } from './admin/dashboard/dashboard';
-import { PhotoManagement } from './admin/photo-management/photo-management';
-import { Enquiries } from './admin/enquiries/enquiries';
-import { GalleryAdmin } from './admin/gallery-admin/gallery-admin';
-import { PackageAdmin } from './admin/package-admin/package-admin';
-import { TestimonialAdmin } from './admin/testimonial-admin/testimonial-admin';
-
-import { adminAuthGuard } from './core/guards/admin-auth.guard';
-
-export const routes: Routes = [
-
-  /* =========================
-     PUBLIC ROUTES
-  ========================= */
-
-  {
-    path: '',
-    component: Home
-  },
-
-  {
-    path: 'about',
-    component: About
-  },
-
-  {
-    path: 'events/wedding-traditional',
-    component: WeddingTraditional
-  },
-
-  {
-    path: 'events/celebrations',
-    component: Celebrations
-  },
-
-  {
-    path: 'events/corporate',
-    component: Corporate
-  },
-
-  {
-    path: 'events/school-college',
-    component: SchoolCollege
-  },
-
-  {
-    path: 'events/exhibition-festival',
-    component: ExhibitionFestival
-  },
-
-  {
-    path: 'events/commercial',
-    component: Commercial
-  },
-
-  {
-    path: 'events/welcome-stalls',
-    component: WelcomeStalls
-  },
-
-  {
-    path: 'events/wedding-stalls',
-    component: WeddingStalls
-  },
-
-  {
-    path: 'events/food-stalls',
-    component: FoodStalls
-  },
-
-  {
-    path: 'events/entertainment',
-    component: Entertainment
-  },
-
-  {
-    path: 'events/decoration',
-    component: Decoration
-  },
-
-  {
-    path: 'events/entry-concepts',
-    component: EntryConcepts
-  },
-
-  {
-    path: 'events/infrastructure',
-    component: Infrastructure
-  },
-
-  {
-    path: 'events/complete-management',
-    component: CompleteManagement
-  },
-
-  {
-    path: 'events/photography',
-    component: Photography
-  },
-
-  {
-    path: 'gallery',
-    component: Gallery
-  },
-
-  {
-    path: 'packages',
-    component: Packages
-  },
-
-  {
-    path: 'customize-event',
-    component: CustomizeEvent
-  },
-
-  {
-    path: 'booking',
-    component: Booking
-  },
-
-  {
-    path: 'contact',
-    component: Contact
-  },
-
-  /* =========================
-     ADMIN LOGIN
-  ========================= */
-
-  {
-    path: 'admin/login',
-    component: AdminLogin
-  },
-
-  /* =========================
-     PROTECTED ADMIN ROUTES
-  ========================= */
-
-  {
-    path: 'admin',
-    component: AdminShell,
-    canActivate: [adminAuthGuard],
-
-    children: [
-
-      {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: 'dashboard'
-      },
-
-      {
-        path: 'dashboard',
-        component: Dashboard
-      },
-
-      {
-        path: 'home',
-        component: PhotoManagement,
-        data: {
-          section: 'HOME'
-        }
-      },
-
-      {
-        path: 'about',
-        component: PhotoManagement,
-        data: {
-          section: 'ABOUT'
-        }
-      },
-
-      {
-        path: 'events',
-        component: PhotoManagement,
-        data: {
-          section: 'EVENT'
-        }
-      },
-
-      {
-        path: 'gallery',
-        component: GalleryAdmin
-      },
-
-      {
-        path: 'packages',
-        component: PackageAdmin
-      },
-
-      {
-        path: 'testimonials',
-        component: TestimonialAdmin
-      },
-
-      {
-        path: 'enquiries',
-        component: Enquiries
-      }
-
-    ]
-  },
-
-  /* =========================
-     FALLBACK
-  ========================= */
-
-  {
-    path: '**',
-    redirectTo: ''
-  }
-
+import {Routes} from '@angular/router';import {Home} from './pages/home/home';import {DynamicPage} from './pages/dynamic-page/dynamic-page';import {EventsList} from './pages/events-list/events-list';import {EventDetail} from './pages/event-detail/event-detail';import {CategoryDetail} from './pages/category-detail/category-detail';import {MediaPage} from './pages/media-page/media-page';import {PackagesPage} from './pages/packages-page/packages-page';import {PlanEvent} from './pages/plan-event/plan-event';
+import {AdminLogin} from './admin/login/admin-login';import {AdminLayout} from './admin/layout/admin-layout';import {AdminDashboard} from './admin/dashboard/admin-dashboard';import {PageBuilder} from './admin/page-builder/page-builder';import {EventsManager} from './admin/events-manager/events-manager';import {CategoriesManager} from './admin/categories-manager/categories-manager';import {ResourceManager} from './admin/resource-manager/resource-manager';import {SpinManager} from './admin/spin-manager/spin-manager';import {adminGuard} from './admin/auth-guard';
+export const routes:Routes=[
+{path:'',component:Home,title:'AAAM EVENTS | Madurai'},
+{path:'about',component:DynamicPage,data:{pageKey:'about'},title:'About AAAM EVENTS'},
+{path:'events',component:EventsList,title:'Events | AAAM EVENTS'},
+{path:'events/:slug/category/:nodeSlug',component:CategoryDetail},
+{path:'events/:slug',component:EventDetail},
+{path:'gallery',component:MediaPage},
+{path:'packages',component:PackagesPage},
+{path:'plan-your-event',component:PlanEvent},
+{path:'contact',component:DynamicPage,data:{pageKey:'contact'}},
+{path:'admin/login',component:AdminLogin},
+{path:'admin',component:AdminLayout,canActivate:[adminGuard],children:[
+{path:'',pathMatch:'full',redirectTo:'dashboard'},
+{path:'dashboard',component:AdminDashboard},
+{path:'pages',component:PageBuilder},
+{path:'events',component:EventsManager},
+{path:'events/:eventId/categories',component:CategoriesManager},
+{path:'spin',component:SpinManager},
+{path:'media',component:ResourceManager,data:{resource:'media'}},
+{path:'packages',component:ResourceManager,data:{resource:'packages'}},
+{path:'testimonials',component:ResourceManager,data:{resource:'testimonials'}},
+{path:'clients',component:ResourceManager,data:{resource:'clients'}},
+{path:'enquiries',component:ResourceManager,data:{resource:'enquiries'}},
+{path:'bookings',component:ResourceManager,data:{resource:'bookings'}},
+{path:'follow-ups',component:ResourceManager,data:{resource:'follow-ups'}},
+{path:'users',component:ResourceManager,data:{resource:'users'}},
+{path:'settings',component:ResourceManager,data:{resource:'settings'}}
+]},
+{path:'**',redirectTo:''}
 ];

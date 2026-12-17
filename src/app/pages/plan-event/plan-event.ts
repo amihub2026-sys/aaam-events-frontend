@@ -1,0 +1,1 @@
+import {Component} from '@angular/core';import {LeadForm} from '../../shared/lead-form/lead-form';@Component({selector:'app-plan-event',standalone:true,imports:[LeadForm],templateUrl:'./plan-event.html',styleUrls:['./plan-event.css','./plan-event.responsive.css']})export class PlanEvent{}

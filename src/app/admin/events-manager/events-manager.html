@@ -1,0 +1,249 @@
+<div class="admin-page-title">
+  <div>
+    <h1>Events Management</h1>
+    <p class="muted">
+      Publish events, edit bilingual details, manage backgrounds and select the
+      six homepage features.
+    </p>
+  </div>
+  <button class="button" (click)="add()">+ Add Event</button>
+</div>
+@if(notice()){
+<p class="admin-notice" role="status">{{notice()}}</p>
+} @if(editing()){
+<div class="admin-card">
+  <div class="admin-page-title">
+    <h2>{{model._id?'Edit Event':'Create Event'}}</h2>
+    <button type="button" (click)="cancel()">✕ Close</button>
+  </div>
+  <form (ngSubmit)="save()" class="admin-form">
+    <div class="form-grid">
+      <label class="form-field"
+        >Event Name · English *<input
+          name="nameEn"
+          [(ngModel)]="model.title.en"
+          required /></label
+      ><label class="form-field"
+        >Event Name · தமிழ் *<input
+          name="nameTa"
+          [(ngModel)]="model.title.ta"
+          required /></label
+      ><label class="form-field"
+        >Subtitle · English<input
+          name="subtitleEn"
+          [(ngModel)]="model.subtitle!.en" /></label
+      ><label class="form-field"
+        >Subtitle · தமிழ்<input
+          name="subtitleTa"
+          [(ngModel)]="model.subtitle!.ta"
+      /></label>
+    </div>
+    <label class="form-field"
+      >URL Slug (leave empty for backend generation)<input
+        name="slug"
+        [(ngModel)]="model.slug"
+        placeholder="birthday-kids"
+    /></label>
+    <div class="form-grid">
+      <label class="form-field"
+        >Introduction · English<textarea
+          name="descEn"
+          [(ngModel)]="model.description!.en"
+        ></textarea></label
+      ><label class="form-field"
+        >Introduction · தமிழ்<textarea
+          name="descTa"
+          [(ngModel)]="model.description!.ta"
+        ></textarea>
+      </label>
+    </div>
+    <h3 class="admin-section-title">Event Images & Backgrounds</h3>
+    <div class="form-grid">
+      <app-media-uploader
+        label="Events Card Image"
+        [url]="model.imageUrl||''"
+        (urlChange)="model.imageUrl=$event"
+      /><app-media-uploader
+        label="Event Header Image"
+        [url]="model.heroImageUrl||''"
+        (urlChange)="model.heroImageUrl=$event"
+      /><app-media-uploader
+        label="Homepage Featured Image"
+        [url]="model.featuredImageUrl||''"
+        (urlChange)="model.featuredImageUrl=$event"
+      /><app-media-uploader
+        label="Full Page Background Image"
+        [url]="model.background?.imageUrl||''"
+        (urlChange)="model.background!.imageUrl=$event"
+      /><app-media-uploader
+        label="Mobile Background Image"
+        [url]="model.background?.mobileImageUrl||''"
+        (urlChange)="model.background!.mobileImageUrl=$event"
+      />
+    </div>
+    <div class="form-grid">
+      <label class="form-field"
+        >Background Position<select
+          name="position"
+          [(ngModel)]="model.background!.position"
+        >
+          <option value="center">Center</option>
+          <option value="top">Top</option>
+          <option value="bottom">Bottom</option>
+        </select></label
+      ><label class="form-field"
+        >Overlay Opacity (0 for no overlay)<input
+          type="number"
+          min="0"
+          max="0.6"
+          step="0.05"
+          name="overlay"
+          [(ngModel)]="model.background!.overlayOpacity" /></label
+      ><label class="form-field"
+        >Display Order<input
+          name="order"
+          type="number"
+          [(ngModel)]="model.displayOrder" /></label
+      ><label class="form-field"
+        >Homepage Feature Order<input
+          name="featuredOrder"
+          type="number"
+          [(ngModel)]="model.featuredOrder"
+      /></label>
+    </div>
+    <div class="checks">
+      <label
+        ><input type="checkbox" name="active" [(ngModel)]="model.active" />
+        Published</label
+      ><label
+        ><input type="checkbox" name="featured" [(ngModel)]="model.featured" />
+        Feature on Homepage</label
+      >
+    </div>
+    <h3 class="admin-section-title">Extra Event Page Sections</h3>
+    <p class="muted">
+      Add unique sections with bilingual text and individual background images.
+      The normal hero, services, gallery, packages, reviews and booking sections
+      remain available automatically.
+    </p>
+    @for(section of model.sections||[];track $index;let i=$index){
+    <div class="extra-event-section">
+      <div class="form-grid">
+        <label class="form-field"
+          >Section Type<select
+            [name]="'sectionType'+i"
+            [(ngModel)]="section.type"
+          >
+            <option value="text">Text</option>
+            <option value="image-text">Image & Text</option>
+            <option value="cards">Cards</option>
+            <option value="gallery">Gallery</option>
+            <option value="cta">Call to Action</option>
+            <option value="faq">FAQ</option>
+          </select></label
+        ><label class="form-field"
+          >Display Order<input
+            type="number"
+            [name]="'sectionOrder'+i"
+            [(ngModel)]="section.displayOrder" /></label
+        ><label class="form-field"
+          >Heading · English<input
+            [name]="'sectionEn'+i"
+            [(ngModel)]="section.title.en" /></label
+        ><label class="form-field"
+          >Heading · தமிழ்<input
+            [name]="'sectionTa'+i"
+            [(ngModel)]="section.title.ta" /></label
+        ><label class="form-field"
+          >Content · English<textarea
+            [name]="'sectionBodyEn'+i"
+            [(ngModel)]="section.body!.en"
+          ></textarea></label
+        ><label class="form-field"
+          >Content · தமிழ்<textarea
+            [name]="'sectionBodyTa'+i"
+            [(ngModel)]="section.body!.ta"
+          ></textarea>
+        </label>
+      </div>
+      <div class="form-grid">
+        <app-media-uploader
+          label="Content Image"
+          [url]="section.imageUrl||''"
+          (urlChange)="section.imageUrl=$event"
+        /><app-media-uploader
+          label="Section Background Image"
+          [url]="section.background?.imageUrl||''"
+          (urlChange)="section.background!.imageUrl=$event"
+        />
+      </div>
+      <label
+        ><input
+          type="checkbox"
+          [name]="'sectionActive'+i"
+          [(ngModel)]="section.active"
+        />
+        Published</label
+      ><button class="section-delete" type="button" (click)="removeSection(i)">
+        Remove Section
+      </button>
+    </div>
+    }
+    <div class="admin-actions">
+      <button type="button" (click)="addSection('text')">
+        + Add Text Section</button
+      ><button type="button" (click)="addSection('image-text')">
+        + Add Image + Text</button
+      ><button type="button" (click)="addSection('cards')">+ Add Cards</button>
+    </div>
+    <div class="admin-actions">
+      <button class="primary" type="submit" [disabled]="busy()">
+        {{busy()?'Saving…':'Save Event'}}</button
+      ><button type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>
+}@else{
+<div class="admin-card admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Published</th>
+        <th>Featured</th>
+        <th>Categories & Services</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(item of items();track item._id){
+      <tr>
+        <td>
+          <strong>{{item.title.en}}</strong><br /><small
+            >{{item.title.ta}}</small
+          >
+        </td>
+        <td>{{item.active?'Yes':'Draft'}}</td>
+        <td>{{item.featured?'★ Featured':'—'}}</td>
+        <td>
+          <a
+            class="text-link"
+            [routerLink]="['/admin/events',item._id,'categories']"
+            >Manage Categories →</a
+          >
+        </td>
+        <td>
+          <div class="admin-actions">
+            <button (click)="edit(item)">Edit</button
+            ><button class="danger" (click)="remove(item)">Delete</button>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  @if(!items().length){
+  <p class="empty">No events yet. Create your first event.</p>
+  }
+</div>
+}

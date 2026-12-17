@@ -1,0 +1,9 @@
+<header class="header"><div class="header-inner"><a class="brand" routerLink="/" (click)="close()"><img src="/assets/aaamevents.png" alt="AAAM EVENTS"/></a><button class="hamburger" type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-label="Toggle menu">☰</button><nav [class.open]="menu()" aria-label="Main navigation">
+<a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="close()">{{language.ui('home')}}</a>
+<a routerLink="/about" routerLinkActive="active" (click)="close()">{{language.ui('about')}}</a>
+<a routerLink="/events" routerLinkActive="active" (click)="close()">{{language.ui('events')}}</a>
+<a routerLink="/gallery" routerLinkActive="active" (click)="close()">{{language.ui('gallery')}}</a>
+<a routerLink="/packages" routerLinkActive="active" (click)="close()">{{language.ui('packages')}}</a>
+<a routerLink="/contact" routerLinkActive="active" (click)="close()">{{language.ui('contact')}}</a>
+<div class="language"><button type="button" [class.selected]="language.lang()==='en'" (click)="language.set('en')">EN</button><span>/</span><button type="button" [class.selected]="language.lang()==='ta'" (click)="language.set('ta')">தமிழ்</button></div>
+<a class="plan" routerLink="/plan-your-event" (click)="close()">{{language.ui('plan')}} ↗</a></nav></div></header>

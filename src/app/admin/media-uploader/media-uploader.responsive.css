@@ -1,0 +1,56 @@
+
+/* ==========================================
+   AAAM EVENTS — MEDIA UPLOADER
+   RESPONSIVE CSS
+========================================== */
+
+@media (max-width: 768px) {
+  .media-uploader {
+    padding: 15px;
+    min-height: 110px;
+  }
+}
+
+@media (max-width: 550px) {
+  .media-uploader {
+    gap: 10px;
+    padding: 13px;
+    border-radius: 11px;
+  }
+
+  .upload-label {
+    gap: 9px;
+    font-size: 12px;
+  }
+
+  .upload-label input[type="file"] {
+    min-height: 43px;
+    padding: 7px;
+    font-size: 11px;
+  }
+
+  .upload-label input[type="file"]::file-selector-button {
+    margin-right: 7px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .preview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .preview button {
+    min-height: 35px;
+  }
+}
+
+@media (max-width: 360px) {
+  .media-uploader {
+    padding: 10px;
+  }
+
+  .upload-label input[type="file"] {
+    font-size: 10px;
+  }
+}

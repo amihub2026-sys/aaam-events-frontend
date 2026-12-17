@@ -1,0 +1,1 @@
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px}.media-grid figure{margin:0}.media-grid img{height:250px;width:100%;object-fit:cover;border-radius:14px}.media-grid figcaption{margin-top:10px;font-weight:700}

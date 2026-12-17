@@ -1,0 +1,1 @@
+@media(max-width:680px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px}.foot-grid>div:first-child{grid-column:1/-1}}

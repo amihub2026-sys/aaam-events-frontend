@@ -1,0 +1,770 @@
+
+<!-- ======================================
+     AAAM EVENTS — DYNAMIC PAGE BUILDER
+====================================== -->
+
+<div class="admin-page-title">
+  <div>
+    <h1>Dynamic Page Builder</h1>
+    <p class="muted">
+      Manage bilingual content, page sections, backgrounds,
+      animations and website appearance.
+    </p>
+  </div>
+
+  <div class="admin-actions">
+    <button
+      type="button"
+      class="primary"
+      (click)="save()"
+      [disabled]="busy()"
+    >
+      {{ busy() ? 'Saving...' : 'Save Page' }}
+    </button>
+
+    <button
+      type="button"
+      class="preview-main-button"
+      (click)="previewFullPage()"
+    >
+      Preview Changes ↗
+    </button>
+
+    <a
+      [href]="'/' + (pageKey === 'home' ? '' : pageKey)"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View Live Website ↗
+    </a>
+  </div>
+</div>
+
+@if (notice()) {
+  <p class="admin-notice" role="status">
+    {{ notice() }}
+  </p>
+}
+
+<!-- ======================================
+     PAGE SELECTION
+====================================== -->
+
+<div class="admin-card page-settings">
+  <label class="form-field">
+    Choose Website Page
+
+    <select
+      [(ngModel)]="pageKey"
+      (ngModelChange)="load()"
+    >
+      @for (key of available; track key) {
+        <option [value]="key">
+          {{ key }}
+        </option>
+      }
+    </select>
+  </label>
+
+  @if (page()) {
+    <div class="form-grid">
+      <label class="form-field">
+        Page Title · English
+        <input
+          [(ngModel)]="page()!.title.en"
+          name="pageEn"
+        />
+      </label>
+
+      <label class="form-field">
+        Page Title · தமிழ்
+        <input
+          [(ngModel)]="page()!.title.ta"
+          name="pageTa"
+        />
+      </label>
+    </div>
+  }
+</div>
+
+<!-- ======================================
+     PAGE BUILDER CONTENT
+====================================== -->
+
+<div class="builder-grid">
+
+  <!-- LEFT: SECTION MANAGEMENT -->
+
+  <div class="admin-card">
+    <h2>Sections · {{ pageKey }}</h2>
+
+    <p class="muted">
+      Select a section to edit. Use arrows to reorder.
+    </p>
+
+    <div class="section-list">
+
+      @for (
+        s of sections;
+        track s._id || s.id || $index;
+        let i = $index
+      ) {
+        <div
+          class="section-row"
+          [class.selected]="editIndex() === i"
+        >
+
+          <button
+            type="button"
+            class="section-name"
+            (click)="editIndex.set(i)"
+          >
+            <strong>
+              {{ s.title.en || s.type }}
+            </strong>
+
+            <small>
+              {{ s.type }} ·
+              {{ s.active ? 'Published' : 'Hidden' }}
+            </small>
+          </button>
+
+          <div class="section-buttons">
+
+            <button
+              type="button"
+              (click)="move(i, -1)"
+              [disabled]="i === 0"
+              aria-label="Move up"
+            >
+              ↑
+            </button>
+
+            <button
+              type="button"
+              (click)="move(i, 1)"
+              [disabled]="i === sections.length - 1"
+              aria-label="Move down"
+            >
+              ↓
+            </button>
+
+            <button
+              type="button"
+              (click)="remove(i)"
+              aria-label="Remove section"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      }
+
+    </div>
+
+    <div class="add-section">
+      <strong>Add New Section</strong>
+
+      <div class="type-grid">
+        @for (type of types; track type) {
+          <button
+            type="button"
+            (click)="add(type)"
+          >
+            + {{ type }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: SECTION EDITOR -->
+
+  <div class="admin-card editor">
+
+    @if (current; as s) {
+
+      <div class="editor-heading-row">
+        <div>
+          <h2>Edit Section</h2>
+          <p class="muted">
+            Edit your content and preview before saving.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="preview-section-button"
+          (click)="previewSection()"
+        >
+          Preview Section ↗
+        </button>
+      </div>
+
+      <div class="admin-form">
+
+        <!-- BASIC CONTENT -->
+
+        <div class="form-grid">
+
+          <label class="form-field">
+            Section Type
+
+            <select [(ngModel)]="s.type">
+              @for (type of types; track type) {
+                <option [value]="type">
+                  {{ type }}
+                </option>
+              }
+            </select>
+          </label>
+
+          <label class="form-field">
+            Animation
+
+            <select [(ngModel)]="s.background!.effect">
+              <option value="none">None</option>
+              <option value="fade">Fade Reveal</option>
+              <option value="parallax">Parallax</option>
+              <option value="zoom">Cinematic Zoom</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            Heading · English
+            <input [(ngModel)]="s.title.en" />
+          </label>
+
+          <label class="form-field">
+            Heading · தமிழ்
+            <input [(ngModel)]="s.title.ta" />
+          </label>
+
+          <label class="form-field">
+            Subtitle · English
+            <input [(ngModel)]="s.subtitle!.en" />
+          </label>
+
+          <label class="form-field">
+            Subtitle · தமிழ்
+            <input [(ngModel)]="s.subtitle!.ta" />
+          </label>
+
+          <label class="form-field">
+            Description · English
+            <textarea
+              [(ngModel)]="s.body!.en"
+            ></textarea>
+          </label>
+
+          <label class="form-field">
+            Description · தமிழ்
+            <textarea
+              [(ngModel)]="s.body!.ta"
+            ></textarea>
+          </label>
+
+        </div>
+
+        <!-- CONTENT & BUTTONS -->
+
+        <h3 class="admin-section-title">
+          Content & Buttons
+        </h3>
+
+        <div class="form-grid">
+
+          <app-media-uploader
+            label="Section Content Image"
+            [url]="s.imageUrl || ''"
+            (urlChange)="s.imageUrl = $event"
+          />
+
+          <label class="form-field">
+            Button Link
+            <input [(ngModel)]="s.buttonUrl" />
+          </label>
+
+          <label class="form-field">
+            Button Text · English
+            <input [(ngModel)]="s.buttonText!.en" />
+          </label>
+
+          <label class="form-field">
+            Button Text · தமிழ்
+            <input [(ngModel)]="s.buttonText!.ta" />
+          </label>
+
+        </div>
+
+        <!-- BACKGROUND -->
+
+        <h3 class="admin-section-title">
+          Background Appearance
+        </h3>
+
+        <div class="form-grid">
+
+          <label class="form-field">
+            Background Type
+
+            <select [(ngModel)]="s.background!.type">
+              <option value="none">Transparent</option>
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+              <option value="color">Color</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            Background Color
+
+            <input
+              type="color"
+              [(ngModel)]="s.background!.color"
+            />
+          </label>
+
+          <app-media-uploader
+            label="Desktop Background Image"
+            [url]="s.background?.imageUrl || ''"
+            (urlChange)="s.background!.imageUrl = $event"
+          />
+
+          <app-media-uploader
+            label="Mobile Background Image"
+            [url]="s.background?.mobileImageUrl || ''"
+            (urlChange)="s.background!.mobileImageUrl = $event"
+          />
+
+          <app-media-uploader
+            label="Background Video"
+            accept="video/*"
+            [url]="s.background?.videoUrl || ''"
+            (urlChange)="s.background!.videoUrl = $event"
+          />
+
+          <app-media-uploader
+            label="Video Poster"
+            [url]="s.background?.posterUrl || ''"
+            (urlChange)="s.background!.posterUrl = $event"
+          />
+
+          <label class="form-field">
+            Background Position
+
+            <select [(ngModel)]="s.background!.position">
+              <option value="center">Center</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            Overlay Opacity · Default 0
+
+            <input
+              type="number"
+              min="0"
+              max="0.6"
+              step="0.05"
+              [(ngModel)]="s.background!.overlayOpacity"
+            />
+          </label>
+
+        </div>
+
+        <!-- SECTION ITEMS -->
+
+        @if (
+          s.type === 'cards' ||
+          s.type === 'services' ||
+          s.type === 'stats' ||
+          s.type === 'faq'
+        ) {
+
+          <h3 class="admin-section-title">
+            Section Items
+          </h3>
+
+          @for (
+            item of s.items || [];
+            track $index;
+            let i = $index
+          ) {
+
+            <div class="builder-item">
+              <div class="form-grid">
+
+                <label class="form-field">
+                  Item Title · English
+                  <input [(ngModel)]="item.title.en" />
+                </label>
+
+                <label class="form-field">
+                  Item Title · தமிழ்
+                  <input [(ngModel)]="item.title.ta" />
+                </label>
+
+                <label class="form-field">
+                  Details · English
+                  <textarea [(ngModel)]="item.body!.en"></textarea>
+                </label>
+
+                <label class="form-field">
+                  Details · தமிழ்
+                  <textarea [(ngModel)]="item.body!.ta"></textarea>
+                </label>
+
+              </div>
+
+              <app-media-uploader
+                label="Item Image"
+                [url]="item.imageUrl || ''"
+                (urlChange)="item.imageUrl = $event"
+              />
+
+              <button
+                type="button"
+                (click)="removeItem(i)"
+              >
+                Remove Item
+              </button>
+            </div>
+          }
+
+          <button
+            type="button"
+            (click)="addItem()"
+          >
+            + Add Card / Item
+          </button>
+        }
+
+        <!-- GALLERY -->
+
+        @if (s.type === 'gallery') {
+
+          <h3 class="admin-section-title">
+            Gallery Media
+          </h3>
+
+          <p class="muted">
+            Upload photographs and videos with
+            English and Tamil captions.
+          </p>
+
+          @for (
+            media of s.media || [];
+            track media._id;
+            let i = $index
+          ) {
+
+            <div class="builder-item">
+              <div class="form-grid">
+
+                <label class="form-field">
+                  Media Title · English
+                  <input [(ngModel)]="media.title!.en" />
+                </label>
+
+                <label class="form-field">
+                  Media Title · தமிழ்
+                  <input [(ngModel)]="media.title!.ta" />
+                </label>
+
+                <label class="form-field">
+                  Caption · English
+                  <input [(ngModel)]="media.caption!.en" />
+                </label>
+
+                <label class="form-field">
+                  Caption · தமிழ்
+                  <input [(ngModel)]="media.caption!.ta" />
+                </label>
+
+              </div>
+
+              <app-media-uploader
+                [label]="media.type === 'video'
+                  ? 'Upload Video'
+                  : 'Upload Photo'"
+                [accept]="media.type === 'video'
+                  ? 'video/*'
+                  : 'image/*'"
+                [url]="media.url"
+                (urlChange)="media.url = $event"
+              />
+
+              <button
+                type="button"
+                (click)="removeMedia(i)"
+              >
+                Remove Media
+              </button>
+            </div>
+          }
+
+          <div class="admin-actions">
+            <button
+              type="button"
+              (click)="addMedia('image')"
+            >
+              + Add Photo
+            </button>
+
+            <button
+              type="button"
+              (click)="addMedia('video')"
+            >
+              + Add Video
+            </button>
+          </div>
+        }
+
+        <!-- SECTION VISIBILITY -->
+
+        <label class="publish-field">
+          <input
+            type="checkbox"
+            [(ngModel)]="s.active"
+          />
+          Published / Visible
+        </label>
+
+        <!-- BOTTOM ACTIONS -->
+
+        <div class="editor-actions">
+
+          <button
+            type="button"
+            class="preview-section-button"
+            (click)="previewSection()"
+          >
+            Preview Section
+          </button>
+
+          <button
+            type="button"
+            class="button"
+            (click)="save()"
+            [disabled]="busy()"
+          >
+            {{ busy() ? 'Saving...' : 'Save Entire Page' }}
+          </button>
+
+        </div>
+
+      </div>
+
+    } @else {
+
+      <div class="empty">
+        Select a section or add a new one to begin editing.
+      </div>
+
+    }
+
+  </div>
+</div>
+
+<!-- ======================================
+     LIVE PREVIEW MODAL
+====================================== -->
+
+@if (previewOpen()) {
+
+  <div
+    class="builder-preview-backdrop"
+    role="presentation"
+  >
+
+    <section
+      class="builder-preview-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Website preview"
+    >
+
+      <!-- PREVIEW HEADER -->
+
+      <div class="builder-preview-header">
+
+        <div>
+          <h2>Website Preview</h2>
+          <p>
+            Unsaved changes — visible only in this preview
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="builder-preview-close"
+          (click)="closePreview()"
+          aria-label="Close preview"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <!-- PREVIEW CONTROLS -->
+
+      <div class="builder-preview-toolbar">
+
+        <div class="preview-control-group">
+
+          <button
+            type="button"
+            [class.active]="previewMode() === 'section'"
+            (click)="previewMode.set('section')"
+          >
+            Section
+          </button>
+
+          <button
+            type="button"
+            [class.active]="previewMode() === 'page'"
+            (click)="previewMode.set('page')"
+          >
+            Full Page
+          </button>
+
+        </div>
+
+        <div class="preview-control-group">
+
+          <button
+            type="button"
+            [class.active]="previewDevice() === 'desktop'"
+            (click)="setPreviewDevice('desktop')"
+          >
+            Desktop
+          </button>
+
+          <button
+            type="button"
+            [class.active]="previewDevice() === 'tablet'"
+            (click)="setPreviewDevice('tablet')"
+          >
+            Tablet
+          </button>
+
+          <button
+            type="button"
+            [class.active]="previewDevice() === 'mobile'"
+            (click)="setPreviewDevice('mobile')"
+          >
+            Mobile
+          </button>
+
+        </div>
+
+        <div class="preview-control-group">
+
+          <button
+            type="button"
+            [class.active]="previewLanguage() === 'en'"
+            (click)="setPreviewLanguage('en')"
+          >
+            English
+          </button>
+
+          <button
+            type="button"
+            [class.active]="previewLanguage() === 'ta'"
+            (click)="setPreviewLanguage('ta')"
+          >
+            தமிழ்
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PREVIEW CANVAS -->
+
+      <div class="builder-preview-viewport">
+
+        <div
+          class="builder-preview-canvas"
+          [class.preview-desktop]="previewDevice() === 'desktop'"
+          [class.preview-tablet]="previewDevice() === 'tablet'"
+          [class.preview-mobile]="previewDevice() === 'mobile'"
+        >
+
+          <div class="preview-site-header">
+            <strong>AAAM EVENTS</strong>
+            <span>
+              {{ previewLanguage() === 'ta'
+                ? 'நிகழ்வு முன்னோட்டம்'
+                : 'Website Preview' }}
+            </span>
+          </div>
+
+          <!-- REAL WEBSITE SECTION PREVIEW -->
+
+<!-- ACTUAL WEBSITE PREVIEW -->
+
+@if (previewMode() === 'page' && pageKey === 'home') {
+
+  <!-- Full homepage with unsaved Admin content -->
+  <app-home [previewPage]="page()" />
+
+} @else if (previewMode() === 'section') {
+
+  <!-- Only the selected section -->
+  @if (previewSections.length > 0) {
+    <app-section-renderer
+      [sections]="previewSections"
+    />
+  } @else {
+    <div class="preview-empty">
+      <p>No section selected for preview.</p>
+    </div>
+  }
+
+} @else {
+
+  <!-- Other pages: preview Page Builder sections -->
+  @if (previewSections.length > 0) {
+    <app-section-renderer
+      [sections]="previewSections"
+    />
+  } @else {
+    <div class="preview-empty">
+      <p>No sections available for preview.</p>
+    </div>
+  }
+
+}
+          <div class="preview-site-footer">
+            AAAM EVENTS · COMPLETE EVENT MANAGEMENT
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PREVIEW FOOTER -->
+
+      <div class="builder-preview-footer">
+
+        <span>
+          Preview only — changes are not saved automatically.
+        </span>
+
+        <button
+          type="button"
+          (click)="closePreview()"
+        >
+          Back to Editor
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}

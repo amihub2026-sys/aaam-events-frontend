@@ -1,0 +1,195 @@
+
+/* ==========================================
+   AAAM EVENTS — MEDIA UPLOADER
+   MAIN / DESKTOP CSS
+========================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  --upload-yellow: #ffd600;
+  --upload-black: #171717;
+  --upload-border: #d9dce2;
+  --upload-muted: #777b84;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.media-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 125px;
+  padding: 19px;
+  border: 1.5px dashed var(--upload-border);
+  border-radius: 13px;
+  background: #fafbfc;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.media-uploader:hover {
+  border-color: #d5b300;
+  background: #fffdf3;
+}
+
+/* Upload label */
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  color: #303238;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+/* File input */
+
+.upload-label input[type="file"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #e1e3e8;
+  border-radius: 9px;
+  background: #fff;
+  color: #60656f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.upload-label input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 15px;
+  border: 1px solid #e1bc00;
+  border-radius: 7px;
+  background: var(--upload-yellow);
+  color: var(--upload-black);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.upload-label input[type="file"]:hover::file-selector-button {
+  background: #ebc600;
+}
+
+.upload-label input[type="file"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Upload progress message */
+
+.media-uploader > p:not(.upload-error) {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #f2e2a1;
+  border-radius: 8px;
+  background: #fff9e1;
+  color: #846a00;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Uploaded file actions */
+
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e7e9ee;
+}
+
+.preview a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: #917100;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.preview a:hover {
+  color: #171717;
+  text-decoration: underline;
+}
+
+.preview button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 33px;
+  padding: 7px 12px;
+  border: 1px solid #f3d0d3;
+  border-radius: 7px;
+  background: #fff0f1;
+  color: #b3343e;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.preview button:hover {
+  border-color: #e6a4aa;
+  background: #ffe1e4;
+}
+
+/* Upload errors */
+
+.upload-error {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #f3c5c9;
+  border-radius: 8px;
+  background: #fff0f1;
+  color: #b22d37;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+/* Accessibility */
+
+:host :is(input, button, a):focus-visible {
+  outline: 3px solid rgba(255, 214, 0, 0.5);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-uploader,
+  .preview button,
+  .upload-label input[type="file"]::file-selector-button {
+    transition: none;
+  }
+}

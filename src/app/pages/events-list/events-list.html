@@ -1,0 +1,136 @@
+
+<main class="events-list">
+
+  <!-- ===================================
+       EVENTS HERO BANNER — ADMIN CONTROLLED
+  ==================================== -->
+
+  <section
+    class="events-top"
+    [style.background-image]="
+      eventsHero?.background?.type === 'image' &&
+      eventsHero?.background?.imageUrl
+        ? 'url(' + eventsHero?.background?.imageUrl + ')'
+        : 'none'
+    "
+    [style.background-color]="
+      eventsHero?.background?.type === 'color'
+        ? eventsHero?.background?.color
+        : null
+    "
+    [style.background-position]="
+      eventsHero?.background?.position || 'center'
+    "
+  >
+
+    <!-- Background Video -->
+
+    @if (
+      eventsHero?.background?.type === 'video' &&
+      eventsHero?.background?.videoUrl
+    ) {
+      <video
+        class="events-hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        [attr.poster]="eventsHero?.background?.posterUrl || null"
+      >
+        <source
+          [src]="eventsHero?.background?.videoUrl"
+          type="video/mp4"
+        />
+      </video>
+    }
+
+    <span class="eyebrow">
+      YOUR OCCASION · OUR CREATIVITY
+    </span>
+
+    <h1>
+      {{ lang.t(eventsHero?.title) || lang.ui('events') }}
+    </h1>
+
+    <p>
+      {{
+        lang.t(eventsHero?.subtitle) ||
+        lang.t(eventsHero?.body) ||
+        (
+          lang.lang() === 'ta'
+            ? 'உங்கள் ஒவ்வொரு கொண்டாட்டத்திற்கும் முழுமையான ஏற்பாடுகள்'
+            : 'Discover the celebration you have in mind.'
+        )
+      }}
+    </p>
+
+  </section>
+
+  <!-- ===================================
+       OTHER ADMIN PAGE BUILDER SECTIONS
+       EXCLUDE HERO TO AVOID DUPLICATION
+  ==================================== -->
+
+  @for (
+    section of pageSections;
+    track section._id || section.id || $index
+  ) {
+    @if (section.type !== 'hero') {
+      <app-section-renderer
+        [sections]="[section]"
+      />
+    }
+  }
+
+  <!-- ===================================
+       EXISTING EVENT CARDS
+  ==================================== -->
+
+  <div class="container">
+
+    <div class="event-list-grid">
+
+      @for (event of events(); track event._id) {
+
+        <a
+          [routerLink]="['/events', event.slug]"
+          class="event-tile"
+          appReveal
+        >
+
+          <img
+            [src]="
+              event.imageUrl ||
+              event.heroImageUrl ||
+              event.featuredImageUrl
+            "
+            [alt]="lang.t(event.title)"
+            loading="lazy"
+          />
+
+          <span class="tile-label">
+
+            <small>AAAM EVENTS</small>
+
+            <strong>
+              {{ lang.t(event.title) }}
+            </strong>
+
+            <span>EXPLORE ↗</span>
+
+          </span>
+
+        </a>
+      }
+
+    </div>
+
+    @if (!events().length) {
+      <p class="empty">
+        {{ status() || 'Events will appear here once published.' }}
+      </p>
+    }
+
+  </div>
+
+</main>

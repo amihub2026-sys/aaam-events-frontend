@@ -1,0 +1,323 @@
+
+/* =========================================
+   AAAM EVENTS — ADMIN DASHBOARD
+   MAIN / DESKTOP CSS
+========================================= */
+
+:host {
+  --dash-yellow: #ffd600;
+  --dash-yellow-hover: #edc500;
+  --dash-black: #171717;
+  --dash-text: #262626;
+  --dash-muted: #777b84;
+  --dash-white: #ffffff;
+  --dash-border: #e5e7eb;
+  --dash-radius: 16px;
+  --dash-shadow: 0 5px 25px rgba(20, 25, 35, 0.045);
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--dash-text);
+  font-family: inherit;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+:host a {
+  text-decoration: none;
+}
+
+:host a:focus-visible {
+  outline: 3px solid rgba(255, 214, 0, 0.5);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.admin-page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+  padding: 8px 0 23px;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.admin-page-title > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-page-title h1 {
+  margin: 0 0 9px;
+  color: var(--dash-black);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+  line-height: 1.15;
+}
+
+.admin-page-title .muted {
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.admin-page-title > .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 12px 23px;
+  border: 1px solid var(--dash-yellow);
+  border-radius: 10px;
+  background: var(--dash-yellow);
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-page-title > .button:hover {
+  background: var(--dash-yellow-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 214, 0, 0.2);
+}
+
+/* =========================================
+   WARNING / NOTICE
+========================================= */
+
+.admin-notice {
+  margin: 0 0 22px;
+  padding: 15px 18px;
+  border: 1px solid #f5dd9c;
+  border-left: 4px solid #e6a900;
+  border-radius: 11px;
+  background: #fffbeb;
+  color: #8b5e12;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   COMMON DASHBOARD CARD
+========================================= */
+
+.admin-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius);
+  background: var(--dash-white);
+  box-shadow: var(--dash-shadow);
+}
+
+.admin-card h2 {
+  margin: 0 0 21px;
+  color: var(--dash-black);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   METRIC CARDS
+========================================= */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+  margin-bottom: 27px;
+}
+
+.dashboard-cards .admin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 166px;
+  padding: 25px 27px;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dashboard-cards .admin-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: var(--dash-yellow);
+  border-radius: 16px 0 0 16px;
+}
+
+.dashboard-cards .admin-card::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -55px;
+  width: 145px;
+  height: 145px;
+  border: 20px solid rgba(255, 214, 0, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dashboard-cards .admin-card:hover {
+  transform: translateY(-4px);
+  border-color: #e7d166;
+  box-shadow: 0 12px 30px rgba(20, 25, 35, 0.08);
+}
+
+.dashboard-cards .admin-card > span {
+  position: relative;
+  z-index: 1;
+  color: #6d7179;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-cards .admin-card > strong {
+  position: relative;
+  z-index: 1;
+  color: var(--dash-black);
+  font-size: clamp(32px, 3vw, 43px);
+  font-weight: 850;
+  letter-spacing: -1.3px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Alternate styling for visual balance */
+
+.dashboard-cards .admin-card:nth-child(3n + 2)::before {
+  background: #222222;
+}
+
+.dashboard-cards .admin-card:nth-child(3n + 3)::before {
+  background: #caa700;
+}
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.quick-actions a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 59px;
+  padding: 16px 18px;
+  border: 1px solid #e6e7eb;
+  border-radius: 11px;
+  background: #fafbfc;
+  color: #303238;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.quick-actions a::after {
+  content: "↗";
+  flex-shrink: 0;
+  margin-left: 12px;
+  color: #c4a100;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.quick-actions a:hover {
+  transform: translateY(-3px);
+  border-color: var(--dash-yellow);
+  background: #fff9dd;
+  color: #171717;
+  box-shadow: 0 5px 15px rgba(20, 25, 35, 0.05);
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes dashboardCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-cards .admin-card,
+.quick-actions a {
+  animation: dashboardCardEnter 0.4s ease both;
+}
+
+.dashboard-cards .admin-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.dashboard-cards .admin-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.dashboard-cards .admin-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.dashboard-cards .admin-card:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.dashboard-cards .admin-card:nth-child(6) {
+  animation-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-cards .admin-card,
+  .quick-actions a {
+    animation: none;
+    transition: none;
+  }
+}

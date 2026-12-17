@@ -1,0 +1,27 @@
+<div class="admin-page-title">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Manage events, clients, content and bookings.</p>
+  </div>
+  <a class="button" routerLink="/admin/events">Manage Events ↗</a>
+</div>
+@if(warning()){
+<p class="admin-notice">{{warning()}}</p>
+}
+<div class="dashboard-cards">
+  @for(card of cards;track card[1]){
+  <article class="admin-card">
+    <span>{{card[0]}}</span><strong>{{metrics()[card[1]]??'—'}}</strong>
+  </article>
+  }
+</div>
+<section class="admin-card">
+  <h2>Quick Actions</h2>
+  <div class="quick-actions">
+    <a routerLink="/admin/events">+ Add Event</a
+    ><a routerLink="/admin/pages">Edit Page Sections</a
+    ><a routerLink="/admin/clients">Client CRM</a
+    ><a routerLink="/admin/follow-ups">Follow-up Tasks</a
+    ><a routerLink="/admin/spin">Spin Wheel Settings</a>
+  </div>
+</section>

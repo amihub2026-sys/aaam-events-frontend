@@ -1,0 +1,133 @@
+
+/* ==========================================
+   AAAM EVENTS — RESOURCE MANAGER
+   TABLET / MOBILE CSS
+========================================== */
+
+@media (max-width: 1050px) {
+  .admin-card {
+    padding: 22px;
+  }
+
+  .resource-form {
+    gap: 17px;
+  }
+}
+
+@media (max-width: 800px) {
+  .admin-page-title {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .admin-page-title h1 {
+    font-size: 32px;
+  }
+
+  .resource-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resource-form > .resource-field:has(.form-grid),
+  .resource-form > .resource-field:has(app-media-uploader),
+  .resource-form > .admin-actions,
+  .resource-form > .admin-notice {
+    grid-column: 1;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-page-title {
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 28px;
+  }
+
+  .admin-page-title h2 {
+    font-size: 20px;
+  }
+
+  .admin-page-title .muted {
+    font-size: 12px;
+  }
+
+  .admin-page-title > button {
+    width: 100%;
+  }
+
+  .admin-card {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .admin-card > .admin-page-title {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+
+  .resource-search {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .resource-search input {
+    max-width: 100%;
+  }
+
+  .resource-search > span {
+    align-self: flex-start;
+  }
+
+  .record-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .record-row .admin-actions {
+    width: 100%;
+  }
+
+  .record-row .admin-actions button {
+    flex: 1;
+  }
+
+  .resource-form > .admin-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-card {
+    padding: 12px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 25px;
+  }
+
+  .resource-form > .admin-actions {
+    grid-template-columns: 1fr;
+  }
+}

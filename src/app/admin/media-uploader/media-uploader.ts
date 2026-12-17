@@ -1,0 +1,5 @@
+import {Component,EventEmitter,Input,Output,inject,signal} from '@angular/core';import {CmsApi} from '../../core/services/cms-api.service';
+@Component({selector:'app-media-uploader',standalone:true,templateUrl:'./media-uploader.html',styleUrls:['./media-uploader.css','./media-uploader.responsive.css']})export class MediaUploader{
+ @Input()label='Upload Image or Video';@Input()accept='image/*,video/*';@Input()url='';@Output()urlChange=new EventEmitter<string>();private api=inject(CmsApi);readonly uploading=signal(false);readonly error=signal('');
+ select(event:Event){const input=event.target as HTMLInputElement;const file=input.files?.[0];if(!file)return;if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){this.error.set('Only image and video files are allowed.');return;}if(file.size>100*1024*1024){this.error.set('File exceeds 100MB limit.');return;}this.uploading.set(true);this.error.set('');this.api.upload(file).subscribe({next:r=>{this.url=r.url;this.urlChange.emit(r.url);this.uploading.set(false)},error:e=>{this.error.set(e?.error?.message||'Upload failed.');this.uploading.set(false)}})}
+}

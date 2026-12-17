@@ -1,0 +1,36 @@
+.category-tree {
+  display: grid;
+  gap: 8px;
+}
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 10px;
+}
+.tree-row > div:nth-child(2) {
+  flex: 1;
+  display: grid;
+}
+.tree-row small {
+  color: #777;
+}
+.service-edit {
+  display: grid;
+  gap: 14px;
+}
+.service-item {
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+}
+.service-item > button {
+  justify-self: start;
+  border: 0;
+  color: #a22;
+  background: transparent;
+}

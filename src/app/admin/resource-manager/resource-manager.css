@@ -1,0 +1,437 @@
+
+/* ==========================================
+   AAAM EVENTS — ADMIN RESOURCE MANAGER
+   DESKTOP / MAIN CSS
+========================================== */
+
+:host {
+  --rm-yellow: #ffd600;
+  --rm-yellow-hover: #edc600;
+  --rm-black: #171717;
+  --rm-text: #292929;
+  --rm-muted: #777b84;
+  --rm-white: #ffffff;
+  --rm-border: #e3e5e9;
+  --rm-radius: 16px;
+  --rm-shadow: 0 6px 28px rgba(20, 25, 35, 0.045);
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--rm-text);
+  font-family: inherit;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+:host button,
+:host input,
+:host select,
+:host textarea {
+  font: inherit;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.admin-page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 27px;
+  padding: 9px 0 22px;
+  border-bottom: 1px solid var(--rm-border);
+}
+
+.admin-page-title > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-page-title h1 {
+  margin: 0 0 9px;
+  color: var(--rm-black);
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+
+.admin-page-title h2 {
+  margin: 0;
+  color: var(--rm-black);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.admin-page-title .muted {
+  margin: 0;
+  color: var(--rm-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ADMIN CARDS
+========================================== */
+
+.admin-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-white);
+  box-shadow: var(--rm-shadow);
+}
+
+.admin-card > .admin-page-title {
+  margin: 0 0 24px;
+  padding: 0 0 20px;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+:host button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 11px 18px;
+  border: 1px solid #e0e2e6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #272727;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+:host button:hover:not(:disabled) {
+  background: #fff8db;
+  border-color: var(--rm-yellow);
+  transform: translateY(-1px);
+}
+
+:host button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Primary buttons */
+
+:host button.button,
+:host button.primary {
+  border-color: var(--rm-yellow);
+  background: var(--rm-yellow);
+  color: #171717;
+  font-weight: 800;
+}
+
+:host button.button:hover:not(:disabled),
+:host button.primary:hover:not(:disabled) {
+  background: var(--rm-yellow-hover);
+}
+
+/* Delete button */
+
+:host button.danger {
+  border-color: #f1c9cd;
+  background: #fff0f1;
+  color: #b72e38;
+}
+
+:host button.danger:hover:not(:disabled) {
+  background: #ffe1e4;
+  border-color: #e8a8ae;
+}
+
+/* ==========================================
+   SEARCH BAR
+========================================== */
+
+.resource-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 4px 0 19px;
+  border-bottom: 1px solid var(--rm-border);
+}
+
+.resource-search input {
+  display: block;
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  min-height: 47px;
+  padding: 12px 16px;
+  border: 1px solid #dfe2e7;
+  border-radius: 10px;
+  background: #fafbfc;
+  color: #242424;
+  font-size: 14px;
+  outline: none;
+}
+
+.resource-search input:focus {
+  border-color: #d6ae00;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.15);
+}
+
+.resource-search > span {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid #ebecef;
+  border-radius: 8px;
+  background: #f7f8fa;
+  color: #6d717a;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* ==========================================
+   RECORD LIST
+========================================== */
+
+.record-list {
+  display: grid;
+  gap: 11px;
+}
+
+.record-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 17px 19px;
+  border: 1px solid #e6e8ec;
+  border-radius: 11px;
+  background: #ffffff;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.record-row:hover {
+  border-color: #e7d061;
+  background: #fffdf4;
+}
+
+.record-row > div:first-child {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+
+.record-row strong {
+  color: #222222;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.record-row small {
+  color: #848892;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.record-row .admin-actions {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   RESOURCE FORM
+========================================== */
+
+.resource-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px;
+  align-items: start;
+}
+
+.resource-field {
+  min-width: 0;
+}
+
+.resource-form > .resource-field:has(.form-grid) {
+  grid-column: 1 / -1;
+}
+
+.resource-form > .resource-field:has(app-media-uploader) {
+  grid-column: 1 / -1;
+}
+
+.resource-form > .admin-actions,
+.resource-form > .admin-notice {
+  grid-column: 1 / -1;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #34363c;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dfe1e6;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #272727;
+  font-size: 14px;
+  font-weight: 450;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #d4ad00;
+  box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.15);
+}
+
+.form-field textarea {
+  min-height: 125px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+/* ==========================================
+   MEDIA UPLOADER
+========================================== */
+
+app-media-uploader {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   CHECKBOXES
+========================================== */
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 12px 15px;
+  border: 1px solid #e7e8ec;
+  border-radius: 10px;
+  background: #fafbfc;
+  color: #303238;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.check-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #d7b000;
+  cursor: pointer;
+}
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.resource-form > .admin-actions {
+  margin-top: 8px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rm-border);
+}
+
+/* ==========================================
+   NOTICE / EMPTY STATE
+========================================== */
+
+.admin-notice {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid #f0dca5;
+  border-left: 4px solid #e5b100;
+  border-radius: 10px;
+  background: #fff9e8;
+  color: #856400;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.empty {
+  padding: 55px 20px;
+  color: #8a8d95;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   FOCUS / ACCESSIBILITY
+========================================== */
+
+:host :is(
+  button,
+  input,
+  select,
+  textarea,
+  a
+):focus-visible {
+  outline: 3px solid rgba(255, 214, 0, 0.5);
+  outline-offset: 2px;
+}

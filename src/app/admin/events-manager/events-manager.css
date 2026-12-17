@@ -1,0 +1,583 @@
+
+/* ==========================================
+   AAAM EVENTS — ADMIN EVENTS MANAGEMENT
+   MAIN / DESKTOP CSS
+========================================== */
+
+:host {
+  --event-yellow: #ffd600;
+  --event-yellow-hover: #eec700;
+  --event-black: #171717;
+  --event-text: #292929;
+  --event-muted: #777b84;
+  --event-white: #ffffff;
+  --event-bg: #f5f6f8;
+  --event-border: #e4e6eb;
+  --event-radius: 16px;
+  --event-shadow: 0 6px 28px rgba(20, 25, 35, 0.045);
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--event-text);
+  font-family: inherit;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+:host button,
+:host input,
+:host select,
+:host textarea {
+  font: inherit;
+}
+
+/* ==========================================
+   PAGE TITLE
+========================================== */
+
+.admin-page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 25px;
+  padding: 10px 0 23px;
+  border-bottom: 1px solid var(--event-border);
+}
+
+.admin-page-title > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-page-title h1 {
+  margin: 0 0 9px;
+  color: var(--event-black);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+}
+
+.admin-page-title h2 {
+  margin: 0;
+  color: var(--event-black);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.admin-page-title .muted {
+  margin: 0;
+  color: var(--event-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   GENERAL CARDS
+========================================== */
+
+.admin-card {
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid var(--event-border);
+  border-radius: var(--event-radius);
+  background: var(--event-white);
+  box-shadow: var(--event-shadow);
+}
+
+/* Editor header inside card */
+
+.admin-card > .admin-page-title {
+  margin: 0 0 26px;
+  padding: 0 0 20px;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+:host button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 10px 18px;
+  border: 1px solid #e0e2e6;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #252525;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+:host button:hover:not(:disabled) {
+  background: #fff9df;
+  border-color: var(--event-yellow);
+  transform: translateY(-1px);
+}
+
+:host button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary buttons */
+
+:host button.primary,
+:host button.button {
+  border-color: var(--event-yellow);
+  background: var(--event-yellow);
+  color: #151515;
+  font-weight: 800;
+}
+
+:host button.primary:hover:not(:disabled),
+:host button.button:hover:not(:disabled) {
+  background: var(--event-yellow-hover);
+  box-shadow: 0 5px 15px rgba(255, 214, 0, 0.2);
+}
+
+/* Close button */
+
+.admin-card > .admin-page-title button {
+  min-height: 39px;
+  padding: 9px 15px;
+  background: #f5f6f8;
+  border-color: #e5e6e9;
+}
+
+/* ==========================================
+   NOTICE
+========================================== */
+
+.admin-notice {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  border: 1px solid #badcc8;
+  border-left: 4px solid #299d65;
+  border-radius: 10px;
+  background: #effaf3;
+  color: #286a48;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   EVENT FORM
+========================================== */
+
+.admin-form {
+  display: grid;
+  gap: 23px;
+  width: 100%;
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  align-items: start;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #35373c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dfe1e6;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #242424;
+  font-size: 14px;
+  font-weight: 450;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field input:hover,
+.form-field textarea:hover,
+.form-field select:hover {
+  border-color: #c3c6ce;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: #d4ae00;
+  box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.16);
+}
+
+.form-field textarea {
+  min-height: 135px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-field select {
+  padding-right: 35px;
+  cursor: pointer;
+}
+
+.form-field input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.admin-section-title {
+  margin: 6px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--event-border);
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--event-black);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.admin-form > .muted {
+  margin: -12px 0 0;
+  color: var(--event-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* ==========================================
+   MEDIA UPLOAD COMPONENTS
+========================================== */
+
+app-media-uploader {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form-grid > app-media-uploader {
+  align-self: stretch;
+}
+
+/* ==========================================
+   CHECKBOXES
+========================================== */
+
+.checks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 17px 20px;
+  border: 1px solid var(--event-border);
+  border-radius: 11px;
+  background: #f9fafb;
+}
+
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #303238;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.checks input[type="checkbox"],
+.extra-event-section input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #d6b000;
+  cursor: pointer;
+}
+
+/* ==========================================
+   EXTRA EVENT PAGE SECTIONS
+========================================== */
+
+.extra-event-section {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+  margin-bottom: 4px;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid var(--event-yellow);
+  border-radius: 13px;
+  background: #fafbfc;
+}
+
+.extra-event-section .form-grid {
+  gap: 17px;
+}
+
+.extra-event-section .form-field input,
+.extra-event-section .form-field textarea,
+.extra-event-section .form-field select {
+  background: #ffffff;
+}
+
+.extra-event-section > label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  color: #343434;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* Remove section */
+
+.section-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 1px solid #f4ced0;
+  border-radius: 9px;
+  background: #fff0f1;
+  color: #b8333a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.section-delete:hover:not(:disabled) {
+  background: #ffe2e4;
+  border-color: #e7a6aa;
+  color: #a32630;
+}
+
+/* ==========================================
+   ADMIN ACTION BUTTON GROUP
+========================================== */
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.admin-form > .admin-actions {
+  padding-top: 3px;
+}
+
+.admin-form > .admin-actions button {
+  min-height: 44px;
+}
+
+/* Save / Cancel group */
+
+.admin-form > .admin-actions:last-child {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--event-border);
+}
+
+.admin-form > .admin-actions:last-child .primary {
+  min-width: 150px;
+}
+
+/* ==========================================
+   EVENTS MANAGEMENT TABLE
+========================================== */
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: #ffffff;
+}
+
+.admin-table thead {
+  background: #f6f7f9;
+}
+
+.admin-table th {
+  padding: 16px;
+  border-bottom: 2px solid #e7e8ed;
+  color: #525660;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 17px 16px;
+  border-bottom: 1px solid #eceef1;
+  color: #33363c;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:hover td {
+  background: #fffdf3;
+}
+
+.admin-table td strong {
+  color: #1e1e1e;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.admin-table td small {
+  display: inline-block;
+  margin-top: 5px;
+  color: #848892;
+  font-size: 12px;
+}
+
+.admin-table td .admin-actions {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.admin-table td .admin-actions button {
+  min-height: 36px;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+/* ==========================================
+   CATEGORY MANAGEMENT LINK
+========================================== */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #957300;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: #171717;
+  text-decoration: underline;
+}
+
+/* ==========================================
+   DELETE EVENT BUTTON
+========================================== */
+
+:host button.danger {
+  border: 1px solid #f3c5c8;
+  background: #fff0f1;
+  color: #ba3038;
+}
+
+:host button.danger:hover:not(:disabled) {
+  background: #ffe1e3;
+  border-color: #e6a4a9;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty {
+  padding: 35px 20px;
+  color: #8a8e96;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+:host :is(
+  button,
+  a,
+  input,
+  select,
+  textarea
+):focus-visible {
+  outline: 3px solid rgba(255, 214, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   TRANSITIONS
+========================================== */
+
+@keyframes eventEditorEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-card {
+  animation: eventEditorEnter 0.3s ease both;
+}
+
+.extra-event-section {
+  animation: eventEditorEnter 0.25s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-card,
+  .extra-event-section {
+    animation: none;
+  }
+
+  :host button {
+    transition: none;
+  }
+}

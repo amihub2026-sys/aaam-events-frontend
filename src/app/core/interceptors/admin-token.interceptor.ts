@@ -1,0 +1,1 @@
+import {HttpInterceptorFn} from '@angular/common/http';export const adminTokenInterceptor:HttpInterceptorFn=(req,next)=>{const token=typeof sessionStorage!=='undefined'?sessionStorage.getItem('aaam_admin_token'):null;return next(token&&req.url.includes('/admin/')?req.clone({setHeaders:{Authorization:`Bearer ${token}`}}):req);};

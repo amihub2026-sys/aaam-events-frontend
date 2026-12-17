@@ -1,0 +1,19 @@
+<div class="media-uploader">
+  <label class="upload-label"
+    >{{label}}<input
+      type="file"
+      [accept]="accept"
+      (change)="select($event)"
+      [disabled]="uploading()" /></label
+  >@if(uploading()){
+  <p>Uploading media…</p>
+  }@if(url){
+  <div class="preview">
+    <a [href]="url" target="_blank" rel="noopener noreferrer"
+      >View Uploaded Media ↗</a
+    ><button type="button" (click)="url='';urlChange.emit('')">Remove</button>
+  </div>
+  }@if(error()){
+  <p class="upload-error" role="alert">{{error()}}</p>
+  }
+</div>

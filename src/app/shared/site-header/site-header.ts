@@ -1,0 +1,2 @@
+import {Component,inject,signal} from '@angular/core';import {RouterLink,RouterLinkActive} from '@angular/router';import {LanguageService} from '../../core/services/language.service';
+@Component({selector:'app-site-header',standalone:true,imports:[RouterLink,RouterLinkActive],templateUrl:'./site-header.html',styleUrls:['./site-header.css','./site-header.responsive.css']})export class SiteHeader {readonly language=inject(LanguageService);readonly menu=signal(false);close(){this.menu.set(false)}}

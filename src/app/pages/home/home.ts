@@ -1,339 +1,113 @@
+
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
   Component,
-  ElementRef,
-  OnDestroy,
   OnInit,
-  ViewChild
-} from '@angular/core';
+  Input,
+  inject,
+  signal,
+} from "@angular/core";
 
-import { RouterLink } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { RouterLink } from "@angular/router";
 
-import { EVENTS } from '../../core/data/events.data';
+import { CmsApi } from "../../core/services/cms-api.service";
+import { LanguageService } from "../../core/services/language.service";
 
 import {
-  PhotoGallery
-} from '../../shared/photo-gallery/photo-gallery';
+  CmsPage,
+  EventItem,
+  MediaItem,
+  Testimonial,
+} from "../../core/models/cms.models";
 
-import { environment } from '../../../environments/environment';
-
-
-interface Testimonial {
-  _id: string;
-  customerName: string;
-  eventType: string;
-  review: string;
-  photoUrl: string;
-  displayOrder: number;
-  active: boolean;
-}
-
-
-interface TestimonialResponse {
-  success: boolean;
-  data: Testimonial[];
-}
-
+import { SectionRenderer } from "../../shared/section-renderer/section-renderer";
+import { ShowcaseGallery } from "../../shared/showcase-gallery/showcase-gallery";
+import { SpinWheel } from "../../shared/spin-wheel/spin-wheel";
+import { RevealDirective } from "../../shared/reveal/reveal.directive";
 
 @Component({
-  selector: 'app-home',
+  selector: "app-home",
   standalone: true,
-
   imports: [
     RouterLink,
-    PhotoGallery
+    SectionRenderer,
+    ShowcaseGallery,
+    SpinWheel,
+    RevealDirective,
   ],
-
-  templateUrl: './home.html',
-  styleUrl: './home.css'
+  templateUrl: "./home.html",
+  styleUrls: ["./home.css", "./home.responsive.css"],
 })
+export class Home implements OnInit {
+  readonly api = inject(CmsApi);
+  readonly lang = inject(LanguageService);
 
+  // NEW: Admin can supply an unsaved preview page.
+  // Normal website visits leave this as null.
+  @Input() previewPage: CmsPage | null = null;
 
-export class Home implements OnInit, AfterViewInit, OnDestroy {
+  readonly page = signal<CmsPage | null>(null);
+  readonly featured = signal<EventItem[]>([]);
+  readonly gallery = signal<MediaItem[]>([]);
+  readonly testimonials = signal<Testimonial[]>([]);
+  readonly error = signal("");
 
-  events =
-    EVENTS.slice(0, 6);
-
-
-  testimonials:
-    Testimonial[] = [];
-
-
-  testimonialsLoading =
-    false;
-
-
-  testimonialsError =
-    '';
-
-expandedTestimonialId: string | null = null;
-  private testimonialsApi =
-    `${environment.apiUrl}/testimonials`;
-
-
-  // =====================================
-  // WHY AAAM COUNTERS
-  // Only 1000+ and 360° will animate
-  // =====================================
-
-  @ViewChild('whySection')
-  whySection!: ElementRef<HTMLElement>;
-
-
-  eventConceptsCount = 0;
-
-  supportCount = 0;
-
-
-  counterStarted = false;
-
-
-  private counterObserver?:
-    IntersectionObserver;
-
-
-  constructor(
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef
-  ) {}
-
-
-  ngOnInit(): void {
-
-    this.loadTestimonials();
-
-  }
-
-
-  // =====================================
-  // TESTIMONIALS
-  // =====================================
-
-  loadTestimonials(): void {
-
-    this.testimonialsLoading =
-      true;
-
-    this.testimonialsError =
-      '';
-
-
-    this.http
-      .get<TestimonialResponse>(
-        this.testimonialsApi
-      )
-      .subscribe({
-
-        next: (response) => {
-
-          this.testimonials =
-            response.data;
-
-          this.testimonialsLoading =
-            false;
-
-          this.cdr.detectChanges();
-
-        },
-
-
-        error: (error) => {
-
-          this.testimonialsLoading =
-            false;
-
-          this.testimonialsError =
-            error?.error?.message ||
-            'Unable to load testimonials.';
-
-          this.cdr.detectChanges();
-
-        }
-
+  ngOnInit() {
+    // Only load the published homepage CMS data
+    // when this is not an Admin draft preview.
+    if (!this.previewPage) {
+      this.api.page("home").subscribe({
+        next: (p) => this.page.set(p),
+        error: () =>
+          this.error.set("Homepage CMS API is not available yet."),
       });
-
-  }
-
-toggleTestimonial(id: string): void {
-
-  if (this.expandedTestimonialId === id) {
-    this.expandedTestimonialId = null;
-  } else {
-    this.expandedTestimonialId = id;
-  }
-
-}
-  // =====================================
-  // START WHEN WHY AAAM ENTERS SCREEN
-  // =====================================
-
-  ngAfterViewInit(): void {
-
-    if (!this.whySection) {
-      return;
     }
 
+    // Continue loading the real featured events.
+    this.api.events({
+      featured: "true",
+      limit: "6",
+    }).subscribe({
+      next: (e) =>
+        this.featured.set(
+          e.filter((x) => x.active !== false).slice(0, 6)
+        ),
+      error: () => {},
+    });
 
-    this.counterObserver =
-      new IntersectionObserver(
+    // Continue loading the real homepage gallery.
+    this.api.media({
+      featuredHome: "true",
+    }).subscribe({
+      next: (m) => this.gallery.set(m),
+      error: () => {},
+    });
 
-        (entries) => {
-
-          const entry =
-            entries[0];
-
-
-          if (
-            entry.isIntersecting &&
-            !this.counterStarted
-          ) {
-
-            this.counterStarted =
-              true;
-
-
-            this.startCounters();
-
-
-            this.counterObserver
-              ?.disconnect();
-
-          }
-
-        },
-
-        {
-          threshold: 0.35
-        }
-
-      );
-
-
-    this.counterObserver.observe(
-      this.whySection.nativeElement
-    );
-
+    // Continue loading the real testimonials.
+    this.api.testimonials({
+      featuredHome: "true",
+    }).subscribe({
+      next: (t) => this.testimonials.set(t),
+      error: () => {},
+    });
   }
 
-
-  // =====================================
-  // ONLY TWO COUNTERS
-  // =====================================
-
-  private startCounters(): void {
-
-    // 0 → 1000+
-    this.animateCounter(
-      1000,
-      1800,
-      (value) => {
-        this.eventConceptsCount =
-          value;
-      }
-    );
-
-
-    // 0 → 360°
-    this.animateCounter(
-      360,
-      1600,
-      (value) => {
-        this.supportCount =
-          value;
-      }
-    );
-
+  // Use unsaved Admin content when previewing.
+  // Otherwise use the public homepage content.
+  get activePage(): CmsPage | null {
+    return this.previewPage ?? this.page();
   }
 
-
-  // =====================================
-  // COUNTER ANIMATION
-  // =====================================
-
-  private animateCounter(
-    target: number,
-    duration: number,
-    updateValue: (value: number) => void
-  ): void {
-
-    const startTime =
-      performance.now();
-
-
-    const animate =
-      (currentTime: number) => {
-
-        const elapsed =
-          currentTime - startTime;
-
-
-        const progress =
-          Math.min(
-            elapsed / duration,
-            1
-          );
-
-
-        // Smooth counter ending
-        const easedProgress =
-          1 -
-          Math.pow(
-            1 - progress,
-            3
-          );
-
-
-        const currentValue =
-          Math.floor(
-            target * easedProgress
-          );
-
-
-        updateValue(
-          currentValue
-        );
-
-
-        this.cdr.detectChanges();
-
-
-        if (progress < 1) {
-
-          requestAnimationFrame(
-            animate
-          );
-
-        } else {
-
-          updateValue(
-            target
-          );
-
-          this.cdr.detectChanges();
-
-        }
-
-      };
-
-
-    requestAnimationFrame(
-      animate
+  get hero() {
+    return this.activePage?.sections.find(
+      (s) => s.type === "hero" && s.active
     );
-
   }
 
-
-  // =====================================
-  // CLEANUP
-  // =====================================
-
-  ngOnDestroy(): void {
-
-    this.counterObserver
-      ?.disconnect();
-
+  get customSections() {
+    return (
+      this.activePage?.sections
+        .filter((s) => s.type !== "hero" && s.active)
+        .sort((a, b) => a.displayOrder - b.displayOrder) || []
+    );
   }
-
 }

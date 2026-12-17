@@ -1,0 +1,179 @@
+
+/* ==========================================
+   AAAM EVENTS — ADMIN EVENTS MANAGEMENT
+   TABLET & MOBILE RESPONSIVE CSS
+========================================== */
+
+/* SMALL LAPTOP */
+
+@media (max-width: 1100px) {
+  .admin-card {
+    padding: 22px;
+  }
+
+  .form-grid {
+    gap: 15px;
+  }
+
+  .extra-event-section {
+    padding: 19px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .admin-page-title {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .admin-page-title h1 {
+    font-size: 32px;
+  }
+
+  .admin-page-title h2 {
+    font-size: 22px;
+  }
+
+  .admin-card {
+    padding: 19px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .extra-event-section .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-table {
+    min-width: 740px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .admin-page-title {
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 28px;
+  }
+
+  .admin-page-title h2 {
+    font-size: 20px;
+  }
+
+  .admin-page-title .muted {
+    font-size: 12px;
+  }
+
+  .admin-page-title > button {
+    width: 100%;
+  }
+
+  .admin-card {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .admin-card > .admin-page-title {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-card > .admin-page-title button {
+    width: 100%;
+  }
+
+  .admin-form {
+    gap: 19px;
+  }
+
+  .form-grid {
+    gap: 15px;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+
+  .admin-section-title {
+    font-size: 16px;
+  }
+
+  .checks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px;
+  }
+
+  .extra-event-section {
+    gap: 17px;
+    padding: 16px;
+  }
+
+  .admin-actions {
+    gap: 9px;
+  }
+
+  .admin-form > .admin-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form > .admin-actions button {
+    width: 100%;
+  }
+
+  .admin-form > .admin-actions:last-child {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-table-wrap {
+    padding: 12px;
+    overflow-x: auto;
+  }
+
+  .admin-table {
+    min-width: 720px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 13px 12px;
+  }
+
+  .section-delete {
+    width: 100%;
+  }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .admin-card {
+    padding: 13px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 25px;
+  }
+
+  .extra-event-section {
+    padding: 12px;
+  }
+
+  .admin-form > .admin-actions:last-child {
+    grid-template-columns: 1fr;
+  }
+}
