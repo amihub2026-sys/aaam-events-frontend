@@ -1,1 +1,162 @@
-<main><header class="page-hero"><div class="container"><span class="eyebrow">OUR EXPERIENCES</span><h1>{{lang.ui('packages')}}</h1></div></header><section class="section-space"><div class="container"><div class="grid-cards">@for(p of items();track p._id){<article class="package-card card card-pad"><span class="eyebrow">AAAM EVENTS</span><h3>{{lang.t(p.title)}}</h3><p>{{lang.t(p.description)}}</p>@if(p.price!==undefined){<h2>₹{{p.price}}</h2>}<ul>@for(feature of p.features||[];track $index){<li>{{lang.t(feature)}}</li>}</ul><a routerLink="/plan-your-event" class="button">{{lang.ui('plan')}}</a></article>}</div>@if(!items().length){<p class="empty">Packages will appear here when published.</p>}</div></section></main>
+
+<main>
+ 
+<header
+  class="page-hero packages-hero"
+  [class.has-hero-image]="!!heroImage()"
+>
+  @if (heroImage()) {
+    <picture class="packages-hero-background">
+      @if (heroBackground()?.mobileImageUrl) {
+        <source
+          media="(max-width: 640px)"
+          [attr.srcset]="heroMobileImage()"
+        />
+      }
+
+      <img
+        [src]="heroImage()"
+        alt=""
+        [style.object-position]="heroPosition()"
+      />
+    </picture>
+
+    <div
+      class="packages-hero-overlay"
+      [style.opacity]="heroOverlay()"
+    ></div>
+  }
+
+  <div class="container packages-hero-content">
+    <span class="eyebrow">OUR EXPERIENCES</span>
+    <h1>{{ lang.ui('packages') }}</h1>
+  </div>
+</header>
+
+  <section class="section-space packages-section">
+    <div class="container">
+
+      <div class="grid-cards packages-grid">
+
+        @for (p of items(); track p._id) {
+
+          <article
+            class="package-card card card-pad"
+            [class.has-package-background]="
+              !!(
+                $any(p).background?.imageUrl ||
+                $any(p).imageUrl
+              )
+            "
+          >
+
+            <!-- Cloudflare R2 background image -->
+
+            @if (
+              $any(p).background?.imageUrl ||
+              $any(p).imageUrl
+            ) {
+
+              <div
+                class="package-background"
+                aria-hidden="true"
+              >
+                <picture>
+
+                  @if ($any(p).background?.mobileImageUrl) {
+                    <source
+                      media="(max-width: 640px)"
+                      [attr.srcset]="$any(p).background.mobileImageUrl"
+                    />
+                  }
+
+                  <img
+                    [src]="
+                      $any(p).background?.imageUrl ||
+                      $any(p).imageUrl
+                    "
+                    [style.object-position]="
+                      $any(p).background?.position || 'center'
+                    "
+                    alt=""
+                    loading="lazy"
+                  />
+
+                </picture>
+
+                <div
+                  class="package-background-overlay"
+                  [style.opacity]="
+                    (
+                      ($any(p).background?.overlayOpacity ?? 45) < 0
+                        ? 0
+                        : (
+                            ($any(p).background?.overlayOpacity ?? 45) > 100
+                              ? 100
+                              : ($any(p).background?.overlayOpacity ?? 45)
+                          )
+                    ) / 100
+                  "
+                ></div>
+              </div>
+
+            }
+
+            <!-- Package content -->
+
+            <div class="package-content">
+
+              <span class="eyebrow">
+                AAAM EVENTS
+              </span>
+
+              <h3>{{ lang.t(p.title) }}</h3>
+
+              <p class="package-description">
+                {{ lang.t(p.description) }}
+              </p>
+
+              @if (p.price !== undefined && p.price !== null) {
+                <h2 class="package-price">
+                  ₹{{ p.price.toLocaleString('en-IN') }}
+                </h2>
+              }
+
+              @if (p.features?.length) {
+
+                <div class="package-features">
+                  <h4>Package Includes</h4>
+
+                  <ul>
+                    @for (feature of p.features || []; track $index) {
+                      <li>{{ lang.t(feature) }}</li>
+                    }
+                  </ul>
+                </div>
+
+              }
+
+              <a
+                routerLink="/plan-your-event"
+                class="button package-book-button"
+              >
+                {{ lang.ui('plan') }}
+              </a>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+      @if (!items().length) {
+        <p class="empty">
+          Packages will appear here when published.
+        </p>
+      }
+
+    </div>
+  </section>
+</main>

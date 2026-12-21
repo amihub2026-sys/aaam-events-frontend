@@ -1,1 +1,14 @@
-.lead-form{max-width:940px;margin:20px auto;display:grid;gap:20px}.lead-form .button{justify-self:start}.form-message{background:#fff6ce;padding:12px;border-radius:10px}
+.lead-form {
+  max-width: 940px;
+  margin: 20px auto;
+  display: grid;
+  gap: 20px;
+}
+.lead-form .button {
+  justify-self: start;
+}
+.form-message {
+  background: #fff6ce;
+  padding: 12px;
+  border-radius: 10px;
+}

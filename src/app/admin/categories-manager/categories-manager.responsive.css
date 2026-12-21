@@ -1,1 +1,147 @@
-@media(max-width:650px){.tree-row{flex-wrap:wrap}.tree-row .admin-actions{width:100%}}
+
+/* ==========================================
+   AAAM EVENTS
+   EVENT CATEGORIES & SERVICES
+   RESPONSIVE CSS
+========================================== */
+
+@media (max-width: 1050px) {
+  .admin-card {
+    padding: 23px;
+  }
+
+  .form-grid {
+    gap: 16px;
+  }
+
+  .tree-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-page-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 31px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tree-row {
+    align-items: flex-start;
+  }
+
+  .tree-row .admin-actions {
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid #eceef1;
+  }
+
+  .service-item {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-page-title {
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 27px;
+  }
+
+  .admin-page-title .muted {
+    font-size: 12px;
+  }
+
+  .admin-page-title > button {
+    width: 100%;
+  }
+
+  .admin-card {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .admin-card > h2 {
+    font-size: 20px;
+  }
+
+  .admin-form {
+    gap: 17px;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px;
+  }
+
+  .admin-form > label:not(.form-field) {
+    width: 100%;
+  }
+
+  .admin-section-title {
+    font-size: 18px;
+  }
+
+  .service-item {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .tree-row {
+    padding: 13px;
+  }
+
+  .tree-row .admin-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .tree-row .admin-actions button {
+    min-width: 0;
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+
+  .admin-form > .admin-actions:last-child {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form > .admin-actions:last-child button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .admin-card {
+    padding: 11px;
+  }
+
+  .admin-page-title h1 {
+    font-size: 24px;
+  }
+
+  .tree-row .admin-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-row,
+  button {
+    transition: none;
+  }
+}

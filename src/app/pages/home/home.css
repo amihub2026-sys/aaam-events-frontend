@@ -10,3 +10,109 @@
 .home-page .dynamic-section .section-card{color:#111;text-shadow:none}
 .home-page .showcase-home .showcase-controls{color:#fff}
 .home-page .button.outline{color:#fff;border-color:#fff}
+
+/* ==========================================
+   HOMEPAGE TESTIMONIALS — MEDIA FIX
+========================================== */
+
+.testimonials-home .grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.testimonials-home .review-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e9e9e9;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
+/* Customer photo */
+
+.testimonials-home .testimonial-photo-link {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonials-home .testimonial-photo-link img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+/* Customer video — prevent vertical stretching */
+
+.testimonials-home .testimonial-video {
+  display: block;
+  width: 100%;
+  height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+  background: #000;
+  border-radius: 0;
+}
+
+/* Review details */
+
+.testimonials-home .review-card .card-pad {
+  padding: 24px;
+}
+
+.testimonials-home .review-card .stars {
+  display: block;
+  color: #d3a500;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.testimonials-home .review-card .quote {
+  margin: 0 0 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.testimonials-home .review-card strong {
+  display: block;
+  font-weight: 800;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+  .testimonials-home .grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .testimonials-home .grid-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .testimonials-home .testimonial-photo-link img {
+    height: 200px;
+  }
+
+  .testimonials-home .testimonial-video {
+    height: 220px;
+  }
+
+  .testimonials-home .review-card .card-pad {
+    padding: 20px;
+  }
+}

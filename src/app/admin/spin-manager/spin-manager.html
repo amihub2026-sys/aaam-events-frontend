@@ -1,1 +1,683 @@
-<div class="admin-page-title"><div><h1>Spin & Win Management</h1><p class="muted">Original AAAM wheel design, dynamically configured offers and server-side prize decisions.</p></div><button class="button" (click)="save()" [disabled]="busy()">Save Campaign</button></div>@if(notice()){<p class="admin-notice">{{notice()}}</p>}<div class="admin-card spin-form"><label class="check-field"><input type="checkbox" [(ngModel)]="campaign.active"> Spin Wheel Enabled on Homepage</label><div class="form-grid"><label class="form-field">Title · English<input [(ngModel)]="campaign.title.en"></label><label class="form-field">Title · தமிழ்<input [(ngModel)]="campaign.title.ta"></label><label class="form-field">Description · English<textarea [(ngModel)]="campaign.description!.en"></textarea></label><label class="form-field">Description · தமிழ்<textarea [(ngModel)]="campaign.description!.ta"></textarea></label><label class="form-field">Terms · English<textarea [(ngModel)]="campaign.terms!.en"></textarea></label><label class="form-field">Terms · தமிழ்<textarea [(ngModel)]="campaign.terms!.ta"></textarea></label><label class="form-field">Maximum Spins per Participant<input type="number" min="1" max="10" [(ngModel)]="campaign.maxSpins"></label><label class="form-field">Start Date<input type="datetime-local" [(ngModel)]="campaign.startAt"></label><label class="form-field">End Date<input type="datetime-local" [(ngModel)]="campaign.endAt"></label></div><app-media-uploader label="Original Mascot Image / Replacement" [url]="campaign.mascotUrl||''" (urlChange)="campaign.mascotUrl=$event"/><h2>Prizes & Offers</h2><p class="muted">The secure backend selects a prize and enforces spin limits. This editor does not determine client-side outcomes.</p>@for(prize of campaign.prizes;track $index;let i=$index){<div class="prize-form"><div class="form-grid"><label class="form-field">Prize ID<input [(ngModel)]="prize.id"></label><label class="form-field">Wheel Color<input type="color" [(ngModel)]="prize.color"></label><label class="form-field">Name · English<input [(ngModel)]="prize.label.en"></label><label class="form-field">Name · தமிழ்<input [(ngModel)]="prize.label.ta"></label><label class="form-field">Prize Weight<input type="number" min="0" [(ngModel)]="prize.weight"></label><label><input type="checkbox" [(ngModel)]="prize.active"> Active</label></div><button (click)="remove(i)">Remove Prize</button></div>}<div class="admin-actions"><button (click)="add()">+ Add Prize</button><button class="primary" (click)="save()" [disabled]="busy()">Save Campaign</button></div></div>
+
+<!-- ==========================================
+     AAAM EVENTS — SPIN & WIN MANAGEMENT
+     COMPLETE UPDATED HTML
+========================================== -->
+
+<div class="spin-admin">
+
+  <!-- ======================================
+       PAGE HEADER
+  ======================================= -->
+
+  <header class="spin-header">
+
+    <div>
+      <span class="spin-eyebrow">
+        AAAM EVENTS • ADMIN PANEL
+      </span>
+
+      <h1>Spin & Win Management</h1>
+
+      <p>
+        Manage your spin wheel campaign, offers,
+        schedule and prizes from one place.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="spin-save-btn"
+      (click)="save()"
+      [disabled]="busy()"
+    >
+      {{ busy() ? 'Saving...' : 'Save Campaign' }}
+    </button>
+
+  </header>
+
+
+  <!-- ======================================
+       NOTIFICATION
+  ======================================= -->
+
+  @if (notice()) {
+    <div class="spin-notice" role="status">
+      {{ notice() }}
+    </div>
+  }
+
+
+  <!-- ======================================
+       SECTION 1 — CAMPAIGN STATUS
+  ======================================= -->
+
+  <section class="spin-section">
+
+    <div class="spin-section-heading">
+
+      <div class="spin-step">01</div>
+
+      <div>
+        <h2>Campaign Status</h2>
+
+        <p>
+          Enable or disable the Spin Wheel
+          for website visitors.
+        </p>
+      </div>
+
+    </div>
+
+    <label class="spin-toggle-row">
+
+      <div>
+        <strong>Enable Spin Wheel</strong>
+
+        <span>
+          When enabled, customers can access the
+          campaign during its scheduled dates.
+        </span>
+      </div>
+
+      <input
+        type="checkbox"
+        [(ngModel)]="campaign.active"
+        aria-label="Enable Spin Wheel"
+      />
+
+    </label>
+
+  </section>
+
+
+  <!-- ======================================
+       SECTION 2 — CAMPAIGN CONTENT
+  ======================================= -->
+
+  <section class="spin-section">
+
+    <div class="spin-section-heading">
+
+      <div class="spin-step">02</div>
+
+      <div>
+        <h2>Campaign Content</h2>
+
+        <p>
+          Enter campaign titles, descriptions
+          and terms in English and Tamil.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="spin-fields-grid">
+
+      <!-- ENGLISH TITLE -->
+
+      <label class="form-field">
+        Campaign Title — English
+
+        <input
+          type="text"
+          [(ngModel)]="campaign.title.en"
+          placeholder="Spin & Win"
+        />
+      </label>
+
+
+      <!-- TAMIL TITLE -->
+
+      <label class="form-field">
+        Campaign Title — தமிழ்
+
+        <input
+          type="text"
+          [(ngModel)]="campaign.title.ta"
+          placeholder="சுழற்றி வெல்லுங்கள்"
+        />
+      </label>
+
+
+      <!-- ENGLISH DESCRIPTION -->
+
+      <label class="form-field">
+        Description — English
+
+        <textarea
+          [(ngModel)]="campaign.description!.en"
+          placeholder="Describe your campaign offer..."
+          rows="4"
+        ></textarea>
+      </label>
+
+
+      <!-- TAMIL DESCRIPTION -->
+
+      <label class="form-field">
+        Description — தமிழ்
+
+        <textarea
+          [(ngModel)]="campaign.description!.ta"
+          placeholder="சலுகை விவரங்களை எழுதவும்..."
+          rows="4"
+        ></textarea>
+      </label>
+
+
+      <!-- ENGLISH TERMS -->
+
+      <label class="form-field">
+        Terms & Conditions — English
+
+        <textarea
+          [(ngModel)]="campaign.terms!.en"
+          placeholder="Enter terms and conditions..."
+          rows="4"
+        ></textarea>
+      </label>
+
+
+      <!-- TAMIL TERMS -->
+
+      <label class="form-field">
+        Terms & Conditions — தமிழ்
+
+        <textarea
+          [(ngModel)]="campaign.terms!.ta"
+          placeholder="விதிமுறைகளை எழுதவும்..."
+          rows="4"
+        ></textarea>
+      </label>
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================
+       SECTION 3 — CAMPAIGN SCHEDULE
+  ======================================= -->
+
+  <section class="spin-section">
+
+    <div class="spin-section-heading">
+
+      <div class="spin-step">03</div>
+
+      <div>
+        <h2>Campaign Schedule</h2>
+
+        <p>
+          Set your campaign start and end dates.
+          Leave them empty for no date restriction.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="spin-schedule">
+
+      <!-- START DATE AND TIME -->
+
+      <div class="spin-schedule-card">
+
+        <h3>Campaign Start</h3>
+
+        <div class="spin-schedule-fields">
+
+          <label class="form-field">
+            Start Date
+
+            <input
+              type="date"
+              name="startDate"
+              [(ngModel)]="startDate"
+            />
+          </label>
+
+          <label class="form-field">
+            Start Time
+
+            <input
+              type="time"
+              name="startTime"
+              [(ngModel)]="startTime"
+            />
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- END DATE AND TIME -->
+
+      <div class="spin-schedule-card">
+
+        <h3>Campaign End</h3>
+
+        <div class="spin-schedule-fields">
+
+          <label class="form-field">
+            End Date
+
+            <input
+              type="date"
+              name="endDate"
+              [(ngModel)]="endDate"
+            />
+          </label>
+
+          <label class="form-field">
+            End Time
+
+            <input
+              type="time"
+              name="endTime"
+              [(ngModel)]="endTime"
+            />
+          </label>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- MAXIMUM SPINS -->
+
+    <div class="spin-limit-field">
+
+      <label class="form-field">
+        Maximum Spins per Participant
+
+        <input
+          type="number"
+          min="1"
+          max="20"
+          [(ngModel)]="campaign.maxSpins"
+        />
+      </label>
+
+      <p>
+        Specify how many attempts each participant
+        can make during the campaign.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================
+       SECTION 4 — MASCOT IMAGE
+  ======================================= -->
+
+  <section class="spin-section">
+
+    <div class="spin-section-heading">
+
+      <div class="spin-step">04</div>
+
+      <div>
+        <h2>Spin Wheel Mascot</h2>
+
+        <p>
+          Upload or replace the original
+          Spin Wheel mascot image.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="spin-mascot-upload">
+
+      <app-media-uploader
+        label="Mascot Image"
+        accept="image/*"
+        [url]="campaign.mascotUrl || ''"
+        (urlChange)="campaign.mascotUrl = $event"
+      />
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================
+       SECTION 5 — PRIZES & OFFERS
+  ======================================= -->
+
+  <section class="spin-section">
+
+    <div class="spin-section-heading spin-prizes-heading">
+
+      <div class="spin-section-heading-left">
+
+        <div class="spin-step">05</div>
+
+        <div>
+          <h2>Prizes & Offers</h2>
+
+          <p>
+            Add, edit and manage the offers
+            available on the Spin Wheel.
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- ADD PRIZE BUTTON -->
+
+      <button
+        type="button"
+        class="spin-add-btn"
+        (click)="add()"
+      >
+        + Add Prize
+      </button>
+
+    </div>
+
+
+    <!-- EMPTY PRIZE LIST -->
+
+    @if (campaign.prizes.length === 0) {
+
+      <div class="spin-empty">
+
+        <strong>No prizes added yet</strong>
+
+        <p>
+          Click Add Prize to create your first offer.
+        </p>
+
+      </div>
+
+    } @else {
+
+      <!-- EXISTING PRIZES -->
+
+      <div class="spin-prize-list">
+
+        @for (
+          prize of campaign.prizes;
+          track prize.id;
+          let i = $index
+        ) {
+
+          <div class="spin-prize-item">
+
+            <div class="spin-prize-main">
+
+              <!-- PRIZE COLOR PREVIEW -->
+
+              <div
+                class="spin-prize-color"
+                [style.background]="prize.color"
+              ></div>
+
+
+              <!-- PRIZE DETAILS -->
+
+              <div class="spin-prize-details">
+
+                <strong>
+                  {{ prize.label.en }}
+                </strong>
+
+                <span class="spin-prize-tamil">
+                  {{ prize.label.ta }}
+                </span>
+
+                <span class="spin-prize-meta">
+                  Weight: {{ prize.weight }}
+                  ·
+                  {{ prize.active ? 'Active' : 'Inactive' }}
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- PRIZE ACTIONS -->
+
+            <div class="spin-prize-actions">
+
+              <button
+                type="button"
+                class="spin-edit-btn"
+                (click)="editPrize(i)"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="spin-remove-btn"
+                (click)="remove(i)"
+              >
+                Remove
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+
+  <!-- ======================================
+       SECTION 6 — SAVE CAMPAIGN
+  ======================================= -->
+
+  <footer class="spin-footer">
+
+    <div>
+      <strong>Ready to save your campaign?</strong>
+
+      <p>
+        Review your settings and prize details
+        before saving.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="spin-save-btn"
+      (click)="save()"
+      [disabled]="busy()"
+    >
+      {{ busy() ? 'Saving...' : 'Save Campaign' }}
+    </button>
+
+  </footer>
+
+
+  <!-- ======================================
+       ADD / EDIT PRIZE POPUP MODAL
+  ======================================= -->
+
+  @if (prizeModalOpen) {
+
+    @if (prizeDraft; as draft) {
+
+      <div class="spin-modal-overlay">
+
+        <div
+          class="spin-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="spinPrizeModalTitle"
+        >
+
+
+          <!-- POPUP HEADER -->
+
+          <div class="spin-modal-header">
+
+            <div>
+
+              <h2 id="spinPrizeModalTitle">
+                {{
+                  editingPrizeIndex === null
+                    ? 'Add New Prize'
+                    : 'Edit Prize'
+                }}
+              </h2>
+
+              <p>
+                Enter the prize information below.
+              </p>
+
+            </div>
+
+
+            <button
+              type="button"
+              class="spin-modal-close"
+              (click)="closePrizeModal()"
+              aria-label="Close popup"
+            >
+              ✕
+            </button>
+
+          </div>
+
+
+          <!-- POPUP BODY -->
+
+          <div class="spin-modal-body">
+
+            @if (prizeModalError) {
+              <p class="spin-modal-error" role="alert">
+                {{ prizeModalError }}
+              </p>
+            }
+
+
+            <div class="spin-modal-fields">
+
+              <!-- ENGLISH NAME -->
+
+              <label class="form-field">
+                Prize Name — English *
+
+                <input
+                  type="text"
+                  [(ngModel)]="draft.label.en"
+                  placeholder="Example: ₹500 OFF"
+                />
+              </label>
+
+
+              <!-- TAMIL NAME -->
+
+              <label class="form-field">
+                Prize Name — தமிழ் *
+
+                <input
+                  type="text"
+                  [(ngModel)]="draft.label.ta"
+                  placeholder="உதாரணம்: ₹500 தள்ளுபடி"
+                />
+              </label>
+
+
+              <!-- PRIZE COLOR -->
+
+              <label class="form-field">
+                Wheel Colour
+
+                <input
+                  type="color"
+                  [(ngModel)]="draft.color"
+                />
+              </label>
+
+
+              <!-- PRIZE WEIGHT -->
+
+              <label class="form-field">
+                Prize Weight
+
+                <input
+                  type="number"
+                  min="0"
+                  max="10000"
+                  [(ngModel)]="draft.weight"
+                />
+              </label>
+
+            </div>
+
+
+            <!-- ACTIVE STATUS -->
+
+            <label class="spin-modal-active">
+
+              <input
+                type="checkbox"
+                [(ngModel)]="draft.active"
+              />
+
+              <span>Prize Active</span>
+
+            </label>
+
+
+            <p class="spin-modal-help">
+              Prize weight controls the relative
+              chance of winning this prize.
+            </p>
+
+          </div>
+
+
+          <!-- POPUP FOOTER -->
+
+          <div class="spin-modal-footer">
+
+            <button
+              type="button"
+              class="spin-cancel-btn"
+              (click)="closePrizeModal()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              class="spin-save-btn"
+              (click)="savePrize()"
+            >
+              {{
+                editingPrizeIndex === null
+                  ? 'Add Prize'
+                  : 'Save Changes'
+              }}
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  }
+
+</div>

@@ -131,3 +131,198 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   ADMIN USER PERMISSIONS — RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .admin-permissions-section {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .admin-permissions-section h3 {
+    font-size: 16px;
+  }
+
+  .admin-permissions-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .admin-permissions-table {
+    min-width: 320px;
+  }
+
+  .admin-permissions-table th,
+  .admin-permissions-table td {
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+
+  .admin-permissions-table th:nth-child(2),
+  .admin-permissions-table th:nth-child(3),
+  .admin-permissions-table td:nth-child(2),
+  .admin-permissions-table td:nth-child(3) {
+    width: 65px;
+  }
+
+  .admin-permissions-table input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-permissions-section {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .admin-permissions-section h3 {
+    font-size: 15px;
+  }
+
+  .admin-permissions-section .muted {
+    font-size: 12px;
+  }
+
+  .admin-permissions-table th,
+  .admin-permissions-table td {
+    padding: 10px 7px;
+  }
+
+  .admin-permissions-table th:nth-child(2),
+  .admin-permissions-table th:nth-child(3),
+  .admin-permissions-table td:nth-child(2),
+  .admin-permissions-table td:nth-child(3) {
+    width: 55px;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — SITE SETTINGS
+   TABLET & MOBILE RESPONSIVE STYLES
+========================================== */
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .site-settings-page {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .site-settings-card {
+    padding: 22px;
+  }
+
+  .site-settings-grid,
+  .site-settings-upload-grid {
+    gap: 16px;
+  }
+
+  .site-settings-header h1 {
+    font-size: 25px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .site-settings-header {
+    margin-bottom: 18px;
+  }
+
+  .site-settings-header h1 {
+    font-size: 23px;
+  }
+
+  .site-settings-header p {
+    font-size: 13px;
+  }
+
+  .site-settings-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .site-settings-tabs button {
+    width: 100%;
+    padding: 11px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .site-settings-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .site-settings-card h2 {
+    font-size: 19px;
+  }
+
+  .site-settings-description {
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .site-settings-grid,
+  .site-settings-upload-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .site-settings-grid input,
+  .site-settings-grid textarea {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .site-settings-upload-field {
+    padding: 12px;
+  }
+
+  .site-settings-actions {
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+
+  .site-settings-actions .primary {
+    width: 100%;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .site-settings-header h1 {
+    font-size: 21px;
+  }
+
+  .site-settings-tabs button {
+    font-size: 11px;
+    padding: 11px 6px;
+  }
+
+  .site-settings-card {
+    padding: 12px;
+  }
+
+  .site-settings-card h2 {
+    font-size: 17px;
+  }
+
+  .site-settings-grid .form-field {
+    font-size: 12px;
+  }
+
+  .site-settings-grid input,
+  .site-settings-grid textarea {
+    font-size: 13px;
+  }
+}

@@ -1,5 +1,161 @@
-<div class="admin-page-title"><div><a routerLink="/admin/events">← All Events</a><h1>{{event()?.title?.en||'Event'}} · Categories</h1><p class="muted">Unlimited nested categories, themes and individual services.</p></div><button class="button" (click)="add()">+ Add Root Category</button></div>@if(notice()){<p class="admin-notice">{{notice()}}</p>}
-@if(editMode()){
-<div class="admin-card"><h2>{{model._id?'Edit':'Create'}} Category / Theme</h2><form class="admin-form" (ngSubmit)="save()"><div class="form-grid"><label class="form-field">Name · English *<input name="en" [(ngModel)]="model.title.en" required></label><label class="form-field">Name · தமிழ் *<input name="ta" [(ngModel)]="model.title.ta" required></label><label class="form-field">Description · English<textarea name="descEn" [(ngModel)]="model.description!.en"></textarea></label><label class="form-field">Description · தமிழ்<textarea name="descTa" [(ngModel)]="model.description!.ta"></textarea></label></div><label class="form-field">Parent Category<select name="parentId" [(ngModel)]="model.parentId"><option [ngValue]="null">Top Level (Directly under Event)</option>@for(n of nodes();track n._id){@if(n._id!==model._id){<option [ngValue]="n._id">{{n.title.en}} — {{n.title.ta}}</option>}}</select></label><label class="form-field">Slug<input name="slug" [(ngModel)]="model.slug" placeholder="automatically generated on server"></label><div class="form-grid"><app-media-uploader label="Category Card Image" [url]="model.imageUrl||''" (urlChange)="model.imageUrl=$event"/><app-media-uploader label="Category Background Image" [url]="model.background?.imageUrl||''" (urlChange)="model.background!.imageUrl=$event"/><app-media-uploader label="Mobile Background" [url]="model.background?.mobileImageUrl||''" (urlChange)="model.background!.mobileImageUrl=$event"/></div><div class="form-grid"><label class="form-field">Display Order<input type="number" name="order" [(ngModel)]="model.displayOrder"></label><label class="form-field">Background Position<select name="bgposition" [(ngModel)]="model.background!.position"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label></div><label><input type="checkbox" name="active" [(ngModel)]="model.active"> Published</label>
-<h3 class="admin-section-title">Services in this Category</h3><div class="service-edit">@for(s of model.services||[];track $index;let i=$index){<div class="service-item"><div class="form-grid"><label class="form-field">Service · English<input [name]="'serviceEn'+i" [(ngModel)]="s.title.en"></label><label class="form-field">Service · தமிழ்<input [name]="'serviceTa'+i" [(ngModel)]="s.title.ta"></label><label class="form-field">Description · English<textarea [name]="'serviceDescEn'+i" [(ngModel)]="s.description!.en"></textarea></label><label class="form-field">Description · தமிழ்<textarea [name]="'serviceDescTa'+i" [(ngModel)]="s.description!.ta"></textarea></label></div><app-media-uploader label="Service Image" [url]="s.imageUrl||''" (urlChange)="s.imageUrl=$event"/><button type="button" (click)="removeService(i)">Remove Service</button></div>}</div><div class="admin-actions"><button type="button" (click)="addService()">+ Add Service</button></div><div class="admin-actions"><button class="primary" type="submit" [disabled]="busy()">Save Category & Services</button><button type="button" (click)="editMode.set(false)">Cancel</button></div></form></div>
-}@else{<div class="admin-card"><h2>Category Tree</h2><p class="muted">Create a child using the + button beside any category. Choose a parent when editing to move a category.</p><div class="category-tree">@for(n of nodes();track n._id){<div class="tree-row" [style.margin-left.px]="n.parentId?18:0"><span>▣</span><div><strong>{{n.title.en}}</strong><small>{{n.title.ta}} · {{parentTitle(n)}} · {{n.active?'Published':'Draft'}}</small></div><div class="admin-actions"><button (click)="add(n._id)">+ Child</button><button (click)="edit(n)">Edit</button><button class="danger" (click)="remove(n)">Delete</button></div></div>}</div></div>}
+<div class="admin-page-title">
+  <div>
+    <a routerLink="/admin/events">← All Events</a>
+    <h1>{{event()?.title?.en||'Event'}} · Categories</h1>
+    <p class="muted">
+      Unlimited nested categories, themes and individual services.
+    </p>
+  </div>
+  <button class="button" (click)="add()">+ Add Root Category</button>
+</div>
+@if(notice()){
+<p class="admin-notice">{{notice()}}</p>
+} @if(editMode()){
+<div class="admin-card">
+  <h2>{{model._id?'Edit':'Create'}} Category / Theme</h2>
+  <form class="admin-form" (ngSubmit)="save()">
+    <div class="form-grid">
+      <label class="form-field"
+        >Name · English *<input
+          name="en"
+          [(ngModel)]="model.title.en"
+          required /></label
+      ><label class="form-field"
+        >Name · தமிழ் *<input
+          name="ta"
+          [(ngModel)]="model.title.ta"
+          required /></label
+      ><label class="form-field"
+        >Description · English<textarea
+          name="descEn"
+          [(ngModel)]="model.description!.en"
+        ></textarea></label
+      ><label class="form-field"
+        >Description · தமிழ்<textarea
+          name="descTa"
+          [(ngModel)]="model.description!.ta"
+        ></textarea>
+      </label>
+    </div>
+    <label class="form-field"
+      >Parent Category<select name="parentId" [(ngModel)]="model.parentId">
+        <option [ngValue]="null">Top Level (Directly under Event)</option>
+        @for(n of nodes();track n._id){@if(n._id!==model._id){
+        <option [ngValue]="n._id">{{n.title.en}} — {{n.title.ta}}</option>
+        }}
+      </select></label
+    ><label class="form-field"
+      >Slug<input
+        name="slug"
+        [(ngModel)]="model.slug"
+        placeholder="automatically generated on server"
+    /></label>
+    <div class="form-grid">
+      <app-media-uploader
+        label="Category Card Image"
+        [url]="model.imageUrl||''"
+        (urlChange)="model.imageUrl=$event"
+      /><app-media-uploader
+        label="Category Background Image"
+        [url]="model.background?.imageUrl||''"
+        (urlChange)="model.background!.imageUrl=$event"
+      /><app-media-uploader
+        label="Mobile Background"
+        [url]="model.background?.mobileImageUrl||''"
+        (urlChange)="model.background!.mobileImageUrl=$event"
+      />
+    </div>
+    <div class="form-grid">
+      <label class="form-field"
+        >Display Order<input
+          type="number"
+          name="order"
+          [(ngModel)]="model.displayOrder" /></label
+      ><label class="form-field"
+        >Background Position<select
+          name="bgposition"
+          [(ngModel)]="model.background!.position"
+        >
+          <option value="center">Center</option>
+          <option value="top">Top</option>
+          <option value="bottom">Bottom</option>
+        </select></label
+      >
+    </div>
+    <label
+      ><input type="checkbox" name="active" [(ngModel)]="model.active" />
+      Published</label
+    >
+    <h3 class="admin-section-title">Services in this Category</h3>
+    <div class="service-edit">
+      @for(s of model.services||[];track $index;let i=$index){
+      <div class="service-item">
+        <div class="form-grid">
+          <label class="form-field"
+            >Service · English<input
+              [name]="'serviceEn'+i"
+              [(ngModel)]="s.title.en" /></label
+          ><label class="form-field"
+            >Service · தமிழ்<input
+              [name]="'serviceTa'+i"
+              [(ngModel)]="s.title.ta" /></label
+          ><label class="form-field"
+            >Description · English<textarea
+              [name]="'serviceDescEn'+i"
+              [(ngModel)]="s.description!.en"
+            ></textarea></label
+          ><label class="form-field"
+            >Description · தமிழ்<textarea
+              [name]="'serviceDescTa'+i"
+              [(ngModel)]="s.description!.ta"
+            ></textarea>
+          </label>
+        </div>
+        <app-media-uploader
+          label="Service Image"
+          [url]="s.imageUrl||''"
+          (urlChange)="s.imageUrl=$event"
+        /><button type="button" (click)="removeService(i)">
+          Remove Service
+        </button>
+      </div>
+      }
+    </div>
+    <div class="admin-actions">
+      <button type="button" (click)="addService()">+ Add Service</button>
+    </div>
+    <div class="admin-actions">
+      <button class="primary" type="submit" [disabled]="busy()">
+        Save Category & Services</button
+      ><button type="button" (click)="editMode.set(false)">Cancel</button>
+    </div>
+  </form>
+</div>
+}@else{
+<div class="admin-card">
+  <h2>Category Tree</h2>
+  <p class="muted">
+    Create a child using the + button beside any category. Choose a parent when
+    editing to move a category.
+  </p>
+  <div class="category-tree">
+    @for(n of nodes();track n._id){
+    <div class="tree-row" [style.margin-left.px]="n.parentId?18:0">
+      <span>▣</span>
+      <div>
+        <strong>{{n.title.en}}</strong
+        ><small
+          >{{n.title.ta}} · {{parentTitle(n)}} ·
+          {{n.active?'Published':'Draft'}}</small
+        >
+      </div>
+      <div class="admin-actions">
+        <button (click)="add(n._id)">+ Child</button
+        ><button (click)="edit(n)">Edit</button
+        ><button class="danger" (click)="remove(n)">Delete</button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}

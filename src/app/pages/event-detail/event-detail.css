@@ -1,3 +1,359 @@
-.event-hero{min-height:72svh;background:#f4f4f4 center/cover;display:flex;align-items:center;position:relative}.event-hero-content{position:relative;color:#fff;text-shadow:0 2px 12px #0009;padding:70px 0}.event-hero h1{font-family:Cinzel,'Noto Sans Tamil',serif;max-width:870px}.event-hero .eyebrow{color:#ffd600}.event-intro p{max-width:930px;line-height:2;font-size:1.1rem}.node-section{background:#fafafa}.node-card h3{font-size:1.3rem}.node-card p{line-height:1.6;color:#666}.node-card strong{color:#aa8300;font-size:.8rem}.event-works{text-align:center;overflow:hidden}.event-works app-showcase-gallery{display:block;margin-top:35px}.reviews{background:#fffbed}.reviews .stars{color:#d3a500}.booking-area{background:#f9f9f9}
 
-.review-photo,.review-video{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:15px}
+/* ==========================================
+   EVENT HERO — EXISTING DESIGN
+========================================== */
+
+.event-hero {
+  min-height: 72svh;
+  background: #f4f4f4 center/cover;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.event-hero-content {
+  position: relative;
+  color: #fff;
+  text-shadow: 0 2px 12px #0009;
+  padding: 70px 0;
+}
+
+.event-hero h1 {
+  font-family: Cinzel, "Noto Sans Tamil", serif;
+  max-width: 870px;
+}
+
+.event-hero .eyebrow {
+  color: #ffd600;
+}
+
+/* ==========================================
+   EVENT INTRO — EXISTING DESIGN
+========================================== */
+
+.event-intro p {
+  max-width: 930px;
+  line-height: 2;
+  font-size: 1.1rem;
+}
+
+/* ==========================================
+   EVENT CATEGORIES — EXISTING DESIGN
+========================================== */
+
+.node-section {
+  background: #fafafa;
+}
+
+.node-card h3 {
+  font-size: 1.3rem;
+}
+
+.node-card p {
+  line-height: 1.6;
+  color: #666;
+}
+
+.node-card strong {
+  color: #aa8300;
+  font-size: 0.8rem;
+}
+
+/* ==========================================
+   EVENT GALLERY — EXISTING DESIGN
+========================================== */
+
+.event-works {
+  text-align: center;
+  overflow: hidden;
+}
+
+.event-works app-showcase-gallery {
+  display: block;
+  margin-top: 35px;
+}
+
+/* ==========================================
+   EVENT PACKAGES SECTION
+========================================== */
+
+.event-packages-section {
+  background: #fff;
+}
+
+.event-packages-grid {
+  margin-top: 34px;
+  align-items: stretch;
+}
+
+/* Package card */
+
+.event-package-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 480px;
+  padding: 0;
+
+  border-radius: 24px;
+  border: 1px solid #e8e8e8;
+
+  background: #fff;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.045);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.event-package-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   PACKAGE BACKGROUND IMAGE
+========================================== */
+
+.event-package-card .package-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.event-package-card .package-visual picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.event-package-card .package-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.event-package-card:hover .package-visual img {
+  transform: scale(1.04);
+}
+
+/* Overlay opacity comes from Admin */
+
+.event-package-card .package-image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: #000;
+}
+
+/* ==========================================
+   PACKAGE CONTENT
+========================================== */
+
+.event-package-card .package-card-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 1;
+  width: 100%;
+  min-height: 480px;
+
+  padding: 30px;
+}
+
+/* Brand eyebrow */
+
+.event-package-card .eyebrow {
+  margin-bottom: 5px;
+
+  color: #a98a00;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+/* Package title */
+
+.event-package-card h3 {
+  margin: 14px 0 15px;
+
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Description */
+
+.event-package-card .package-description {
+  margin: 0 0 24px;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Package Price */
+
+.event-package-card .package-price {
+  margin: 0 0 26px;
+
+  font-size: clamp(34px, 3.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* ==========================================
+   INCLUDED SERVICES
+========================================== */
+
+.event-package-card .package-features {
+  width: 100%;
+
+  margin-top: auto;
+  margin-bottom: 24px;
+}
+
+.event-package-card .package-features h4 {
+  margin: 0 0 14px;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.event-package-card .package-features ul {
+  margin: 0;
+  padding-left: 22px;
+
+  line-height: 1.8;
+}
+
+.event-package-card .package-features li {
+  padding-left: 3px;
+  margin-bottom: 3px;
+}
+
+/* ==========================================
+   BOOKING BUTTON
+========================================== */
+
+.event-package-card .package-book-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  max-width: 100%;
+  margin-top: 8px;
+
+  text-align: center;
+  text-decoration: none;
+
+  background: #ffd600;
+  color: #171717;
+
+  font-weight: 700;
+}
+
+.event-package-card .package-book-button:hover {
+  background: #e9c300;
+  color: #171717;
+}
+
+/* ==========================================
+   WHEN PACKAGE BACKGROUND IMAGE EXISTS
+========================================== */
+
+.event-package-card.has-package-background {
+  background: #181818;
+  border-color: rgba(255, 255, 255, 0.12);
+
+  color: #fff;
+}
+
+.event-package-card.has-package-background
+.package-card-content {
+  color: #fff;
+}
+
+.event-package-card.has-package-background
+.package-card-content h3,
+
+.event-package-card.has-package-background
+.package-description,
+
+.event-package-card.has-package-background
+.package-price,
+
+.event-package-card.has-package-background
+.package-features,
+
+.event-package-card.has-package-background
+.package-features h4,
+
+.event-package-card.has-package-background
+.package-features li {
+  color: #fff;
+}
+
+.event-package-card.has-package-background
+.eyebrow {
+  color: #ffdc27;
+}
+
+.event-package-card.has-package-background
+.package-book-button {
+  background: #ffd600;
+  color: #171717;
+}
+
+/* ==========================================
+   REVIEWS — EXISTING DESIGN
+========================================== */
+
+.reviews {
+  background: #fffbed;
+}
+
+.reviews .stars {
+  color: #d3a500;
+}
+
+/* ==========================================
+   BOOKING AREA — EXISTING DESIGN
+========================================== */
+
+.booking-area {
+  background: #f9f9f9;
+}
+
+/* ==========================================
+   REVIEW MEDIA — EXISTING DESIGN
+========================================== */
+
+.review-photo,
+.review-video {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}

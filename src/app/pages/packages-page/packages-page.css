@@ -1,1 +1,299 @@
-.package-card{display:flex;flex-direction:column;gap:10px}.package-card ul{line-height:2;flex:1;padding-left:25px}.package-card .button{align-self:start}.package-card h3{font-size:1.6rem}
+
+/* ==========================================
+   MAIN PACKAGES PAGE
+========================================== */
+
+.packages-section {
+  background: #fff;
+}
+
+.packages-grid {
+  align-items: stretch;
+  gap: 30px;
+}
+
+/* ==========================================
+   PACKAGE CARD
+========================================== */
+
+.package-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+  padding: 0;
+
+  min-height: 520px;
+
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 24px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.045);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   CLOUDFLARE R2 BACKGROUND
+========================================== */
+
+.package-card .package-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.package-card .package-background picture,
+.package-card .package-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.package-card .package-background img {
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.package-card:hover .package-background img {
+  transform: scale(1.04);
+}
+
+/* Darkness controlled by Admin */
+
+.package-card .package-background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: #000;
+}
+
+/* ==========================================
+   PACKAGE CONTENT
+========================================== */
+
+.package-card .package-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  flex: 1;
+  min-height: 520px;
+
+  width: 100%;
+  padding: 32px;
+}
+
+/* Brand */
+
+.package-card .eyebrow {
+  margin-bottom: 12px;
+  color: #aa8900;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+/* Package name */
+
+.package-card h3 {
+  margin: 0 0 16px;
+
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Description */
+
+.package-card .package-description {
+  margin: 0 0 24px;
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Price */
+
+.package-card .package-price {
+  margin: 0 0 28px;
+
+  font-size: clamp(36px, 3.5vw, 50px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+/* ==========================================
+   INCLUDED SERVICES
+========================================== */
+
+.package-card .package-features {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 24px;
+}
+
+.package-card .package-features h4 {
+  margin: 0 0 14px;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.package-card .package-features ul {
+  margin: 0;
+  padding-left: 24px;
+
+  line-height: 1.9;
+  flex: 1;
+}
+
+.package-card .package-features li {
+  padding-left: 3px;
+  margin-bottom: 3px;
+}
+
+/* ==========================================
+   PLAN YOUR EVENT BUTTON
+========================================== */
+
+.package-card .package-book-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  align-self: flex-start;
+  max-width: 100%;
+
+  margin-top: 8px;
+
+  background: #ffd600;
+  color: #171717;
+
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.package-card .package-book-button:hover {
+  background: #e8c200;
+  color: #171717;
+}
+
+/* ==========================================
+   CARDS WITH BACKGROUND IMAGES
+========================================== */
+
+.package-card.has-package-background {
+  background: #181818;
+  border-color: rgba(255, 255, 255, 0.1);
+
+  color: #fff;
+}
+
+.package-card.has-package-background
+.package-content {
+  color: #fff;
+}
+
+.package-card.has-package-background h3,
+.package-card.has-package-background .package-description,
+.package-card.has-package-background .package-price,
+.package-card.has-package-background .package-features,
+.package-card.has-package-background .package-features h4,
+.package-card.has-package-background .package-features li {
+  color: #fff;
+}
+
+.package-card.has-package-background .eyebrow {
+  color: #ffdc27;
+}
+
+.package-card.has-package-background
+.package-book-button {
+  background: #ffd600;
+  color: #171717;
+}
+
+/* Common Packages Page Hero */
+
+.packages-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+}
+
+.packages-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.packages-hero-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.packages-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  pointer-events: none;
+}
+
+.packages-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.packages-hero.has-hero-image h1 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.packages-hero.has-hero-image .eyebrow {
+  color: #ffd600;
+}
+
+@media (max-width: 640px) {
+  .packages-hero {
+    min-height: 260px;
+  }
+
+  .packages-hero-content {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}

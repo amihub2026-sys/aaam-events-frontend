@@ -82,28 +82,58 @@
         <app-showcase-gallery [items]="gallery()" />
       </div>
     </section>
-    <section class="testimonials-home section-space" appReveal>
-      <div class="container">
-        <span class="eyebrow">AAAM EXPERIENCES</span>
-        <h2>{{lang.ui('clients')}}</h2>
-        <div class="grid-cards">
-          @for(t of testimonials();track t._id){
-          <article class="review-card">
-            @if(t.imageUrl){<img
-              [src]="t.imageUrl"
-              [alt]="t.customerName"
-              loading="lazy"
-            />}
-            <div class="card-pad">
-              <span class="stars">★★★★★</span>
-              <p class="quote">“{{lang.t(t.review)}}”</p>
-              <strong>{{t.customerName}}</strong>
-            </div>
-          </article>
+
+<section class="testimonials-home section-space" appReveal>
+  <div class="container">
+    <span class="eyebrow">AAAM EXPERIENCES</span>
+    <h2>{{ lang.ui('clients') }}</h2>
+
+    <div class="grid-cards">
+      @for (t of testimonials(); track t._id) {
+        <article class="review-card">
+
+          <!-- Customer photo: click to view full image -->
+          @if (t.imageUrl) {
+            <a
+              [href]="t.imageUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'View photo of ' + t.customerName"
+              class="testimonial-photo-link"
+            >
+              <img
+                [src]="t.imageUrl"
+                [alt]="t.customerName"
+                loading="lazy"
+              />
+            </a>
           }
-        </div>
-      </div>
-    </section>
+
+          <!-- Customer video -->
+          @if (t.videoUrl) {
+            <video
+              class="testimonial-video"
+              [src]="t.videoUrl"
+              controls
+              playsinline
+              preload="metadata"
+              [attr.aria-label]="'Video review by ' + t.customerName"
+            ></video>
+          }
+
+          <!-- Existing review content -->
+          <div class="card-pad">
+            <span class="stars">★★★★★</span>
+            <p class="quote">“{{ lang.t(t.review) }}”</p>
+            <strong>{{ t.customerName }}</strong>
+          </div>
+
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
     <section class="end-cta" appReveal>
       <div class="container">
         <span class="eyebrow">LET'S CELEBRATE</span>

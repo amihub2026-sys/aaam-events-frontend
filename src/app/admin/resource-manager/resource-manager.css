@@ -435,3 +435,328 @@ app-media-uploader {
   outline: 3px solid rgba(255, 214, 0, 0.5);
   outline-offset: 2px;
 }
+
+/* Packages background section */
+
+.package-background-heading {
+  grid-column: 1 / -1;
+  padding-top: 20px;
+  border-top: 1px solid #e3e5e9;
+}
+
+.package-background-heading h3 {
+  margin: 0 0 8px;
+  color: #171717;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.package-background-heading p {
+  margin: 0;
+  color: #777b84;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   SPIN WHEEL — ENQUIRY DETAILS
+========================================== */
+
+.spin-enquiry-details {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f0f7ff;
+  border: 1px solid #d6e8ff;
+  border-left: 4px solid #0879e8;
+  border-radius: 10px;
+  max-width: 440px;
+}
+
+.spin-enquiry-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: #0879e8;
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.spin-enquiry-details p {
+  margin: 10px 0 8px;
+  color: #24364b;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.spin-enquiry-details small {
+  display: block;
+  color: #52677c;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .spin-enquiry-details {
+    max-width: 100%;
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   ADMIN USER — MODULE PERMISSIONS
+========================================== */
+
+.admin-permissions-section {
+  width: 100%;
+  padding: 20px;
+  background: #f8fbff;
+  border: 1px solid #dce8f5;
+  border-radius: 14px;
+}
+
+.admin-permissions-section h3 {
+  margin: 0 0 8px;
+  color: #17365d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.admin-permissions-section .muted {
+  margin: 8px 0 14px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-permissions-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.admin-permissions-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-permissions-table th {
+  padding: 13px 16px;
+  background: #eaf3ff;
+  color: #1e3a5f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-permissions-table td {
+  padding: 12px 16px;
+  border-top: 1px solid #edf2f7;
+  color: #334155;
+  font-size: 14px;
+}
+
+.admin-permissions-table th:nth-child(2),
+.admin-permissions-table th:nth-child(3),
+.admin-permissions-table td:nth-child(2),
+.admin-permissions-table td:nth-child(3) {
+  width: 85px;
+  text-align: center;
+}
+
+.admin-permissions-table tbody tr:hover {
+  background: #f5faff;
+}
+
+.admin-permissions-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #0879e8;
+}
+
+.admin-permissions-table input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ==========================================
+   AAAM EVENTS — SITE SETTINGS
+   DESKTOP STYLES
+========================================== */
+
+.site-settings-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.site-settings-header {
+  margin-bottom: 24px;
+}
+
+.site-settings-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #17365d;
+}
+
+.site-settings-header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* Navigation tabs */
+
+.site-settings-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.site-settings-tabs button {
+  padding: 12px 18px;
+  border: 1px solid #dce8f5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.site-settings-tabs button:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.site-settings-tabs button.active {
+  color: #ffffff;
+  background: #0879e8;
+  border-color: #0879e8;
+}
+
+/* Main settings card */
+
+.site-settings-card {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.site-settings-card h2 {
+  margin: 0 0 8px;
+  color: #17365d;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.site-settings-description {
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Form fields */
+
+.site-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.site-settings-grid .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-settings-grid input,
+.site-settings-grid textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 400;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.site-settings-grid input:focus,
+.site-settings-grid textarea:focus {
+  border-color: #0879e8;
+  box-shadow: 0 0 0 3px rgba(8, 121, 232, 0.1);
+}
+
+.site-settings-grid textarea {
+  resize: vertical;
+}
+
+/* Branding upload */
+
+.site-settings-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.site-settings-upload-field {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+/* Save button */
+
+.site-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.site-settings-actions .primary {
+  padding: 13px 26px;
+  background: #0879e8;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-settings-actions .primary:hover {
+  background: #0568c8;
+}
+
+.site-settings-actions .primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

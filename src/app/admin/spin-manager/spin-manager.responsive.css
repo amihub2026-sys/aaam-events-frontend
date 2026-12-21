@@ -1,1 +1,246 @@
-@media(max-width:600px){.spin-form{gap:14px}.prize-form{padding:12px}}
+
+/* ==========================================
+   AAAM EVENTS — SPIN & WIN
+   RESPONSIVE CSS
+========================================== */
+
+/* SMALL DESKTOP */
+
+@media (max-width: 1200px) {
+  .spin-section {
+    padding: 24px;
+  }
+
+  .spin-schedule {
+    gap: 16px;
+  }
+
+  .spin-schedule-card {
+    padding: 18px;
+  }
+
+  .spin-schedule-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .spin-header h1 {
+    font-size: 28px;
+  }
+
+  .spin-fields-grid,
+  .spin-schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .spin-schedule-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spin-prize-item {
+    gap: 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .spin-admin {
+    gap: 17px;
+    padding-bottom: 20px;
+  }
+
+  .spin-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding-bottom: 18px;
+  }
+
+  .spin-header h1 {
+    font-size: 25px;
+  }
+
+  .spin-header p {
+    font-size: 13px;
+  }
+
+  .spin-header .spin-save-btn {
+    width: 100%;
+  }
+
+  .spin-section {
+    padding: 17px;
+    gap: 20px;
+    border-radius: 14px;
+  }
+
+  .spin-section-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .spin-step {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  .spin-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .spin-section-heading p {
+    font-size: 12px;
+  }
+
+  .spin-fields-grid,
+  .spin-schedule,
+  .spin-schedule-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .spin-toggle-row {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .spin-toggle-row strong {
+    font-size: 14px;
+  }
+
+  .spin-toggle-row span {
+    font-size: 12px;
+  }
+
+  .spin-schedule-card {
+    padding: 16px;
+  }
+
+  .spin-limit-field {
+    max-width: none;
+  }
+
+  .spin-mascot-upload {
+    padding: 12px;
+  }
+
+  .spin-prizes-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .spin-section-heading-left {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .spin-add-btn {
+    width: 100%;
+  }
+
+  /* PRIZE LIST */
+
+  .spin-prize-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+    gap: 16px;
+  }
+
+  .spin-prize-main {
+    gap: 12px;
+  }
+
+  .spin-prize-color {
+    width: 39px;
+    height: 39px;
+  }
+
+  .spin-prize-actions {
+    width: 100%;
+  }
+
+  .spin-prize-actions button {
+    flex: 1;
+  }
+
+  /* MODAL */
+
+  .spin-modal-overlay {
+    padding: 10px;
+  }
+
+  .spin-modal {
+    max-height: calc(100dvh - 20px);
+    border-radius: 14px;
+  }
+
+  .spin-modal-header {
+    padding: 18px;
+  }
+
+  .spin-modal-header h2 {
+    font-size: 19px;
+  }
+
+  .spin-modal-body {
+    padding: 18px;
+  }
+
+  .spin-modal-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .spin-modal-footer {
+    padding: 15px 18px;
+  }
+
+  /* FOOTER */
+
+  .spin-footer {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+
+  .spin-footer .spin-save-btn {
+    width: 100%;
+  }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .spin-section {
+    padding: 13px;
+  }
+
+  .spin-header h1 {
+    font-size: 23px;
+  }
+
+  .spin-modal-header,
+  .spin-modal-body {
+    padding: 14px;
+  }
+
+  .spin-modal-footer {
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .spin-modal-footer button {
+    width: 100%;
+  }
+
+  .spin-toggle-row {
+    padding: 12px;
+  }
+}

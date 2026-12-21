@@ -1,36 +1,438 @@
+
+/* ==========================================
+   AAAM EVENTS
+   EVENT CATEGORIES & SERVICES
+   MAIN / DESKTOP CSS
+========================================== */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  --cat-yellow: #ffd600;
+  --cat-yellow-hover: #ebc500;
+  --cat-black: #171717;
+  --cat-text: #2a2a2a;
+  --cat-muted: #777c85;
+  --cat-border: #e2e5ea;
+  --cat-white: #ffffff;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+:host button,
+:host input,
+:host select,
+:host textarea {
+  font: inherit;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.admin-page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 25px;
+  padding: 8px 0 22px;
+  border-bottom: 1px solid var(--cat-border);
+}
+
+.admin-page-title > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-page-title a {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 16px;
+  color: #897000;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.admin-page-title a:hover {
+  color: var(--cat-black);
+  text-decoration: underline;
+}
+
+.admin-page-title h1 {
+  margin: 0 0 10px;
+  color: var(--cat-black);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.admin-page-title .muted {
+  margin: 0;
+  color: var(--cat-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ADMIN CARDS
+========================================== */
+
+.admin-card {
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid var(--cat-border);
+  border-radius: 16px;
+  background: var(--cat-white);
+  box-shadow: 0 6px 28px rgba(20, 25, 35, 0.045);
+}
+
+.admin-card > h2 {
+  margin: 0 0 25px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--cat-border);
+  color: var(--cat-black);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.admin-card > .muted {
+  margin: -9px 0 22px;
+  color: var(--cat-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+:host button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 10px 17px;
+  border: 1px solid #dfe2e7;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #2a2a2a;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+:host button:hover:not(:disabled) {
+  border-color: var(--cat-yellow);
+  background: #fff9de;
+  transform: translateY(-1px);
+}
+
+:host button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Yellow primary buttons */
+
+:host button.button,
+:host button.primary {
+  border-color: var(--cat-yellow);
+  background: var(--cat-yellow);
+  color: var(--cat-black);
+  font-weight: 800;
+}
+
+:host button.button:hover:not(:disabled),
+:host button.primary:hover:not(:disabled) {
+  background: var(--cat-yellow-hover);
+}
+
+/* Delete buttons */
+
+:host button.danger,
+.service-item > button {
+  border-color: #f1c9cd;
+  background: #fff0f1;
+  color: #b72e38;
+}
+
+:host button.danger:hover:not(:disabled),
+.service-item > button:hover:not(:disabled) {
+  border-color: #e8a8ae;
+  background: #ffe1e4;
+}
+
+/* ==========================================
+   FORM LAYOUT
+========================================== */
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  align-items: start;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #34363c;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dfe1e6;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #272727;
+  font-size: 14px;
+  font-weight: 450;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #d4ad00;
+  box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.15);
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #a1a4ad;
+}
+
+/* ==========================================
+   UPLOAD AREAS
+========================================== */
+
+app-media-uploader {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   PUBLISHED CHECKBOX
+========================================== */
+
+.admin-form > label:not(.form-field) {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 45px;
+  padding: 11px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafbfc;
+  color: #303238;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.admin-form > label:not(.form-field) input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #d7b000;
+  cursor: pointer;
+}
+
+/* ==========================================
+   SERVICES SECTION
+========================================== */
+
+.admin-section-title {
+  margin: 10px 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cat-border);
+  color: var(--cat-black);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.service-edit {
+  display: grid;
+  gap: 16px;
+}
+
+.service-item {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #e4e6ea;
+  border-left: 4px solid var(--cat-yellow);
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.service-item > button {
+  justify-self: start;
+  min-height: 38px;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.admin-form > .admin-actions:last-child {
+  margin-top: 6px;
+  padding-top: 23px;
+  border-top: 1px solid var(--cat-border);
+}
+
+/* ==========================================
+   CATEGORY TREE
+========================================== */
+
 .category-tree {
   display: grid;
-  gap: 8px;
+  gap: 12px;
 }
+
 .tree-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  border: 1px solid #eee;
-  padding: 12px;
-  border-radius: 10px;
+  gap: 15px;
+  min-width: 0;
+  padding: 16px 19px;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
+
+.tree-row:hover {
+  border-color: #e9d66c;
+  background: #fffdf5;
+}
+
+.tree-row > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border: 1px solid #f3e3a1;
+  border-radius: 9px;
+  background: #fff9dd;
+  color: #8c7100;
+  font-size: 18px;
+}
+
 .tree-row > div:nth-child(2) {
+  display: grid;
   flex: 1;
-  display: grid;
+  min-width: 0;
+  gap: 6px;
 }
+
+.tree-row strong {
+  color: #232323;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .tree-row small {
-  color: #777;
+  color: #868b94;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-.service-edit {
-  display: grid;
-  gap: 14px;
+
+.tree-row .admin-actions {
+  flex-shrink: 0;
 }
-.service-item {
-  padding: 16px;
-  background: #fafafa;
-  border-radius: 12px;
-  display: grid;
-  gap: 12px;
+
+/* ==========================================
+   NOTICES
+========================================== */
+
+.admin-notice {
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border: 1px solid #f0dca5;
+  border-left: 4px solid #e5b100;
+  border-radius: 10px;
+  background: #fff9e8;
+  color: #856400;
+  font-size: 13px;
+  line-height: 1.6;
 }
-.service-item > button {
-  justify-self: start;
-  border: 0;
-  color: #a22;
-  background: transparent;
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+:host :is(
+  button,
+  input,
+  select,
+  textarea,
+  a
+):focus-visible {
+  outline: 3px solid rgba(255, 214, 0, 0.5);
+  outline-offset: 2px;
 }

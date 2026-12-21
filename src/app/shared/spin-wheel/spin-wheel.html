@@ -1,100 +1,514 @@
-@if(true){
-<button
-  type="button"
-  class="spin-launch"
-  (click)="launch()"
-  aria-label="Open Spin and Win"
->
-  <span class="spin-launch-wheel"></span
-  ><span class="launch-label">SPIN & WIN</span>
-</button>
-@if(greeting()){
-<div class="spin-mascot-promo">
-  <img
-    class="spin-mascot-img"
-    [src]="campaign()?.mascotUrl||'/assets/spin-girl.png'"
-    alt="Spin and win mascot"
-  />
-  <div class="spin-mascot-copy">
-    <strong>{{lang.t(campaign()?.title)||'SPIN & WIN'}}</strong>
-    <p>{{lang.t(campaign()?.description)}}</p>
-    <button type="button" (click)="launch()">
-      {{lang.lang()==='ta'?'சுழற்றுங்கள்':'Try Your Luck'}}
-    </button>
-  </div>
+
+<!-- ==========================================
+     AAAM EVENTS — PUBLIC SPIN & WIN
+     COMPLETE UPDATED HTML
+========================================== -->
+
+@if (campaign()) {
+
+  <!-- FLOATING SPIN LAUNCHER -->
+
   <button
-    class="spin-dismiss"
-    (click)="greeting.set(false)"
-    aria-label="Dismiss"
+    type="button"
+    class="spin-launch"
+    (click)="launch()"
+    aria-label="Open Spin and Win"
   >
-    ×
+    <span class="spin-launch-wheel"></span>
+    <span class="launch-label">
+      SPIN & WIN
+    </span>
   </button>
-</div>
-} @if(open()){
-<div class="spin-backdrop" (click)="close()">
-  <section
-    class="spin-dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Spin and win"
-    (click)="$event.stopPropagation()"
-  >
-    <button
-      type="button"
-      class="spin-close"
-      (click)="close()"
-      [disabled]="spinning()"
-    >
-      ×</button
-    ><span class="eyebrow">AAAM EVENTS</span>
-    <h2>{{lang.t(campaign()?.title)}}</h2>
-    <p>{{lang.t(campaign()?.description)}}</p>
-    <div class="spin-wheel-wrap">
-      <div class="spin-pointer"></div>
-      <div
-        class="spin-wheel-disc"
-        [style.background]="gradient()"
-        [style.transform]="'rotate('+rotation()+'deg)'"
-      >
-        <div class="wheel-labels">
-          @for(prize of campaign()?.prizes||[];track prize.id;let
-          i=$index){<span
-            [style.transform]="'rotate(' + ((i+.5)*360/(campaign()?.prizes?.length||1)) + 'deg) translateY(-95px) rotate(90deg)'"
-            >{{lang.t(prize.label)}}</span
-          >}
-        </div>
-        <span class="spin-hub">AAAM</span>
+
+
+  <!-- ======================================
+       MASCOT PROMOTIONAL POPUP
+  ======================================= -->
+
+  @if (greeting() && !open()) {
+
+    <div class="spin-mascot-promo">
+
+      <img
+        class="spin-mascot-img"
+        [src]="campaign()?.mascotUrl || '/assets/spin-girl.png'"
+        alt="Spin and Win mascot"
+      />
+
+      <div class="spin-mascot-copy">
+
+        <strong>
+          {{ lang.t(campaign()?.title) || 'SPIN & WIN' }}
+        </strong>
+
+        <p>
+          {{ lang.t(campaign()?.description) }}
+        </p>
+
+        <button
+          type="button"
+          (click)="launch()"
+        >
+          {{
+            lang.lang() === 'ta'
+              ? 'சுழற்றுங்கள்'
+              : 'Try Your Luck'
+          }}
+        </button>
+
       </div>
+
+      <button
+        type="button"
+        class="spin-dismiss"
+        aria-label="Dismiss promotion"
+        (click)="greeting.set(false)"
+      >
+        ×
+      </button>
+
     </div>
-    <button
-      class="spin-action"
-      type="button"
-      [disabled]="spinning()"
-      (click)="spin()"
+
+  }
+
+
+  <!-- ======================================
+       MAIN SPIN WHEEL POPUP
+  ======================================= -->
+
+  @if (open()) {
+
+    <div
+      class="spin-backdrop"
+      (click)="close()"
     >
-      {{spinning()?'Spinning…':lang.lang()==='ta'?'இப்போது சுழற்றுங்கள்':'SPIN
-      THE WHEEL'}}
-    </button>
-    @if(result()){
-    <div class="spin-result" role="status">
-      <strong>{{lang.t(result()?.prize?.label)}}</strong>
-      <p>
-        {{lang.lang()==='ta'?'உங்கள் பரிசு குறிப்பு':'Your reference'}}:
-        {{result()?.reference}}
-      </p>
-      @if(result()?.claimUrl){<a
-        [href]="result()?.claimUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        >{{lang.lang()==='ta'?'சலுகையைப் பெறுங்கள்':'Claim Your Offer'}}</a
-      >}
+
+      <section
+        class="spin-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Spin and Win"
+        (click)="$event.stopPropagation()"
+      >
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+          type="button"
+          class="spin-close"
+          (click)="close()"
+          [disabled]="spinning() || claimBusy()"
+          aria-label="Close Spin Wheel"
+        >
+          ×
+        </button>
+
+
+        <!-- CAMPAIGN HEADER -->
+
+        <div class="spin-dialog-header">
+
+          <span class="eyebrow">
+            AAAM EVENTS
+          </span>
+
+          <h2>
+            {{ lang.t(campaign()?.title) }}
+          </h2>
+
+          <p>
+            {{ lang.t(campaign()?.description) }}
+          </p>
+
+        </div>
+
+
+        <!-- ==================================
+             WHEEL
+        =================================== -->
+
+        <div class="spin-wheel-wrap">
+
+          <!-- FIXED POINTER -->
+
+          <div class="spin-pointer"></div>
+
+          <!-- ROTATING DISC -->
+
+          <div
+            class="spin-wheel-disc"
+            [style.background]="gradient()"
+            [style.transform]="
+              'rotate(' + rotation() + 'deg)'
+            "
+          >
+
+            <!-- PRIZE LABELS -->
+
+            <div class="wheel-labels">
+
+              @for (
+                prize of activePrizes();
+                track prize.id;
+                let i = $index
+              ) {
+
+                <span
+                  [style.transform]="
+                    'rotate(' +
+                    ((i + 0.5) * 360 / activePrizes().length) +
+                    'deg) translateY(-100px) rotate(-' +
+                    ((i + 0.5) * 360 / activePrizes().length) +
+                    'deg)'
+                  "
+                >
+                  {{ lang.t(prize.label) }}
+                </span>
+
+              }
+
+            </div>
+
+            <!-- WHEEL HUB -->
+
+            <span class="spin-hub">
+              AAAM
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================
+             SPIN BUTTON
+        =================================== -->
+
+        <button
+          type="button"
+          class="spin-action"
+          (click)="spin()"
+          [disabled]="
+            spinning() ||
+            claimBusy() ||
+            activePrizes().length === 0 ||
+            !!result()
+          "
+        >
+          @if (spinning()) {
+            {{
+              lang.lang() === 'ta'
+                ? 'சுழல்கிறது...'
+                : 'Spinning...'
+            }}
+          } @else {
+            {{
+              lang.lang() === 'ta'
+                ? 'இப்போது சுழற்றுங்கள்'
+                : 'SPIN THE WHEEL'
+            }}
+          }
+        </button>
+
+
+        <!-- SPIN ERROR -->
+
+        @if (error()) {
+          <p class="spin-error" role="alert">
+            {{ error() }}
+          </p>
+        }
+
+
+        <!-- TERMS -->
+
+        @if (lang.t(campaign()?.terms)) {
+          <small class="spin-terms">
+            {{ lang.t(campaign()?.terms) }}
+          </small>
+        }
+
+
+        <!-- PLAN YOUR EVENT -->
+
+        <a
+          routerLink="/plan-your-event"
+          class="spin-plan"
+          (click)="close()"
+        >
+          {{ lang.ui('plan') }} →
+        </a>
+
+      </section>
+
     </div>
-    } @if(error()){
-    <p class="spin-error" role="alert">{{error()}}</p>
-    }<small>{{lang.t(campaign()?.terms)}}</small
-    ><a routerLink="/plan-your-event" class="spin-plan" (click)="close()"
-      >{{lang.ui('plan')}} →</a
-    >
-  </section>
-</div>
-} }
+
+
+    <!-- ======================================
+         SEPARATE CONGRATULATIONS POPUP
+         APPEARS AFTER WHEEL STOPS
+    ======================================= -->
+
+    @if (result()) {
+
+      <div class="spin-claim-overlay">
+
+        <section
+          class="spin-claim-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="spinClaimTitle"
+        >
+
+          <!-- CLOSE BUTTON -->
+
+          <button
+            type="button"
+            class="spin-claim-close"
+            (click)="close()"
+            [disabled]="claimBusy()"
+            aria-label="Close prize claim"
+          >
+            ×
+          </button>
+
+
+          <!-- ==================================
+               CONGRATULATIONS HEADER
+          =================================== -->
+
+          <div class="spin-claim-modal-header">
+
+            <span class="spin-result-icon">
+              🎉
+            </span>
+
+            <h2 id="spinClaimTitle">
+              {{
+                lang.lang() === 'ta'
+                  ? 'வாழ்த்துகள்!'
+                  : 'Congratulations!'
+              }}
+            </h2>
+
+            <p>
+              {{
+                lang.lang() === 'ta'
+                  ? 'நீங்கள் வென்ற பரிசு'
+                  : 'You have won'
+              }}
+            </p>
+
+            <strong class="spin-winning-prize">
+              {{ lang.t(result()?.prize?.label) }}
+            </strong>
+
+          </div>
+
+
+          <!-- ==================================
+               WINNING REFERENCE
+          =================================== -->
+
+          <div class="spin-reference">
+
+            <span>
+              {{
+                lang.lang() === 'ta'
+                  ? 'உங்கள் பரிசு குறிப்பு எண்'
+                  : 'Your Winning Reference'
+              }}
+            </span>
+
+            <strong>
+              {{ result()?.reference }}
+            </strong>
+
+          </div>
+
+
+          <!-- ==================================
+               CUSTOMER CLAIM FORM
+          =================================== -->
+
+          @if (!claimSuccess()) {
+
+            <div class="spin-claim-form">
+
+              <h3>
+                {{
+                  lang.lang() === 'ta'
+                    ? 'உங்கள் பரிசைப் பெறுங்கள்'
+                    : 'Claim Your Offer'
+                }}
+              </h3>
+
+              <p>
+                {{
+                  lang.lang() === 'ta'
+                    ? 'உங்கள் பெயர் மற்றும் மொபைல் எண்ணை உள்ளிடவும்.'
+                    : 'Enter your name and mobile number to claim your prize.'
+                }}
+              </p>
+
+
+              <!-- CUSTOMER NAME -->
+
+              <label class="spin-claim-field">
+
+                <span>
+                  {{
+                    lang.lang() === 'ta'
+                      ? 'உங்கள் பெயர்'
+                      : 'Your Name'
+                  }}
+                </span>
+
+                <input
+                  type="text"
+                  name="customerName"
+                  [(ngModel)]="customerName"
+                  maxlength="100"
+                  autocomplete="name"
+                  [placeholder]="
+                    lang.lang() === 'ta'
+                      ? 'உங்கள் பெயரை உள்ளிடவும்'
+                      : 'Enter your full name'
+                  "
+                />
+
+              </label>
+
+
+              <!-- MOBILE NUMBER -->
+
+              <label class="spin-claim-field">
+
+                <span>
+                  {{
+                    lang.lang() === 'ta'
+                      ? 'மொபைல் எண்'
+                      : 'Mobile Number'
+                  }}
+                </span>
+
+                <input
+                  type="tel"
+                  name="customerPhone"
+                  [(ngModel)]="customerPhone"
+                  maxlength="10"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  [placeholder]="
+                    lang.lang() === 'ta'
+                      ? '10 இலக்க மொபைல் எண்'
+                      : 'Enter 10-digit mobile number'
+                  "
+                />
+
+              </label>
+
+
+              <!-- CLAIM ERROR -->
+
+              @if (claimError()) {
+
+                <p
+                  class="spin-claim-error"
+                  role="alert"
+                >
+                  {{ claimError() }}
+                </p>
+
+              }
+
+
+              <!-- CLAIM SUBMIT -->
+
+              <button
+                type="button"
+                class="spin-claim-button"
+                (click)="claimPrize()"
+                [disabled]="claimBusy()"
+              >
+                {{
+                  claimBusy()
+                    ? (
+                        lang.lang() === 'ta'
+                          ? 'சமர்ப்பிக்கப்படுகிறது...'
+                          : 'Submitting...'
+                      )
+                    : (
+                        lang.lang() === 'ta'
+                          ? 'எனது பரிசைப் பெறுங்கள்'
+                          : 'CLAIM MY OFFER'
+                      )
+                }}
+              </button>
+
+            </div>
+
+          } @else {
+
+            <!-- ==================================
+                 CLAIM SUCCESS
+            =================================== -->
+
+            <div
+              class="spin-claim-success"
+              role="status"
+            >
+
+              <span class="spin-success-icon">
+                ✓
+              </span>
+
+              <h3>
+                {{
+                  lang.lang() === 'ta'
+                    ? 'கோரிக்கை சமர்ப்பிக்கப்பட்டது!'
+                    : 'Claim Submitted Successfully!'
+                }}
+              </h3>
+
+              <p>
+                {{
+                  lang.lang() === 'ta'
+                    ? 'உங்கள் கோரிக்கையை AAAM EVENTS குழு சரிபார்க்கும்.'
+                    : 'Your claim has been received. Our team will review it.'
+                }}
+              </p>
+
+              <p>
+                {{
+                  lang.lang() === 'ta'
+                    ? 'உங்கள் குறிப்பு எண்ணைப் பாதுகாப்பாக வைத்துக்கொள்ளுங்கள்.'
+                    : 'Please keep your winning reference for verification.'
+                }}
+              </p>
+
+              <button
+                type="button"
+                class="spin-claim-done"
+                (click)="close()"
+              >
+                {{
+                  lang.lang() === 'ta'
+                    ? 'முடிந்தது'
+                    : 'Done'
+                }}
+              </button>
+
+            </div>
+
+          }
+
+        </section>
+
+      </div>
+
+    }
+
+  }
+
+}

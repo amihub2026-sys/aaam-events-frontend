@@ -1,117 +1,1061 @@
+
+<!-- ==========================================
+     AAAM EVENTS — SITE SETTINGS PAGE
+========================================== -->
+
+@if (resource === 'settings') {
+
+  <div class="site-settings-page">
+
+    <div class="site-settings-header">
+      <div>
+        <h1>Site Settings</h1>
+        <p>
+          Manage your company details, contact information,
+          social media and website branding.
+        </p>
+      </div>
+    </div>
+
+    @if (siteSettingsLoading()) {
+      <p class="admin-notice">
+        Loading site settings...
+      </p>
+    }
+
+    @if (siteSettingsMessage()) {
+      <p class="admin-notice" role="status">
+        {{ siteSettingsMessage() }}
+      </p>
+    }
+
+    <!-- NAVIGATION TABS -->
+
+    <div class="site-settings-tabs">
+
+      <button
+        type="button"
+        [class.active]="siteSettingsTab() === 'company'"
+        (click)="siteSettingsTab.set('company')">
+        Company Information
+      </button>
+
+      <button
+        type="button"
+        [class.active]="siteSettingsTab() === 'contact'"
+        (click)="siteSettingsTab.set('contact')">
+        Contact Details
+      </button>
+
+      <button
+        type="button"
+        [class.active]="siteSettingsTab() === 'social'"
+        (click)="siteSettingsTab.set('social')">
+        Social Media
+      </button>
+
+      <button
+        type="button"
+        [class.active]="siteSettingsTab() === 'branding'"
+        (click)="siteSettingsTab.set('branding')">
+        Website Branding
+      </button>
+
+    </div>
+
+    <div class="site-settings-card">
+
+      <!-- ======================================
+           COMPANY INFORMATION
+      ======================================= -->
+
+      @if (siteSettingsTab() === 'company') {
+
+        <h2>Company Information</h2>
+        <p class="site-settings-description">
+          Update your company name, tagline and office address.
+        </p>
+
+        <div class="site-settings-grid">
+
+          <label class="form-field">
+            Company Name — English
+            <input
+              type="text"
+              [(ngModel)]="siteSettings.company.name.en"
+              placeholder="AAAM EVENTS"
+            />
+          </label>
+
+          <label class="form-field">
+            Company Name — தமிழ்
+            <input
+              type="text"
+              [(ngModel)]="siteSettings.company.name.ta"
+              placeholder="நிறுவனத்தின் பெயர்"
+            />
+          </label>
+
+          <label class="form-field">
+            Company Tagline — English
+            <input
+              type="text"
+              [(ngModel)]="siteSettings.company.tagline.en"
+              placeholder="Enter company tagline"
+            />
+          </label>
+
+          <label class="form-field">
+            Company Tagline — தமிழ்
+            <input
+              type="text"
+              [(ngModel)]="siteSettings.company.tagline.ta"
+              placeholder="நிறுவனத்தின் வாசகம்"
+            />
+          </label>
+
+          <label class="form-field">
+            Office Address — English
+            <textarea
+              rows="4"
+              [(ngModel)]="siteSettings.company.address.en"
+              placeholder="Enter complete office address"
+            ></textarea>
+          </label>
+
+          <label class="form-field">
+            Office Address — தமிழ்
+            <textarea
+              rows="4"
+              [(ngModel)]="siteSettings.company.address.ta"
+              placeholder="அலுவலக முகவரி"
+            ></textarea>
+          </label>
+
+        </div>
+
+      }
+
+      <!-- ======================================
+           CONTACT DETAILS
+      ======================================= -->
+
+      @if (siteSettingsTab() === 'contact') {
+
+        <h2>Contact Details</h2>
+        <p class="site-settings-description">
+          Manage customer contact information.
+        </p>
+
+        <div class="site-settings-grid">
+
+          <label class="form-field">
+            Primary Phone Number
+            <input
+              type="tel"
+              [(ngModel)]="siteSettings.contact.phone"
+              placeholder="Enter mobile number"
+            />
+          </label>
+
+          <label class="form-field">
+            WhatsApp Number
+            <input
+              type="tel"
+              [(ngModel)]="siteSettings.contact.whatsapp"
+              placeholder="Enter WhatsApp number"
+            />
+          </label>
+
+          <label class="form-field">
+            Business Email
+            <input
+              type="email"
+              [(ngModel)]="siteSettings.contact.email"
+              placeholder="Enter business email"
+            />
+          </label>
+
+          <label class="form-field">
+            Business Working Hours
+            <input
+              type="text"
+              [(ngModel)]="siteSettings.contact.workingHours"
+              placeholder="Example: Mon–Sat, 9 AM–7 PM"
+            />
+          </label>
+
+        </div>
+
+      }
+
+      <!-- ======================================
+           SOCIAL MEDIA
+      ======================================= -->
+
+      @if (siteSettingsTab() === 'social') {
+
+        <h2>Social Media Links</h2>
+        <p class="site-settings-description">
+          Add your official social media page links.
+        </p>
+
+        <div class="site-settings-grid">
+
+          <label class="form-field">
+            Instagram URL
+            <input
+              type="url"
+              [(ngModel)]="siteSettings.social.instagram"
+              placeholder="https://instagram.com/..."
+            />
+          </label>
+
+          <label class="form-field">
+            Facebook URL
+            <input
+              type="url"
+              [(ngModel)]="siteSettings.social.facebook"
+              placeholder="https://facebook.com/..."
+            />
+          </label>
+
+          <label class="form-field">
+            YouTube URL
+            <input
+              type="url"
+              [(ngModel)]="siteSettings.social.youtube"
+              placeholder="https://youtube.com/..."
+            />
+          </label>
+
+        </div>
+
+      }
+
+      <!-- ======================================
+           WEBSITE BRANDING
+      ======================================= -->
+
+      @if (siteSettingsTab() === 'branding') {
+
+        <h2>Website Branding</h2>
+        <p class="site-settings-description">
+          Upload your website logo and favicon.
+        </p>
+
+        <div class="site-settings-upload-grid">
+
+          <div class="site-settings-upload-field">
+            <app-media-uploader
+              label="Website Header Logo"
+              accept="image/*"
+              [url]="siteSettings.branding.logoUrl"
+              (urlChange)="siteSettings.branding.logoUrl = $event"
+            />
+          </div>
+
+          <div class="site-settings-upload-field">
+            <app-media-uploader
+              label="Website Footer Logo"
+              accept="image/*"
+              [url]="siteSettings.branding.footerLogoUrl"
+              (urlChange)="siteSettings.branding.footerLogoUrl = $event"
+            />
+          </div>
+
+          <div class="site-settings-upload-field">
+            <app-media-uploader
+              label="Website Favicon"
+              accept="image/*"
+              [url]="siteSettings.branding.faviconUrl"
+              (urlChange)="siteSettings.branding.faviconUrl = $event"
+            />
+          </div>
+
+        </div>
+
+      }
+
+      <!-- ======================================
+           SAVE SETTINGS
+      ======================================= -->
+
+      <div class="site-settings-actions">
+
+        <button
+          type="button"
+          class="primary"
+          [disabled]="siteSettingsSaving() || siteSettingsLoading()"
+          (click)="saveSiteSettings()">
+
+          {{
+            siteSettingsSaving()
+              ? 'Saving Changes...'
+              : 'Save Changes'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+} @else {
+
+
+
 <div class="admin-page-title">
   <div>
-    <h1>{{label()}}</h1>
+    <h1>{{ label() }}</h1>
     <p class="muted">
       Search, create, review and manage records. Changes are saved to protected
       backend APIs.
     </p>
   </div>
-  <button class="button" (click)="add()">+ Add New</button>
+
+  <button type="button" class="button" (click)="add()">
+    + Add New
+  </button>
 </div>
-@if(notice()){
-<p class="admin-notice" role="status">{{notice()}}</p>
-} @if(editing()){
-<div class="admin-card">
-  <div class="admin-page-title">
-    <h2>{{model['_id']?'Edit':'Add'}} {{label()}}</h2>
-    <button (click)="editing.set(false)">✕ Close</button>
-  </div>
-  <form class="resource-form" (ngSubmit)="save()">
-    @for(field of schema();track field.key){
-    <div class="resource-field">
-      @if(field.type==='translated'){
-      <div class="form-grid">
-        <label class="form-field"
-          >{{field.label}} · English<input
-            [name]="field.key+'En'"
-            [(ngModel)]="model[field.key].en"
-            [required]="field.required||false" /></label
-        ><label class="form-field"
-          >{{field.label}} · தமிழ்<input
-            [name]="field.key+'Ta'"
-            [(ngModel)]="model[field.key].ta"
-            [required]="field.required||false"
-        /></label>
-      </div>
-      } @else if(field.type==='image'||field.type==='video'){<app-media-uploader
-        [label]="field.label"
-        [accept]="field.type==='video'?'video/*':'image/*,video/*'"
-        [url]="model[field.key]||''"
-        (urlChange)="setValue(field.key,$event)"
-      />} @else if(field.type==='checkbox'){<label class="check-field"
-        ><input
-          type="checkbox"
-          [name]="field.key"
-          [(ngModel)]="model[field.key]"
-        />
-        {{field.label}}</label
-      >} @else if(field.type==='select'){<label class="form-field"
-        >{{field.label}}<select
-          [name]="field.key"
-          [(ngModel)]="model[field.key]"
-        >
-          @for(opt of field.options||[];track opt){
-          <option [value]="opt">{{opt}}</option>
+
+@if (notice()) {
+  <p class="admin-notice" role="status">
+    {{ notice() }}
+  </p>
+}
+
+@if (editing()) {
+  <div class="admin-card">
+    <div class="admin-page-title">
+      <h2>
+        {{ model['_id'] ? 'Edit' : 'Add' }} {{ label() }}
+      </h2>
+
+      <button
+        type="button"
+        (click)="editing.set(false)"
+      >
+        ✕ Close
+      </button>
+    </div>
+
+    <form class="resource-form" (ngSubmit)="save()">
+
+      @for (field of schema(); track field.key) {
+        <div
+  class="resource-field"
+  [hidden]="
+    resource === 'follow-ups' &&
+    (field.key === 'enquiryId' || field.key === 'assignedTo')
+  "
+>
+
+          <!-- =====================================
+               PACKAGES — DYNAMIC EVENT DROPDOWN
+          ====================================== -->
+
+@if (
+  (
+    resource === 'packages' ||
+    resource === 'testimonials' ||
+    resource === 'clients' ||
+    resource === 'enquiries' ||
+resource === 'bookings'
+  ) &&
+  field.key === 'eventId'
+) {
+            <label class="form-field">
+            {{ resource === 'packages' ? 'Choose Event *' : 'Choose Event (Optional)' }}
+
+             
+<select
+  name="packageEventId"
+  [ngModel]="model.eventId"
+  (ngModelChange)="onPackageEventChange($event)"
+  [disabled]="loadingPackageEvents()"
+  [required]="resource === 'packages'"
+>
+
+                <option value="">
+                  {{
+                    loadingPackageEvents()
+                      ? 'Loading events...'
+                      : 'Select Event'
+                  }}
+                </option>
+
+                @for (
+                  eventItem of packageEvents();
+                  track eventItem._id
+                ) {
+                  <option [value]="eventItem._id">
+                    {{ eventItem.title.en }}
+                    @if (eventItem.title.ta) {
+                      — {{ eventItem.title.ta }}
+                    }
+                  </option>
+                }
+              </select>
+            </label>
           }
-        </select></label
-      >} @else if(field.type==='textarea'||field.type==='json'){<label
-        class="form-field"
-        >{{field.label}}<textarea
-          [name]="field.key"
-          [(ngModel)]="model[field.key]"
-          rows="4"
-        ></textarea></label
-      >} @else{<label class="form-field"
-        >{{field.label}}<input
-          [type]="field.type||'text'"
-          [name]="field.key"
-          [(ngModel)]="model[field.key]"
-          [required]="field.required||false"
-          [autocomplete]="field.type==='password'?'new-password':'off'" /></label
-      >}
-    </div>
-    } @if(resource==='users'){
-    <p class="admin-notice">
-      Passwords are set/reset, never displayed. Only Super Admins should be
-      allowed to manage Admin users; the backend must enforce this permission.
+
+          <!-- =====================================
+               PACKAGES — DYNAMIC CATEGORY DROPDOWN
+          ====================================== -->
+
+          @else if (
+            resource === 'packages' &&
+            field.key === 'nodeId'
+          ) {
+            <label class="form-field">
+              Choose Category / Theme
+
+              <select
+                name="packageNodeId"
+                [(ngModel)]="model.nodeId"
+                [disabled]="
+                  !model.eventId ||
+                  loadingPackageCategories()
+                "
+              >
+                <option value="">
+                  {{
+                    !model.eventId
+                      ? 'Select an Event first'
+                      : loadingPackageCategories()
+                        ? 'Loading categories...'
+                        : 'No Category / Event-Level Package'
+                  }}
+                </option>
+
+                @for (
+                  category of packageCategories();
+                  track category._id
+                ) {
+                  <option [value]="category._id">
+                    {{ category.title.en }}
+                    @if (category.title.ta) {
+                      — {{ category.title.ta }}
+                    }
+                  </option>
+                }
+              </select>
+            </label>
+          }
+
+          <!-- =====================================
+               EXISTING BILINGUAL FIELDS
+          ====================================== -->
+
+          @else if (field.type === 'translated') {
+            <div class="form-grid">
+
+              <label class="form-field">
+                {{ field.label }} · English
+
+                <input
+                  [name]="field.key + 'En'"
+                  [(ngModel)]="model[field.key].en"
+                  [required]="field.required || false"
+                />
+              </label>
+
+              <label class="form-field">
+                {{ field.label }} · தமிழ்
+
+                <input
+                  [name]="field.key + 'Ta'"
+                  [(ngModel)]="model[field.key].ta"
+                  [required]="field.required || false"
+                />
+              </label>
+
+            </div>
+          }
+
+          <!-- =====================================
+               EXISTING MEDIA UPLOADER
+          ====================================== -->
+
+          @else if (
+            field.type === 'image' ||
+            field.type === 'video'
+          ) {
+            <app-media-uploader
+              [label]="field.label"
+              [accept]="
+                field.type === 'video'
+                  ? 'video/*'
+                  : 'image/*,video/*'
+              "
+              [url]="model[field.key] || ''"
+              (urlChange)="setValue(field.key, $event)"
+            />
+          }
+
+          <!-- =====================================
+               EXISTING CHECKBOX
+          ====================================== -->
+
+          @else if (field.type === 'checkbox') {
+            <label class="check-field">
+              <input
+                type="checkbox"
+                [name]="field.key"
+                [(ngModel)]="model[field.key]"
+              />
+
+              {{ field.label }}
+            </label>
+          }
+
+          <!-- =====================================
+               EXISTING SELECT FIELD
+          ====================================== -->
+
+@else if (
+  resource === 'follow-ups' &&
+  field.key === 'dueAt'
+) {
+  <div class="form-grid">
+    <label class="form-field">
+      Follow-up Date
+      <input
+        type="date"
+        name="followUpDate"
+        [(ngModel)]="followUpDate"
+        required
+      />
+    </label>
+
+    <label class="form-field">
+      Follow-up Time
+      <input
+        type="time"
+        name="followUpTime"
+        [(ngModel)]="followUpTime"
+        required
+      />
+    </label>
+  </div>
+}
+
+<!-- ==========================================
+     ADMIN USER — MODULE PERMISSIONS
+========================================== -->
+
+@else if (
+  resource === 'users' &&
+  field.type === 'permissions'
+) {
+
+  <div class="admin-permissions-section">
+
+    <h3>Module Access Permissions</h3>
+
+    <p class="muted">
+      Select which sections this employee can
+      view or manage.
     </p>
+
+    @if (model.role === 'superadmin') {
+      <p class="admin-notice">
+        Super Admin has full access to all modules.
+        No permissions need to be selected.
+      </p>
     }
-    <div class="admin-actions">
-      <button type="submit" class="primary" [disabled]="busy()">
-        {{busy()?'Saving…':'Save Record'}}</button
-      ><button type="button" (click)="editing.set(false)">Cancel</button>
+
+    <div class="admin-permissions-table-wrap">
+
+      <table class="admin-permissions-table">
+
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>View</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (
+            module of permissionModules;
+            track module.key
+          ) {
+
+            <tr>
+
+              <td>
+                {{ module.label }}
+              </td>
+
+              <td>
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="
+                    'View ' + module.label
+                  "
+                  [checked]="
+                    hasPermission(module.key, 'read')
+                  "
+                  [disabled]="
+                    model.role === 'superadmin'
+                  "
+                  (change)="
+                    setPermission(
+                      module.key,
+                      'read',
+                      $any($event.target).checked
+                    )
+                  "
+                />
+              </td>
+
+              <td>
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="
+                    'Edit ' + module.label
+                  "
+                  [checked]="
+                    hasPermission(module.key, 'write')
+                  "
+                  [disabled]="
+                    model.role === 'superadmin' ||
+                    !hasPermission(module.key, 'read')
+                  "
+                  (change)="
+                    setPermission(
+                      module.key,
+                      'write',
+                      $any($event.target).checked
+                    )
+                  "
+                />
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
     </div>
-  </form>
-</div>
-}@else{
-<div class="admin-card">
-  <div class="resource-search">
+
+    <p class="muted">
+      View: Employee can see the module.
+      Edit: Employee can create, update and
+      delete records in that module.
+    </p>
+
+  </div>
+
+}
+
+
+          @else if (field.type === 'select') {
+            <label class="form-field">
+              {{ field.label }}
+
+              <select
+                [name]="field.key"
+                [(ngModel)]="model[field.key]"
+              >
+                @for (
+                  opt of field.options || [];
+                  track opt
+                ) {
+                  <option [value]="opt">
+                    {{ opt }}
+                  </option>
+                }
+              </select>
+            </label>
+          }
+
+          <!-- =====================================
+               EXISTING TEXTAREA / JSON
+          ====================================== -->
+
+          @else if (
+            field.type === 'textarea' ||
+            field.type === 'json'
+          ) {
+            <label class="form-field">
+              {{ field.label }}
+
+              <textarea
+                [name]="field.key"
+                [(ngModel)]="model[field.key]"
+                rows="4"
+              ></textarea>
+            </label>
+          }
+
+          <!-- =====================================
+               EXISTING DEFAULT INPUT
+          ====================================== -->
+
+@else if (
+  resource === 'follow-ups' &&
+  field.key === 'clientId'
+) {
+  <div class="form-field">
+    <label>Customer</label>
+
+    <div class="linked-client-info">
+      <strong>{{ followUpClientName || 'Linked Customer' }}</strong>
+
+      @if (followUpClientPhone) {
+        <p>{{ followUpClientPhone }}</p>
+      }
+    </div>
+  </div>
+}
+
+         
+@else {
+  <label class="form-field">
+    {{ field.label }}
+
     <input
-      type="search"
-      placeholder="Search records"
-      [ngModel]="search()"
-      (ngModelChange)="search.set($event)"
-      aria-label="Search records"
-    /><span>{{filtered.length}} records</span>
-  </div>
-  <div class="record-list">
-    @for(item of filtered;track item['_id']){
-    <div class="record-row">
-      <div>
-        <strong>{{heading(item)}}</strong
-        ><small
-          >{{item['phone']||item['status']||item['title']?.ta||item['role']||''}}</small
-        >
-      </div>
-      <div class="admin-actions">
-        <button (click)="edit(item)">View / Edit</button
-        ><button (click)="delete(item)" class="danger">Delete</button>
-      </div>
-    </div>
-    }
-  </div>
-  @if(!filtered.length){
-  <p class="empty">No records found.</p>
+      [type]="field.type || 'text'"
+      [name]="field.key"
+      [(ngModel)]="model[field.key]"
+      [required]="field.required || false"
+      [readonly]="
+        resource === 'follow-ups' &&
+        ['clientId', 'enquiryId', 'assignedTo'].includes(field.key)
+      "
+      [autocomplete]="
+        field.type === 'password'
+          ? 'new-password'
+          : 'off'
+      "
+    />
+  </label>
+}
+
+
+        </div>
+      }
+
+      <!-- =====================================
+           PACKAGES — DROPDOWN STATUS
+      ====================================== -->
+
+     
+@if (
+  resource === 'packages' ||
+  resource === 'testimonials' ||
+  resource === 'clients' ||
+  resource === 'enquiries'
+) {
+  @if (packageDropdownError()) {
+    <p class="admin-notice" role="alert">
+      {{ packageDropdownError() }}
+    </p>
   }
+
+      @if (
+  resource === 'packages' &&
+  model.eventId &&
+  !loadingPackageCategories() &&
+  !packageDropdownError() &&
+  packageCategories().length === 0
+) {
+          <p class="admin-notice">
+            No categories found for this Event.
+            You can create categories in
+            Events Management → Manage Categories & Services,
+            or save this package directly under the selected Event.
+          </p>
+        }
+
+      }
+
+      <!-- =====================================
+           EXISTING USER MANAGEMENT NOTICE
+      ====================================== -->
+
+<!-- ==========================================
+     PACKAGES — BACKGROUND IMAGE SETTINGS
+========================================== -->
+
+@if (resource === 'packages') {
+
+  <div class="resource-field package-background-heading">
+    <h3 class="admin-section-title">
+      Package Background Settings
+    </h3>
+    <p class="muted">
+      Upload background images for this package.
+      Images are stored using the existing Cloudflare R2 upload system.
+    </p>
+  </div>
+
+  <!-- Desktop Package Background -->
+  <div class="resource-field">
+    <app-media-uploader
+     label="Package Card Background - Desktop"
+      accept="image/*"
+      [url]="model.background?.imageUrl || ''"
+      (urlChange)="setPackageBackgroundUrl('imageUrl', $event)"
+    />
+  </div>
+
+  <!-- Mobile Package Background -->
+  <div class="resource-field">
+    <app-media-uploader
+      label="Package Card Background - Mobile"
+      accept="image/*"
+      [url]="model.background?.mobileImageUrl || ''"
+      (urlChange)="setPackageBackgroundUrl('mobileImageUrl', $event)"
+    />
+  </div>
+
+  <!-- Background Position -->
+  <div class="resource-field">
+    <label class="form-field">
+      Background Position
+
+      <select
+        name="packageBackgroundPosition"
+        [(ngModel)]="model.background.position"
+      >
+        <option value="center">Center</option>
+        <option value="top">Top</option>
+        <option value="bottom">Bottom</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Background Overlay -->
+  <div class="resource-field">
+    <label class="form-field">
+      Background Overlay Opacity (0–100)
+
+      <input
+        type="number"
+        name="packageOverlayOpacity"
+        min="0"
+        max="100"
+        [(ngModel)]="model.background.overlayOpacity"
+      />
+    </label>
+  </div>
+
+}
+
+
+      @if (resource === 'users') {
+        <p class="admin-notice">
+          Passwords are set/reset, never displayed.
+          Only Super Admins should be allowed to manage Admin users;
+          the backend must enforce this permission.
+        </p>
+      }
+
+      <!-- =====================================
+           EXISTING FORM ACTIONS
+      ====================================== -->
+
+      <div class="admin-actions">
+        <button
+          type="submit"
+          class="primary"
+          [disabled]="busy()"
+        >
+          {{ busy() ? 'Saving…' : 'Save Record' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="editing.set(false)"
+        >
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+} @else {
+
+  <!-- ==========================================
+       EXISTING RECORD LIST
+  =========================================== -->
+
+  <div class="admin-card">
+
+  
+<div class="resource-search">
+  <input
+    type="search"
+    placeholder="Search records"
+    [ngModel]="search()"
+    (ngModelChange)="search.set($event)"
+    aria-label="Search records"
+  />
+
+  @if (resource === 'follow-ups') {
+    <select
+      class="followup-status-filter"
+      aria-label="Filter follow-ups by status"
+      [ngModel]="followUpStatusFilter()"
+      (ngModelChange)="followUpStatusFilter.set($event)"
+    >
+      <option value="all">All Follow-ups</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+      <option value="rescheduled">Rescheduled</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  }
+
+<!-- ENQUIRIES — SOURCE FILTER -->
+
+@if (resource === 'enquiries') {
+  <select
+    class="followup-status-filter"
+    aria-label="Filter enquiries by source"
+    [ngModel]="enquirySourceFilter()"
+    (ngModelChange)="enquirySourceFilter.set($event)"
+  >
+    <option value="all">All Enquiries</option>
+    <option value="website">Website Enquiries</option>
+    <option value="spin-wheel">Spin Wheel Claims</option>
+  </select>
+}
+
+  <span>
+    {{ filtered.length }} records
+  </span>
 </div>
+
+
+    <div class="record-list">
+
+      @for (item of filtered; track item['_id']) {
+
+        <div class="record-row">
+
+          <div>
+            <strong>
+              {{ heading(item) }}
+            </strong>
+
+            <small>
+              {{
+                item['phone'] ||
+                item['status'] ||
+                item['title']?.ta ||
+                item['role'] ||
+                ''
+              }}
+            </small>
+
+<!-- SPIN WHEEL CLAIM DETAILS -->
+
+@if (resource === 'enquiries' && item['source'] === 'spin-wheel') {
+  <div class="spin-enquiry-details">
+
+    <span class="spin-enquiry-badge">
+      🎁 Spin Wheel Claim
+    </span>
+
+    <p>
+      {{ item['message'] }}
+    </p>
+
+    @if (item['spinReference']) {
+      <small>
+        Reference: {{ item['spinReference'] }}
+      </small>
+    }
+
+  </div>
+}
+
+          </div>
+
+          <div class="admin-actions">
+            <button
+              type="button"
+              (click)="edit(item)"
+            >
+              View / Edit
+            </button>
+
+@if (resource === 'clients') {
+  <button
+    type="button"
+    class="button"
+    (click)="createBooking(item)"
+  >
+    Create Booking
+  </button>
+}
+
+@if (resource === 'clients') {
+  <button
+    type="button"
+    class="button"
+    (click)="createFollowUp(item)"
+  >
+    Create Follow-up
+  </button>
+}
+
+@if (resource === 'enquiries') {
+  <button
+    type="button"
+    class="button"
+    [disabled]="busy() || !!item['clientId']"
+    (click)="convertToClient(item)"
+  >
+    {{ item['clientId'] ? '✓ Added to CRM' : 'Add to Clients / CRM' }}
+  </button>
+}
+
+@if (resource === 'enquiries' && item['clientId']) {
+  <button
+    type="button"
+    class="button"
+    (click)="viewClient(item)"
+  >
+    View Client
+  </button>
+}
+
+            <button
+              type="button"
+              (click)="delete(item)"
+              class="danger"
+            >
+              Delete
+            </button>
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    @if (!filtered.length) {
+      <p class="empty">
+        No records found.
+      </p>
+    }
+
+  </div>
+
+}
 }

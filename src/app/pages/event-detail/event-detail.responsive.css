@@ -1,1 +1,57 @@
-@media(max-width:650px){.event-hero{min-height:55svh}.event-hero h1{font-size:2.5rem}.event-hero-content{padding:50px 0}.event-works{padding:60px 0}}
+
+@media (max-width: 650px) {
+  .event-hero {
+    min-height: 55svh;
+  }
+
+  .event-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .event-hero-content {
+    padding: 50px 0;
+  }
+
+  .event-works {
+    padding: 60px 0;
+  }
+
+  /* Package cards */
+
+  .event-packages-grid {
+    margin-top: 25px;
+  }
+
+  .event-package-card {
+    min-height: 420px;
+    border-radius: 20px;
+  }
+
+  .event-package-card .package-card-content {
+    padding: 24px 20px;
+    min-height: 420px;
+  }
+
+  .event-package-card h3 {
+    font-size: 22px;
+  }
+
+  .event-package-card .package-price {
+    font-size: 38px;
+  }
+
+  .event-package-card .package-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .event-package-card .package-features ul {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .event-package-card .package-book-button {
+    max-width: 100%;
+    text-align: center;
+  }
+}
