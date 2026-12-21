@@ -1,18 +1,15 @@
 <div class="home-page">
   <div class="global-film">
-    <video
-      [attr.poster]="hero?.background?.posterUrl || '/assets/videos/aaam-story-poster.jpg'"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-    >
-      <source
-        [src]="hero?.background?.videoUrl || '/assets/videos/aaam1.mp4'"
-        type="video/mp4"
-      />
-    </video>
+ <video
+  [attr.src]="hero?.background?.videoUrl || '/assets/videos/aaam1.mp4'"
+  [attr.poster]="hero?.background?.posterUrl || '/assets/videos/aaam-story-poster.jpg'"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="auto"
+  aria-label="AAAM Events homepage background video"
+></video>
   </div>
   <section class="film-intro">
     <div class="container intro-copy" appReveal>
