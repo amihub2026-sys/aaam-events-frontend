@@ -1,1 +1,309 @@
-@media(max-width:700px){.showcase-stage{height:320px}.showcase-slide{height:260px;top:22px;width:76%;left:12%;border-radius:16px}.showcase-slide.before{left:-67%;transform:scale(.77)}.showcase-slide.after{left:91%;transform:scale(.77)}.arrow{top:41%;width:35px;height:35px;font-size:24px}.item-caption{padding:25px 12px 12px;font-size:.8rem}.lightbox{padding:7px;gap:4px}.lightbox-body{max-width:calc(100% - 78px)}.lightbox button{width:35px;height:35px;font-size:20px}}@media(prefers-reduced-motion:reduce){.showcase-slide,.showcase-slide img{transition:none}}
+
+/* ==========================================
+   AAAM EVENTS — SHOWCASE GALLERY
+   RESPONSIVE STYLES
+========================================== */
+
+/* ==========================================
+   TABLET — UP TO 992px
+========================================== */
+
+@media (max-width: 992px) {
+
+  .showcase-stage {
+    height: 440px;
+    max-width: 100%;
+  }
+
+  .showcase-slide {
+    width: 66%;
+    height: 370px;
+
+    top: 30px;
+    left: 17%;
+  }
+
+  .showcase-slide.active {
+    left: 17%;
+  }
+
+  .showcase-slide.before {
+    left: -45%;
+    transform: scale(0.77) rotateY(7deg);
+  }
+
+  .showcase-slide.after {
+    left: 79%;
+    transform: scale(0.77) rotateY(-7deg);
+  }
+
+  .showcase-slide img {
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+  }
+
+  .arrow {
+    width: 42px;
+    height: 42px;
+
+    font-size: 28px;
+  }
+
+  .item-caption {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+
+  .progress {
+    width: 150px;
+  }
+}
+
+/* ==========================================
+   MOBILE — UP TO 700px
+========================================== */
+
+@media (max-width: 700px) {
+
+  .showcase {
+    width: 100%;
+  }
+
+  .showcase-stage {
+    height: 350px;
+    overflow: hidden;
+  }
+
+  .showcase-slide {
+    width: 78%;
+    height: 290px;
+
+    top: 18px;
+    left: 11%;
+
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .showcase-slide.active {
+    left: 11%;
+
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+  .showcase-slide.before {
+    left: -70%;
+
+    opacity: 0.5;
+
+    transform: scale(0.77);
+  }
+
+  .showcase-slide.after {
+    left: 92%;
+
+    opacity: 0.5;
+
+    transform: scale(0.77);
+  }
+
+  .showcase-slide img {
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 10px;
+  }
+
+  /* Yellow arrows */
+
+  .arrow {
+    top: 42%;
+
+    width: 35px;
+    height: 35px;
+
+    font-size: 24px;
+  }
+
+  .arrow.left {
+    left: 5px;
+  }
+
+  .arrow.right {
+    right: 5px;
+  }
+
+  /* Image caption */
+
+  .item-caption {
+    bottom: 0;
+
+    max-width: 90%;
+
+    padding: 7px 11px;
+
+    font-size: 12px;
+
+    border-radius: 7px;
+  }
+
+  /* Bottom controls */
+
+  .showcase-controls {
+    gap: 12px;
+
+    margin-top: 0;
+    padding: 6px 8px;
+  }
+
+  .showcase-controls > span {
+    font-size: 12px;
+  }
+
+  .showcase-controls button {
+    width: 34px;
+    height: 34px;
+
+    font-size: 17px;
+  }
+
+  .progress {
+    width: 95px;
+  }
+
+  /* Fullscreen gallery */
+
+  .lightbox {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .lightbox-body {
+    max-width: calc(100% - 80px);
+  }
+
+  .lightbox img,
+  .lightbox video {
+    max-width: 100%;
+    max-height: 75vh;
+  }
+
+  .lightbox-body p {
+    font-size: 12px;
+  }
+
+  .lightbox button {
+    width: 35px;
+    height: 35px;
+
+    font-size: 20px;
+  }
+
+  .lightbox-close {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE — UP TO 480px
+========================================== */
+
+@media (max-width: 480px) {
+
+  .showcase-stage {
+    height: 310px;
+  }
+
+  .showcase-slide {
+    width: 80%;
+    height: 255px;
+
+    top: 15px;
+    left: 10%;
+  }
+
+  .showcase-slide.active {
+    left: 10%;
+  }
+
+  .showcase-slide.before {
+    left: -73%;
+    transform: scale(0.75);
+  }
+
+  .showcase-slide.after {
+    left: 93%;
+    transform: scale(0.75);
+  }
+
+  .showcase-slide img {
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 9px;
+  }
+
+  .arrow {
+    top: 40%;
+
+    width: 32px;
+    height: 32px;
+
+    font-size: 22px;
+  }
+
+  .item-caption {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .progress {
+    width: 75px;
+  }
+
+  .showcase-controls {
+    gap: 10px;
+  }
+
+  .showcase-controls > span {
+    font-size: 11px;
+  }
+
+  .showcase-controls button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .showcase-slide,
+  .showcase-slide img {
+    transition: none;
+  }
+
+  .progress span {
+    transition: none;
+  }
+}

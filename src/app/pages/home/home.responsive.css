@@ -1,1 +1,188 @@
-@media(max-width:900px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.film-intro{min-height:90svh}.intro-copy{padding:65px 0}.intro-copy h1{font-size:clamp(2.45rem,10vw,4.1rem)}.intro-copy>p{font-size:.95rem}.hero-actions{align-items:stretch;flex-direction:column}.scroll-hint{margin-top:40px}.featured-section{padding:65px 0}.featured-grid{grid-template-columns:1fr}.featured-card{min-height:310px}.end-cta{padding:70px 0}}
+
+/* ==========================================
+   AAAM EVENTS — HOME RESPONSIVE CSS
+========================================== */
+
+/* TABLET — 992px AND BELOW */
+
+@media (max-width: 992px) {
+
+  .testimonials-home .grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .testimonials-home .review-card {
+    min-width: 0;
+    border-radius: 16px;
+  }
+
+  .testimonials-home .testimonial-media-frame {
+    height: 220px;
+  }
+
+  .testimonials-home .testimonial-media-navigation {
+    height: 46px;
+  }
+
+  .testimonials-home .review-card .card-pad {
+    padding: 20px;
+  }
+}
+
+/* TABLET — 900px AND BELOW */
+
+@media (max-width: 900px) {
+
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE — 640px AND BELOW */
+
+@media (max-width: 640px) {
+
+  .testimonials-home .grid-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .testimonials-home .review-card {
+    width: 100%;
+    min-width: 0;
+    border-radius: 16px;
+  }
+
+  .testimonials-home .testimonial-media {
+    width: 100%;
+  }
+
+  .testimonials-home .testimonial-media-frame {
+    height: 230px;
+  }
+
+  .testimonials-home .testimonial-photo-link,
+  .testimonials-home .testimonial-photo-link img,
+  .testimonials-home .testimonial-video {
+    width: 100%;
+    height: 100%;
+  }
+
+  .testimonials-home .testimonial-photo-link img {
+    object-fit: cover;
+  }
+
+  .testimonials-home .testimonial-video {
+    object-fit: contain;
+  }
+
+  .testimonials-home .testimonial-media-navigation {
+    height: 44px;
+    padding: 5px 12px;
+  }
+
+  .testimonials-home .testimonial-media-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+  }
+
+  .testimonials-home .testimonial-media-count {
+    font-size: 12px;
+  }
+
+  .testimonials-home .review-card .card-pad {
+    padding: 18px;
+  }
+
+  .testimonials-home .review-card .quote {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .testimonials-home .review-card strong {
+    font-size: 14px;
+  }
+}
+
+/* MOBILE — 600px AND BELOW */
+
+@media (max-width: 600px) {
+
+  .film-intro {
+    min-height: 90svh;
+  }
+
+  .intro-copy {
+    padding: 65px 0;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(2.45rem, 10vw, 4.1rem);
+  }
+
+  .intro-copy > p {
+    font-size: 0.95rem;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .scroll-hint {
+    margin-top: 40px;
+  }
+
+  .featured-section {
+    padding: 65px 0;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-card {
+    min-height: 310px;
+  }
+
+  .end-cta {
+    padding: 70px 0;
+  }
+}
+
+/* SMALL MOBILE — 480px AND BELOW */
+
+@media (max-width: 480px) {
+
+  .testimonials-home .review-card {
+    border-radius: 14px;
+  }
+
+  .testimonials-home .testimonial-media-frame {
+    height: 210px;
+  }
+
+  .testimonials-home .testimonial-media-navigation {
+    height: 42px;
+  }
+
+  .testimonials-home .review-card .card-pad {
+    padding: 16px;
+  }
+
+  .testimonials-home .review-card .quote {
+    font-size: 13px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .featured-card img,
+  .testimonials-home .testimonial-photo-link img {
+    transition: none;
+  }
+}

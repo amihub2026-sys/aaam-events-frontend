@@ -51,6 +51,43 @@ export class Home implements OnInit {
   readonly testimonials = signal<Testimonial[]>([]);
   readonly error = signal("");
 
+/* ==========================================
+   CLIENT EXPERIENCES — MEDIA SWITCHER
+========================================== */
+
+// Store the selected media for each testimonial.
+// 0 = customer photo, 1 = customer video when both exist.
+readonly testimonialMediaIndex = signal<Record<string, number>>({});
+
+// Determine which media to display.
+getTestimonialMediaIndex(testimonial: Testimonial): number {
+  const key = testimonial._id;
+
+  const selected = this.testimonialMediaIndex()[key] ?? 0;
+
+  return testimonial.imageUrl && testimonial.videoUrl
+    ? selected
+    : 0;
+}
+
+// Change between photo and video.
+changeTestimonialMedia(
+  testimonial: Testimonial,
+  direction: number
+): void {
+  if (!testimonial.imageUrl || !testimonial.videoUrl) {
+    return;
+  }
+
+  const key = testimonial._id;
+  const current = this.getTestimonialMediaIndex(testimonial);
+
+  this.testimonialMediaIndex.update((state) => ({
+    ...state,
+    [key]: (current + direction + 2) % 2
+  }));
+}
+
   ngOnInit() {
     // Only load the published homepage CMS data
     // when this is not an Admin draft preview.

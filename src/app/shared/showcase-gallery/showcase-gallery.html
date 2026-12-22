@@ -1,12 +1,227 @@
-<div class="showcase" (mouseenter)="pause()" (mouseleave)="resume()" (focusin)="pause()" (focusout)="resume()">
-@if(items.length){
-<div class="showcase-stage" [class.in-motion]="motion()">
-<button type="button" class="arrow left" aria-label="Previous gallery item" (click)="step(-1)">‹</button>
-@for(item of items;track item._id;let i=$index){<button class="showcase-slide" type="button" [class.active]="i===index()" [class.before]="i===(index()-1+items.length)%items.length" [class.after]="i===(index()+1)%items.length" (click)="show(i)" [attr.aria-label]="'Open ' + language.t(item.title)">
-<img [src]="item.thumbnailUrl||item.url" [alt]="language.t(item.title)" loading="lazy"/>@if(item.type==='video'){<span class="play-icon">▶</span>}
-<span class="item-caption">{{language.t(item.title)}}</span></button>}
-<button type="button" class="arrow right" aria-label="Next gallery item" (click)="step(1)">›</button></div>
-<div class="showcase-controls"><span>{{(index()+1).toString().padStart(2,'0')}} / {{items.length.toString().padStart(2,'0')}}</span><div class="progress"><span [style.width.%]="((index()+1)/items.length)*100"></span></div><button type="button" (click)="playing()?pause():resume()" [attr.aria-label]="playing()?'Pause showcase':'Play showcase'">{{playing()?'Ⅱ':'▶'}}</button><button type="button" (click)="show(index())">⛶</button></div>
-}@else{<div class="empty">{{language.lang()==='ta'?'புகைப்படங்கள் விரைவில் சேர்க்கப்படும்':'Gallery coming soon'}}</div>}
+
+<!-- ==========================================
+     AAAM EVENTS — SHOWCASE GALLERY
+========================================== -->
+
+<div class="showcase">
+
+  @if (items.length) {
+
+    <div
+      class="showcase-stage"
+      [class.in-motion]="motion()"
+    >
+
+      <!-- PREVIOUS ARROW -->
+      <button
+        type="button"
+        class="arrow left"
+        aria-label="Previous gallery item"
+        (click)="step(-1)"
+      >
+        ‹
+      </button>
+
+      <!-- SHOWCASE ITEMS -->
+      @for (item of items; track item._id; let i = $index) {
+
+        <button
+          class="showcase-slide"
+          type="button"
+          [class.active]="i === index()"
+          [class.before]="
+            items.length > 1 &&
+            i === (index() - 1 + items.length) % items.length
+          "
+          [class.after]="
+            items.length > 1 &&
+            i === (index() + 1) % items.length
+          "
+          (click)="show(i)"
+          [attr.aria-label]="
+            'Open ' + language.t(item.title)
+          "
+        >
+
+          <!-- MEDIA THUMBNAIL -->
+         
+<!-- IMAGE OR VIDEO PREVIEW -->
+
+@if (item.type === 'video') {
+
+  @if (item.thumbnailUrl) {
+    <img
+      [src]="item.thumbnailUrl"
+      [alt]="language.t(item.title)"
+      loading="lazy"
+    />
+  } @else {
+    <video
+      class="showcase-video-preview"
+      [src]="item.url"
+      muted
+      playsinline
+      preload="metadata"
+      [attr.aria-label]="language.t(item.title)"
+    ></video>
+  }
+
+} @else {
+
+  <img
+    [src]="item.thumbnailUrl || item.url"
+    [alt]="language.t(item.title)"
+    loading="lazy"
+  />
+
+}
+
+
+          <!-- SMALL VIDEO BADGE -->
+          @if (item.type === 'video') {
+            <span class="showcase-video-badge">
+              <span class="video-symbol">▶</span>
+              VIDEO
+            </span>
+          }
+
+          <!-- IMAGE / VIDEO TITLE -->
+          <span class="item-caption">
+            {{ language.t(item.title) }}
+          </span>
+
+        </button>
+
+      }
+
+      <!-- NEXT ARROW -->
+      <button
+        type="button"
+        class="arrow right"
+        aria-label="Next gallery item"
+        (click)="step(1)"
+      >
+        ›
+      </button>
+
+    </div>
+
+    <!-- BOTTOM CONTROLS -->
+    <div class="showcase-controls">
+
+      <!-- IMAGE COUNTER -->
+      <span>
+        {{ (index() + 1).toString().padStart(2, '0') }}
+        /
+        {{ items.length.toString().padStart(2, '0') }}
+      </span>
+
+      <!-- FULLSCREEN BUTTON -->
+      <button
+        type="button"
+        (click)="show(index())"
+        aria-label="View gallery fullscreen"
+      >
+        ⛶
+      </button>
+
+    </div>
+
+  } @else {
+
+    <!-- EMPTY GALLERY -->
+    <div class="empty">
+      {{
+        language.lang() === 'ta'
+          ? 'புகைப்படங்கள் விரைவில் சேர்க்கப்படும்'
+          : 'Gallery coming soon'
+      }}
+    </div>
+
+  }
+
 </div>
-@if(open()&&item){<div class="lightbox" role="dialog" aria-modal="true" tabindex="0" (keydown)="onKey($event)"><button type="button" class="lightbox-close" (click)="hide()" aria-label="Close gallery">✕</button><button type="button" class="lightbox-prev" (click)="step(-1)" aria-label="Previous">‹</button><div class="lightbox-body">@if(item.type==='video'){<video [src]="item.url" controls autoplay playsinline></video>}@else{<img [src]="item.url" [alt]="language.t(item.title)"/>}<p>{{language.t(item.title)}} {{language.t(item.caption)}}</p></div><button type="button" class="lightbox-next" (click)="step(1)" aria-label="Next">›</button></div>}
+
+
+<!-- ==========================================
+     FULLSCREEN IMAGE / VIDEO VIEWER
+========================================== -->
+
+@if (open() && item) {
+
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gallery fullscreen viewer"
+    tabindex="0"
+    (keydown)="onKey($event)"
+  >
+
+    <!-- CLOSE -->
+    <button
+      type="button"
+      class="lightbox-close"
+      (click)="hide()"
+      aria-label="Close gallery"
+    >
+      ✕
+    </button>
+
+    <!-- PREVIOUS -->
+    <button
+      type="button"
+      class="lightbox-prev"
+      (click)="step(-1)"
+      aria-label="Previous gallery item"
+    >
+      ‹
+    </button>
+
+    <!-- FULLSCREEN CONTENT -->
+    <div class="lightbox-body">
+
+      @if (item.type === 'video') {
+
+        <!-- VIDEO WITH PLAYBACK CONTROLS -->
+        <video
+          [src]="item.url"
+          controls
+          autoplay
+          playsinline
+          preload="metadata"
+        >
+          Your browser does not support video playback.
+        </video>
+
+      } @else {
+
+        <!-- COMPLETE ORIGINAL IMAGE -->
+        <img
+          [src]="item.url"
+          [alt]="language.t(item.title)"
+        />
+
+      }
+
+      <!-- MEDIA TITLE & CAPTION -->
+      <p>
+        {{ language.t(item.title) }}
+        {{ language.t(item.caption) }}
+      </p>
+
+    </div>
+
+    <!-- NEXT -->
+    <button
+      type="button"
+      class="lightbox-next"
+      (click)="step(1)"
+      aria-label="Next gallery item"
+    >
+      ›
+    </button>
+
+  </div>
+
+}

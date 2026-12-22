@@ -80,56 +80,125 @@
       </div>
     </section>
 
+
+<!-- ==========================================
+     CLIENT EXPERIENCES
+========================================== -->
+
 <section class="testimonials-home section-space" appReveal>
   <div class="container">
+
     <span class="eyebrow">AAAM EXPERIENCES</span>
     <h2>{{ lang.ui('clients') }}</h2>
 
     <div class="grid-cards">
+
       @for (t of testimonials(); track t._id) {
+
         <article class="review-card">
 
-          <!-- Customer photo: click to view full image -->
-          @if (t.imageUrl) {
-            <a
-              [href]="t.imageUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              [attr.aria-label]="'View photo of ' + t.customerName"
-              class="testimonial-photo-link"
-            >
-              <img
-                [src]="t.imageUrl"
-                [alt]="t.customerName"
-                loading="lazy"
-              />
-            </a>
+          <!-- CUSTOMER MEDIA: PHOTO FIRST, VIDEO NEXT -->
+          @if (t.imageUrl || t.videoUrl) {
+
+            <div class="testimonial-media">
+
+              <div class="testimonial-media-frame">
+
+                <!-- PHOTO FIRST -->
+                @if (
+                  t.imageUrl &&
+                  (!t.videoUrl || getTestimonialMediaIndex(t) === 0)
+                ) {
+
+                  <a
+                    class="testimonial-photo-link"
+                    [href]="t.imageUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'View full photo of ' + t.customerName"
+                  >
+                    <img
+                      [src]="t.imageUrl"
+                      [alt]="t.customerName"
+                      loading="lazy"
+                    />
+                  </a>
+
+                } @else if (t.videoUrl) {
+
+                  <!-- VIDEO: ONLY DISPLAY WHEN SELECTED -->
+                  <video
+                    class="testimonial-video"
+                    [src]="t.videoUrl"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    [attr.aria-label]="'Video review by ' + t.customerName"
+                  >
+                    Your browser does not support video playback.
+                  </video>
+
+                }
+
+              </div>
+
+              <!-- ARROWS ONLY WHEN BOTH PHOTO AND VIDEO EXIST -->
+              @if (t.imageUrl && t.videoUrl) {
+
+                <div class="testimonial-media-navigation">
+
+                  <button
+                    type="button"
+                    class="testimonial-media-arrow"
+                    (click)="changeTestimonialMedia(t, -1)"
+                    aria-label="Previous testimonial media"
+                  >
+                    ‹
+                  </button>
+
+                  <span class="testimonial-media-count">
+                    {{ getTestimonialMediaIndex(t) + 1 }} / 2
+                  </span>
+
+                  <button
+                    type="button"
+                    class="testimonial-media-arrow"
+                    (click)="changeTestimonialMedia(t, 1)"
+                    aria-label="Next testimonial media"
+                  >
+                    ›
+                  </button>
+
+                </div>
+
+              }
+
+            </div>
+
           }
 
-          <!-- Customer video -->
-          @if (t.videoUrl) {
-            <video
-              class="testimonial-video"
-              [src]="t.videoUrl"
-              controls
-              playsinline
-              preload="metadata"
-              [attr.aria-label]="'Video review by ' + t.customerName"
-            ></video>
-          }
-
-          <!-- Existing review content -->
+          <!-- CUSTOMER REVIEW -->
           <div class="card-pad">
+
             <span class="stars">★★★★★</span>
-            <p class="quote">“{{ lang.t(t.review) }}”</p>
+
+            <p class="quote">
+              “{{ lang.t(t.review) }}”
+            </p>
+
             <strong>{{ t.customerName }}</strong>
+
           </div>
 
         </article>
+
       }
+
     </div>
+
   </div>
 </section>
+
 
     <section class="end-cta" appReveal>
       <div class="container">

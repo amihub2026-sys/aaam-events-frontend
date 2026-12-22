@@ -1,1 +1,18 @@
-<main class="dynamic-page"><div class="page-hero"><div class="container"><span class="eyebrow">AAAM EVENTS · SINCE 2015</span><h1>{{lang.t(page()?.title)||lang.ui(pageKey)}}</h1></div></div>@if(page()){<app-section-renderer [sections]="page()!.sections"/>}@else{<p class="container empty">{{status()||'Loading…'}}</p>}</main>
+
+<main class="dynamic-page">
+
+  @if (page()) {
+
+    <app-section-renderer
+      [sections]="page()!.sections"
+    />
+
+  } @else {
+
+    <p class="container empty">
+      {{ status() || 'Loading…' }}
+    </p>
+
+  }
+
+</main>
