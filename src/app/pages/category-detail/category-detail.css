@@ -118,3 +118,37 @@
 .service-list .service-view-link:hover {
   color: #aa8300;
 }
+/* Category hero background readability */
+
+.category-hero {
+  position: relative;
+  isolation: isolate;
+  background-size: cover;
+  background-position: center;
+}
+
+.category-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.45) 55%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  z-index: -1;
+}
+
+.category-hero h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.category-hero p {
+  max-width: 700px;
+  font-size: 16px;
+  line-height: 1.7;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
