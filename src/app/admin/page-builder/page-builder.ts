@@ -63,6 +63,8 @@ const blankSection = (
   },
 
   imageUrl: "",
+  /* Image position controlled by Admin */
+imagePosition: "right",
 
   buttonText: {
     en: "",

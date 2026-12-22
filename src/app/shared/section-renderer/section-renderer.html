@@ -36,7 +36,8 @@ section._id||section.id||$index){@if(section.active){
       <p>{{language.t(section.subtitle)}}</p>
     </div>
     <app-showcase-gallery [items]="section.media||[]" />
-       } @else if (section.type === 'cards' || section.type === 'services' || section.type === 'stats') {
+    } @else if (section.type === 'cards' || section.type === 'services' ||
+    section.type === 'stats') {
     <div class="section-title">
       <span class="eyebrow">AAAM EVENTS</span>
       <h2>{{language.t(section.title)}}</h2>
@@ -58,7 +59,11 @@ section._id||section.id||$index){@if(section.active){
       }
     </div>
     }@else{
-    <div class="section-copy" [class.split]="section.imageUrl">
+    <div
+  class="section-copy"
+  [class.split]="!!section.imageUrl"
+  [class.image-left]="section.type === 'image-text' && section.imagePosition === 'left'"
+>
       <div>
         <span class="eyebrow">AAAM EVENTS</span>
         <h2>{{language.t(section.title)}}</h2>

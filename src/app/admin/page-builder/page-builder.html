@@ -280,6 +280,19 @@
             (urlChange)="s.imageUrl = $event"
           />
 
+<!-- ADMIN CONTROL: IMAGE POSITION -->
+@if (s.type === 'image-text') {
+  <label class="form-field">
+    Image Position
+
+    <select [(ngModel)]="s.imagePosition">
+      <option value="right">Image Right — Text Left</option>
+      <option value="left">Image Left — Text Right</option>
+    </select>
+  </label>
+}
+
+
           <label class="form-field">
             Button Link
             <input [(ngModel)]="s.buttonUrl" />
