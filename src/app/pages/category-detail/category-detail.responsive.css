@@ -7,3 +7,58 @@
     font-size: 2.4rem;
   }
 }
+/* ==========================================
+   TABLET — SERVICE CARDS
+========================================== */
+
+@media (min-width: 651px) and (max-width: 1024px) {
+  .service-list .grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .service-list .service-image-link img {
+    height: 200px;
+  }
+}
+
+/* ==========================================
+   MOBILE — SERVICE CARDS
+========================================== */
+
+@media (max-width: 650px) {
+  .service-list {
+    padding: 40px 0;
+  }
+
+  .service-list h2 {
+    font-size: 26px;
+    margin-bottom: 22px;
+  }
+
+  .service-list .grid-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .service-list .service-card {
+    border-radius: 16px;
+  }
+
+  .service-list .service-image-link img {
+    height: 190px;
+  }
+
+  .service-list .service-card .card-pad {
+    padding: 16px;
+  }
+
+  .service-list .service-card h3 {
+    font-size: 17px;
+  }
+
+  .service-list .service-description {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}

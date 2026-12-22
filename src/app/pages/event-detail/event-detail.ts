@@ -83,6 +83,22 @@ export class EventDetail implements OnInit {
 
   readonly status = signal("");
 
+/* ========================================
+   CATEGORY IMAGE VIEWER
+======================================== */
+
+readonly selectedImage = signal<string | null>(null);
+
+openImage(url: string): void {
+  if (!url) return;
+  this.selectedImage.set(url);
+}
+
+closeImage(): void {
+  this.selectedImage.set(null);
+}
+
+
   /* Existing event hero image */
   readonly heroImage = computed(
     () =>

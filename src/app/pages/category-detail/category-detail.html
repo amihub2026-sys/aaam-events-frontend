@@ -84,27 +84,49 @@
 
           <div class="grid-cards">
 
-            @for (service of n.services; track $index) {
-              <article class="card">
+          
+@for (service of n.services; track $index) {
+  <article class="card service-card">
 
-                @if (service.imageUrl) {
-                  <img
-                    class="media-cover"
-                    [src]="service.imageUrl"
-                    [alt]="lang.t(service.title)"
-                  />
-                }
+    @if (service.imageUrl) {
+      <a
+        class="service-image-link"
+        [href]="service.imageUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="'View ' + lang.t(service.title) + ' image'"
+      >
+        <img
+          class="media-cover"
+          [src]="service.imageUrl"
+          [alt]="lang.t(service.title)"
+          loading="lazy"
+        />
+      </a>
+    }
 
-                <div class="card-pad">
+    <div class="card-pad">
+      <h3>{{ lang.t(service.title) }}</h3>
 
-                  <h3>{{ lang.t(service.title) }}</h3>
+      <p class="service-description">
+        {{ lang.t(service.description) }}
+      </p>
 
-                  <p>{{ lang.t(service.description) }}</p>
+      @if (service.imageUrl) {
+        <a
+          class="service-view-link"
+          [href]="service.imageUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ lang.lang() === 'ta' ? 'போட்டோ பார்க்க' : 'View Photo' }} ↗
+        </a>
+      }
+    </div>
 
-                </div>
+  </article>
+}
 
-              </article>
-            }
 
           </div>
         </div>
@@ -115,17 +137,16 @@
          CATEGORY GALLERY
     ====================================== -->
 
-    <section class="section-space">
-      <div class="container">
 
-        <h2>{{ lang.ui('works') }}</h2>
+@if (media().length > 0) {
+  <section class="section-space">
+    <div class="container">
+      <h2>{{ lang.ui('works') }}</h2>
 
-        <app-showcase-gallery
-          [items]="media()"
-        />
-
-      </div>
-    </section>
+      <app-showcase-gallery [items]="media()" />
+    </div>
+  </section>
+}
 
     <!-- =====================================
          CATEGORY PACKAGES
