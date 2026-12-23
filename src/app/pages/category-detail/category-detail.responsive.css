@@ -62,3 +62,60 @@
     line-height: 1.55;
   }
 }
+
+/* ==========================================
+   AAAM EVENTS — RESPONSIVE CHILD CATEGORIES
+========================================== */
+
+/* TABLET — 2 cards per row */
+@media (min-width: 651px) and (max-width: 1024px) {
+
+  .child-category-section .child-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .child-category-section .child-category-image img {
+    height: 195px;
+  }
+
+  .child-category-section .child-category-content {
+    padding: 16px 18px 18px;
+  }
+
+}
+
+/* MOBILE — 1 card per row */
+@media (max-width: 650px) {
+
+  .child-category-section {
+    padding: 36px 0;
+  }
+
+  .child-category-section .child-category-heading {
+    font-size: 26px;
+    margin-bottom: 22px;
+  }
+
+  .child-category-section .child-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .child-category-section .child-category-image img {
+    height: 190px;
+  }
+
+  .child-category-section .child-category-content {
+    padding: 16px;
+  }
+
+  .child-category-section .child-category-content h3 {
+    font-size: 17px;
+  }
+
+  .child-category-section .child-category-description {
+    font-size: 13px;
+  }
+
+}

@@ -28,20 +28,22 @@
     </header>
 
     <!-- =====================================
-         CHILD CATEGORIES
+         CHILD CATEGORIES — COMPACT DESIGN
     ====================================== -->
 
     @if (children().length) {
-      <section class="section-space">
+      <section class="section-space child-category-section">
         <div class="container">
 
-          <h2>{{ lang.ui('services') }}</h2>
+          <h2 class="child-category-heading">
+            {{ lang.ui('services') }}
+          </h2>
 
-          <div class="grid-cards">
+          <div class="grid-cards child-category-grid">
 
             @for (child of children(); track child._id) {
               <a
-                class="card"
+                class="card child-category-card"
                 [routerLink]="[
                   '/events',
                   event()?.slug,
@@ -49,21 +51,30 @@
                   child.slug
                 ]"
               >
-                <img
-                  class="media-cover"
-                  [src]="child.imageUrl || event()?.imageUrl"
-                  [alt]="lang.t(child.title)"
-                />
 
-                <div class="card-pad">
+                <div class="child-category-image">
+                  <img
+                    class="media-cover"
+                    [src]="child.imageUrl || event()?.imageUrl"
+                    [alt]="lang.t(child.title)"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div class="card-pad child-category-content">
 
                   <h3>{{ lang.t(child.title) }}</h3>
 
-                  <p>{{ lang.t(child.description) }}</p>
+                  <p class="child-category-description">
+                    {{ lang.t(child.description) }}
+                  </p>
 
-                  <strong>EXPLORE ↗</strong>
+                  <span class="child-category-explore">
+                    {{ lang.lang() === 'ta' ? 'மேலும் பார்க்க' : 'Explore' }} ↗
+                  </span>
 
                 </div>
+
               </a>
             }
 
@@ -84,49 +95,49 @@
 
           <div class="grid-cards">
 
-          
-@for (service of n.services; track $index) {
-  <article class="card service-card">
+            @for (service of n.services; track $index) {
+              <article class="card service-card">
 
-    @if (service.imageUrl) {
-      <a
-        class="service-image-link"
-        [href]="service.imageUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        [attr.aria-label]="'View ' + lang.t(service.title) + ' image'"
-      >
-        <img
-          class="media-cover"
-          [src]="service.imageUrl"
-          [alt]="lang.t(service.title)"
-          loading="lazy"
-        />
-      </a>
-    }
+                @if (service.imageUrl) {
+                  <a
+                    class="service-image-link"
+                    [href]="service.imageUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="'View ' + lang.t(service.title) + ' image'"
+                  >
+                    <img
+                      class="media-cover"
+                      [src]="service.imageUrl"
+                      [alt]="lang.t(service.title)"
+                      loading="lazy"
+                    />
+                  </a>
+                }
 
-    <div class="card-pad">
-      <h3>{{ lang.t(service.title) }}</h3>
+                <div class="card-pad">
 
-      <p class="service-description">
-        {{ lang.t(service.description) }}
-      </p>
+                  <h3>{{ lang.t(service.title) }}</h3>
 
-      @if (service.imageUrl) {
-        <a
-          class="service-view-link"
-          [href]="service.imageUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {{ lang.lang() === 'ta' ? 'போட்டோ பார்க்க' : 'View Photo' }} ↗
-        </a>
-      }
-    </div>
+                  <p class="service-description">
+                    {{ lang.t(service.description) }}
+                  </p>
 
-  </article>
-}
+                  @if (service.imageUrl) {
+                    <a
+                      class="service-view-link"
+                      [href]="service.imageUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ lang.lang() === 'ta' ? 'போட்டோ பார்க்க' : 'View Photo' }} ↗
+                    </a>
+                  }
 
+                </div>
+
+              </article>
+            }
 
           </div>
         </div>
@@ -137,16 +148,17 @@
          CATEGORY GALLERY
     ====================================== -->
 
+    @if (media().length > 0) {
+      <section class="section-space">
+        <div class="container">
 
-@if (media().length > 0) {
-  <section class="section-space">
-    <div class="container">
-      <h2>{{ lang.ui('works') }}</h2>
+          <h2>{{ lang.ui('works') }}</h2>
 
-      <app-showcase-gallery [items]="media()" />
-    </div>
-  </section>
-}
+          <app-showcase-gallery [items]="media()" />
+
+        </div>
+      </section>
+    }
 
     <!-- =====================================
          CATEGORY PACKAGES
