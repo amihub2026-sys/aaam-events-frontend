@@ -1,9 +1,242 @@
-<header class="header"><div class="header-inner"><a class="brand" routerLink="/" (click)="close()"><img src="/assets/aaamevents.png" alt="AAAM EVENTS"/></a><button class="hamburger" type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-label="Toggle menu">☰</button><nav [class.open]="menu()" aria-label="Main navigation">
-<a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="close()">{{language.ui('home')}}</a>
-<a routerLink="/about" routerLinkActive="active" (click)="close()">{{language.ui('about')}}</a>
-<a routerLink="/events" routerLinkActive="active" (click)="close()">{{language.ui('events')}}</a>
-<a routerLink="/gallery" routerLinkActive="active" (click)="close()">{{language.ui('gallery')}}</a>
-<a routerLink="/packages" routerLinkActive="active" (click)="close()">{{language.ui('packages')}}</a>
-<a routerLink="/contact" routerLinkActive="active" (click)="close()">{{language.ui('contact')}}</a>
-<div class="language"><button type="button" [class.selected]="language.lang()==='en'" (click)="language.set('en')">EN</button><span>/</span><button type="button" [class.selected]="language.lang()==='ta'" (click)="language.set('ta')">தமிழ்</button></div>
-<a class="plan" routerLink="/plan-your-event" (click)="close()">{{language.ui('plan')}} ↗</a></nav></div></header>
+
+<header class="header" [class.scrolled]="scrolled()">
+
+  <div class="header-inner">
+
+    <!-- LOGO -->
+    <a class="brand" routerLink="/" (click)="close()">
+      <img src="/assets/aaamevents.png" alt="AAAM EVENTS" />
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav
+      class="nav-links"
+      [class.open]="menu()"
+      aria-label="Main navigation"
+    >
+
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="close()"
+      >
+        {{ language.ui('home') }}
+      </a>
+
+      <a
+        routerLink="/about"
+        routerLinkActive="active"
+        (click)="close()"
+      >
+        {{ language.ui('about') }}
+      </a>
+
+      <a
+        routerLink="/events"
+        routerLinkActive="active"
+        (click)="close()"
+      >
+        {{ language.ui('events') }}
+      </a>
+
+      <a
+        routerLink="/packages"
+        routerLinkActive="active"
+        (click)="close()"
+      >
+        {{ language.ui('packages') }}
+      </a>
+
+      <a
+        routerLink="/contact"
+        routerLinkActive="active"
+        (click)="close()"
+      >
+        {{ language.ui('contact') }}
+      </a>
+
+      <!-- LANGUAGE SWITCH -->
+      <div class="language">
+        <button
+          type="button"
+          [class.selected]="language.lang() === 'en'"
+          (click)="language.set('en')"
+        >
+          EN
+        </button>
+
+        <span>/</span>
+
+        <button
+          type="button"
+          [class.selected]="language.lang() === 'ta'"
+          (click)="language.set('ta')"
+        >
+          தமிழ்
+        </button>
+   
+      </div>
+
+      <!-- PLAN YOUR EVENT - MOBILE MENU -->
+      <a
+        class="plan plan-mobile"
+        routerLink="/plan-your-event"
+        (click)="close()"
+      >
+        {{ language.ui('plan') }} ↗
+      </a>
+
+    </nav>
+
+    <!-- DYNAMIC SEARCH -->
+
+    <div class="nav-search">
+
+      <form
+        class="search-box"
+        role="search"
+        (submit)="onSearchSubmit($event)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="19"
+          height="19"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+
+        <input
+          type="search"
+          aria-label="Search events"
+          placeholder="Search events..."
+          autocomplete="off"
+          [value]="searchTerm()"
+          (input)="onSearchInput($event)"
+          (focus)="searchOpen.set(true)"
+          (keydown.escape)="searchOpen.set(false)"
+        />
+
+        <button
+          type="submit"
+          class="search-btn"
+          aria-label="Submit event search"
+        >
+          Search
+        </button>
+      </form>
+
+      <!-- LIVE MONGODB SEARCH RESULTS -->
+      @if (searchOpen() && searchTerm().trim()) {
+
+        <div class="search-results">
+
+          @if (searchLoading()) {
+
+            <div class="search-state">
+              Loading events...
+            </div>
+
+          } @else if (searchError()) {
+
+            <div class="search-state">
+              Unable to load events.
+
+              <button
+                type="button"
+                (click)="refreshSearch()"
+              >
+                Retry
+              </button>
+            </div>
+
+          } @else {
+
+            @for (result of searchResults(); track result.id) {
+
+              <button
+                type="button"
+                class="search-result"
+                (click)="selectResult(result)"
+              >
+                <span class="search-result-content">
+
+                  <strong>
+                    {{
+                      language.lang() === 'ta'
+                        ? (result.tamilTitle || result.title)
+                        : result.title
+                    }}
+                  </strong>
+
+                  <small>
+                    @switch (result.type) {
+                      @case ('event') {
+                        Main Event
+                      }
+                      @case ('category') {
+                        Category
+                      }
+                      @case ('service') {
+                        Service
+                      }
+                    }
+
+                    @if (result.parent) {
+                      · {{ result.parent }}
+                    }
+                  </small>
+
+                </span>
+
+                <span aria-hidden="true">↗</span>
+              </button>
+
+            } @empty {
+
+              <div class="no-results">
+                No matching events or services found
+              </div>
+
+            }
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+    <!-- SEARCH CONTAINER CLOSED CORRECTLY -->
+
+    <!-- PLAN YOUR EVENT -->
+ 
+<a
+  class="plan plan-desktop"
+  routerLink="/plan-your-event"
+  (click)="close()"
+>
+  {{ language.ui('plan') }}
+  <span aria-hidden="true">↗</span>
+</a>
+
+
+    <!-- MOBILE HAMBURGER -->
+    <button
+      class="hamburger"
+      type="button"
+      aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="menu()"
+      (click)="menu.set(!menu())"
+    >
+      {{ menu() ? '✕' : '☰' }}
+    </button>
+
+  </div>
+
+</header>

@@ -1,1 +1,122 @@
-app-site-header,app-site-footer{display:block}
+
+/* ====================================
+   AAAM EVENTS — APPLICATION LAYOUT
+==================================== */
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.website-layout {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+/* MAIN PAGE AREA */
+
+.website-main {
+  display: block;
+  flex: 1 0 auto;
+
+  width: 100%;
+  min-height: 0;
+}
+
+/* HEADER */
+
+app-site-header {
+  display: block;
+  position: relative;
+  z-index: 100;
+}
+
+/* FOOTER */
+
+app-site-footer {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* ==========================================
+   AAAM EVENTS — GLOBAL PAGE LOADER
+========================================== */
+
+.website-main {
+  position: relative;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 0;
+}
+
+/* LOADER OVERLAY */
+
+
+/* FULL-SCREEN LOADING OVERLAY */
+
+.global-page-loader {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* ORIGINAL AAAM EVENTS LOGO */
+
+.global-page-loader img {
+  display: block;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+
+  animation: aaam-logo-pulse 1.5s ease-in-out infinite;
+}
+
+/* SMOOTH PULSE ANIMATION */
+
+@keyframes aaam-logo-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .global-page-loader img {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .global-page-loader img {
+    animation: none;
+  }
+}

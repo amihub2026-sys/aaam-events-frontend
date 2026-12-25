@@ -1,1 +1,40 @@
-@if(!isAdmin()){<app-site-header/>}<router-outlet/>@if(!isAdmin()){<app-site-footer/>}
+
+@if (!isAdmin()) {
+
+  <div class="website-layout">
+
+    <!-- EXISTING HEADER -->
+    <app-site-header />
+
+    <!-- PAGE CONTENT -->
+    <main class="website-main">
+
+      <router-outlet />
+
+      <!-- GLOBAL AAAM EVENTS LOGO LOADER -->
+      @if (pageLoader.loading()) {
+        <div
+          class="global-page-loader"
+          role="status"
+          aria-label="Loading"
+        >
+          <img
+            src="/assets/aaamevents.png"
+            alt="AAAM EVENTS"
+          />
+        </div>
+      }
+
+    </main>
+
+    <!-- EXISTING FOOTER -->
+    <app-site-footer />
+
+  </div>
+
+} @else {
+
+  <!-- ADMIN PANEL REMAINS UNCHANGED -->
+  <router-outlet />
+
+}

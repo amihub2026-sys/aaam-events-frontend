@@ -1,15 +1,32 @@
 
 <main class="event-detail">
-  @if (event(); as e) {
+
+  <!-- GLOBAL AAAM EVENTS LOADER -->
+
+  @if (loading()) {
+
+    <!-- Global logo loader is handled by AppComponent -->
+
+  } @else if (event(); as e) {
+
+    <!-- =====================================
+         EVENT HERO
+    ====================================== -->
 
     <header
       class="event-hero"
       [style.background-image]="
-        heroImage() ? 'url(' + heroImage() + ')' : ''
+        heroImage()
+          ? 'url(' + heroImage() + ')'
+          : ''
       "
     >
+
       <div class="container event-hero-content">
-        <span class="eyebrow">AAAM EVENTS</span>
+
+        <span class="eyebrow">
+          AAAM EVENTS
+        </span>
 
         <h1>{{ lang.t(e.title) }}</h1>
 
@@ -18,12 +35,26 @@
         <a class="button" href="#book">
           {{ lang.ui('plan') }} ↗
         </a>
+
       </div>
+
     </header>
 
-    <section class="event-intro section-space" appReveal>
+
+    <!-- =====================================
+         ABOUT EVENT
+    ====================================== -->
+
+    <section
+      class="event-intro section-space"
+      appReveal
+    >
+
       <div class="container">
-        <span class="eyebrow">ABOUT THIS CELEBRATION</span>
+
+        <span class="eyebrow">
+          ABOUT THIS CELEBRATION
+        </span>
 
         <h2>
           {{
@@ -34,97 +65,168 @@
         </h2>
 
         <p>{{ lang.t(e.description) }}</p>
+
       </div>
+
     </section>
 
+
+    <!-- =====================================
+         EVENT CATEGORIES
+    ====================================== -->
+
     @if (nodes().length) {
-     <section
-  class="section-space node-section"
-  [class.has-category-background]="!!e.background?.imageUrl"
-  [style.background-image]="
-    e.background?.imageUrl
-      ? 'linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)), url('
-        + e.background?.imageUrl + ')'
-      : null
-  "
-  appReveal
->
+
+      <section
+        class="section-space node-section"
+        [class.has-category-background]="
+          !!e.background?.imageUrl
+        "
+        [style.background-image]="
+          e.background?.imageUrl
+            ? 'linear-gradient(
+                rgba(255,255,255,0.88),
+                rgba(255,255,255,0.88)
+              ), url('
+              + e.background?.imageUrl + ')'
+            : null
+        "
+        appReveal
+      >
+
         <div class="container">
-          <span class="eyebrow">OUR EXPERTISE</span>
+
+          <span class="eyebrow">
+            OUR EXPERTISE
+          </span>
 
           <h2>{{ lang.ui('services') }}</h2>
 
-        <div class="grid-cards event-category-grid">
-  @for (n of nodes(); track n._id) {
-             <article class="card node-card">
-              
-<button
-  type="button"
-  class="category-image-button"
-  (click)="openImage(n.imageUrl || e.imageUrl || '')"
-  [attr.aria-label]="'View image of ' + lang.t(n.title)"
->
-  <img
-    class="media-cover"
-    [src]="n.imageUrl || e.imageUrl"
-    [alt]="lang.t(n.title)"
-    loading="lazy"
-  />
-</button>
+          <div class="grid-cards event-category-grid">
 
-<div class="card-pad">
-  <h3>{{ lang.t(n.title) }}</h3>
+            @for (n of nodes(); track n._id) {
 
-<p class="category-description">
-  {{
-    lang.t(n.description).length > 85
-      ? lang.t(n.description).slice(0, 85) + '...'
-      : lang.t(n.description)
-  }}
-</p>
+              <article class="card node-card">
 
- 
-<a
-  class="category-explore"
-  [routerLink]="['/events', e.slug, 'category', n.slug]"
->
-  {{ lang.lang() === 'ta' ? 'எக்ஸ்ப்ளோர்' : 'Explore Services' }} ↗
-</a>
+                <button
+                  type="button"
+                  class="category-image-button"
+                  (click)="openImage(
+                    n.imageUrl || e.imageUrl || ''
+                  )"
+                  [attr.aria-label]="
+                    'View image of ' + lang.t(n.title)
+                  "
+                >
 
-</div>
-           </article>
+                  <img
+                    class="media-cover"
+                    [src]="n.imageUrl || e.imageUrl"
+                    [alt]="lang.t(n.title)"
+                    loading="lazy"
+                  />
+
+                </button>
+
+                <div class="card-pad">
+
+                  <h3>{{ lang.t(n.title) }}</h3>
+
+                  <p class="category-description">
+                    {{
+                      lang.t(n.description).length > 85
+                        ? lang.t(n.description).slice(0, 85) + '...'
+                        : lang.t(n.description)
+                    }}
+                  </p>
+
+                  <a
+                    class="category-explore"
+                    [routerLink]="[
+                      '/events',
+                      e.slug,
+                      'category',
+                      n.slug
+                    ]"
+                  >
+                    {{
+                      lang.lang() === 'ta'
+                        ? 'எக்ஸ்ப்ளோர்'
+                        : 'Explore Services'
+                    }} ↗
+                  </a>
+
+                </div>
+
+              </article>
+
             }
+
           </div>
+
         </div>
+
       </section>
+
     }
 
+
+    <!-- =====================================
+         DYNAMIC CMS SECTIONS
+    ====================================== -->
+
     @if (e.sections?.length) {
+
       <app-section-renderer
         [sections]="e.sections || []"
       />
+
     }
 
-<!-- OUR WORKS — SHOW ONLY WHEN MEDIA EXISTS -->
 
-@if (media().length > 0) {
-  <section class="section-space event-works" appReveal>
-    <div class="container">
-      <span class="eyebrow">OUR EVENT STORIES</span>
+    <!-- =====================================
+         OUR WORKS
+    ====================================== -->
 
-      <h2>{{ lang.ui('works') }}</h2>
+    @if (media().length > 0) {
 
-      <app-showcase-gallery [items]="media()" />
-    </div>
-  </section>
-}
+      <section
+        class="section-space event-works"
+        appReveal
+      >
+
+        <div class="container">
+
+          <span class="eyebrow">
+            OUR EVENT STORIES
+          </span>
+
+          <h2>{{ lang.ui('works') }}</h2>
+
+          <app-showcase-gallery
+            [items]="media()"
+          />
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <!-- =====================================
+         EVENT PACKAGES
+    ====================================== -->
 
     @if (packages().length) {
+
       <section
         class="section-space event-packages-section"
         appReveal
       >
+
         <div class="container">
+
           <span class="eyebrow">
             SELECT YOUR EXPERIENCE
           </span>
@@ -132,6 +234,7 @@
           <h2>{{ lang.ui('packages') }}</h2>
 
           <div class="grid-cards event-packages-grid">
+
             @for (p of packages(); track p._id) {
 
               <article
@@ -142,16 +245,23 @@
               >
 
                 @if (packageBackground(p)) {
+
                   <div
                     class="package-visual"
                     aria-hidden="true"
                   >
+
                     <picture>
+
                       @if (packageMobileBackground(p)) {
+
                         <source
                           media="(max-width: 650px)"
-                          [attr.srcset]="packageMobileBackground(p)"
+                          [attr.srcset]="
+                            packageMobileBackground(p)
+                          "
                         />
+
                       }
 
                       <img
@@ -162,13 +272,16 @@
                           packageBackgroundPosition(p)
                         "
                       />
+
                     </picture>
 
                     <div
                       class="package-image-overlay"
                       [style.opacity]="packageOverlay(p)"
                     ></div>
+
                   </div>
+
                 }
 
                 <div class="card-pad package-card-content">
@@ -183,24 +296,40 @@
                     {{ lang.t(p.description) }}
                   </p>
 
-                  @if (p.price !== undefined && p.price !== null) {
+                  @if (
+                    p.price !== undefined &&
+                    p.price !== null
+                  ) {
+
                     <h2 class="package-price">
                       ₹{{ p.price.toLocaleString('en-IN') }}
                     </h2>
+
                   }
 
                   @if (p.features?.length) {
+
                     <div class="package-features">
+
                       <h4>Package Includes</h4>
 
                       <ul>
-                        @for (feature of p.features || []; track $index) {
+
+                        @for (
+                          feature of p.features || [];
+                          track $index
+                        ) {
+
                           <li>
                             {{ lang.t(feature) }}
                           </li>
+
                         }
+
                       </ul>
+
                     </div>
+
                   }
 
                   <a
@@ -211,72 +340,119 @@
                   </a>
 
                 </div>
+
               </article>
+
             }
+
           </div>
+
         </div>
+
       </section>
+
     }
 
 
-@if (reviews().length) {
-  <section class="section-space reviews" appReveal>
-    <div class="container">
-      <span class="eyebrow">CLIENT STORIES</span>
+    <!-- =====================================
+         CLIENT REVIEWS
+    ====================================== -->
 
-      <h2>{{ lang.ui('clients') }}</h2>
+    @if (reviews().length) {
 
-      <div class="grid-cards">
-        @for (r of reviews(); track r._id) {
-          <article class="card card-pad">
+      <section
+        class="section-space reviews"
+        appReveal
+      >
 
-            @if (r.imageUrl) {
-              <a
-                [href]="r.imageUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                [attr.aria-label]="'View photo of ' + r.customerName"
-              >
-                <img
-                  class="review-photo"
-                  [src]="r.imageUrl"
-                  [alt]="r.customerName"
-                  loading="lazy"
-                />
-              </a>
+        <div class="container">
+
+          <span class="eyebrow">
+            CLIENT STORIES
+          </span>
+
+          <h2>{{ lang.ui('clients') }}</h2>
+
+          <div class="grid-cards">
+
+            @for (r of reviews(); track r._id) {
+
+              <article class="card card-pad">
+
+                @if (r.imageUrl) {
+
+                  <a
+                    [href]="r.imageUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="
+                      'View photo of ' + r.customerName
+                    "
+                  >
+
+                    <img
+                      class="review-photo"
+                      [src]="r.imageUrl"
+                      [alt]="r.customerName"
+                      loading="lazy"
+                    />
+
+                  </a>
+
+                }
+
+                @if (r.videoUrl) {
+
+                  <video
+                    class="review-video"
+                    [src]="r.videoUrl"
+                    controls
+                    playsinline
+                    preload="metadata"
+                  ></video>
+
+                }
+
+                <span class="stars">
+                  ★★★★★
+                </span>
+
+                <p>
+                  “{{ lang.t(r.review) }}”
+                </p>
+
+                <strong>
+                  {{ r.customerName }}
+                </strong>
+
+              </article>
+
             }
 
-            @if (r.videoUrl) {
-              <video
-                class="review-video"
-                [src]="r.videoUrl"
-                controls
-                playsinline
-                preload="metadata"
-              ></video>
-            }
+          </div>
 
-            <span class="stars">★★★★★</span>
+        </div>
 
-            <p>“{{ lang.t(r.review) }}”</p>
+      </section>
 
-            <strong>{{ r.customerName }}</strong>
+    }
 
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-}
 
+    <!-- =====================================
+         BOOKING SECTION
+    ====================================== -->
 
     <section
       id="book"
       class="section-space booking-area"
       appReveal
     >
+
       <div class="container">
-        <span class="eyebrow">MAKE IT MEMORABLE</span>
+
+        <span class="eyebrow">
+          MAKE IT MEMORABLE
+        </span>
 
         <h2>{{ lang.ui('plan') }}</h2>
 
@@ -284,23 +460,55 @@
           [eventId]="e._id"
           [eventName]="lang.t(e.title)"
         />
+
       </div>
+
     </section>
 
   } @else {
-    <div class="container empty">
-      {{ status() || 'Loading event…' }}
+
+    <!-- =====================================
+         NOT FOUND / ERROR STATE
+    ====================================== -->
+
+    <div class="container event-empty-state">
+
+      <img
+        src="/assets/aaamevents.png"
+        alt="AAAM EVENTS"
+      />
+
+      <h2>
+        {{ status() || 'Event not found.' }}
+      </h2>
+
+      <a
+        routerLink="/events"
+        class="button"
+      >
+        Explore Events ↗
+      </a>
+
     </div>
+
   }
+
 </main>
 
+
+<!-- =====================================
+     CATEGORY IMAGE LIGHTBOX
+====================================== -->
+
 @if (selectedImage(); as imageUrl) {
+
   <div
     class="category-lightbox"
     role="dialog"
     aria-modal="true"
     aria-label="Category image viewer"
   >
+
     <button
       type="button"
       class="category-lightbox-close"
@@ -314,5 +522,7 @@
       [src]="imageUrl"
       alt="Event category full image"
     />
+
   </div>
+
 }

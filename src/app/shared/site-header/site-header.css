@@ -1,1 +1,645 @@
-.header{position:relative;z-index:90;background:#fff;border-bottom:1px solid #ededed}.header-inner{max-width:1330px;margin:auto;min-height:84px;padding:8px 26px;display:flex;justify-content:space-between;align-items:center;gap:30px}.brand img{height:61px;width:auto;max-width:170px;object-fit:contain}.header nav{display:flex;align-items:center;gap:22px;font-size:.83rem;font-weight:800;text-transform:uppercase;letter-spacing:.025em}.header nav>a:not(.plan){padding:10px 0;transition:color .2s}.header nav>a:hover,.header nav>a.active{color:#b48a00}.plan{background:#ffd600;color:#111;padding:13px 18px;border-radius:8px;white-space:nowrap}.language{display:flex;align-items:center;gap:5px;white-space:nowrap}.language button{border:0;background:transparent;padding:5px;opacity:.6;font-weight:900}.language button.selected{opacity:1;border-bottom:2px solid #ffd600}.hamburger{display:none;border:0;background:#ffd600;padding:9px 13px;border-radius:7px}
+
+/* ==========================================
+   AAAM EVENTS — TRANSPARENT SITE HEADER
+   DESKTOP CSS
+========================================== */
+
+:host {
+  display: block;
+}
+
+/* MAIN HEADER */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+
+  width: 100%;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* TRANSPARENT GLASS EFFECT ON SCROLL */
+
+.header.scrolled {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* HEADER CONTENT */
+
+.header-inner {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 84px;
+
+  margin: 0 auto;
+  padding: 10px clamp(18px, 3vw, 50px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   ORIGINAL AAAM EVENTS LOGO
+========================================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  text-decoration: none;
+}
+
+.brand img {
+  width: auto;
+  height: 58px;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+/* ==========================================
+   NAVIGATION LINKS
+========================================== */
+
+.header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(12px, 1.5vw, 25px);
+  min-width: 0;
+}
+
+.header nav > a:not(.plan) {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 10px 0;
+
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.95),
+    0 0 12px rgba(255, 255, 255, 0.85);
+
+  transition: color 0.2s ease;
+}
+
+/* HOVER AND ACTIVE */
+
+.header nav > a:hover,
+.header nav > a.active {
+  color: #ba9000;
+}
+
+.header nav > a.active::after {
+  content: "";
+
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: #ffd600;
+  border-radius: 5px;
+}
+
+/* ==========================================
+   LANGUAGE SWITCH
+========================================== */
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  white-space: nowrap;
+}
+
+.language button {
+  padding: 6px 3px;
+
+  border: none;
+  background: transparent;
+
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 800;
+
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.language button.selected {
+  opacity: 1;
+  border-bottom: 2px solid #ffd600;
+}
+
+.language span {
+  color: #14213d;
+  font-weight: 600;
+}
+
+/* ==========================================
+   SEARCH BAR
+========================================== */
+
+.nav-search {
+  position: relative;
+
+  width: clamp(170px, 18vw, 270px);
+  flex-shrink: 0;
+}
+
+.search-box {
+  width: 100%;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 4px 5px 4px 12px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border: 1px solid rgba(20, 40, 70, 0.14);
+  border-radius: 30px;
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #d7b500;
+  box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.2);
+}
+
+.search-box svg {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #14213d;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #64748b;
+}
+
+/* SEARCH BUTTON */
+
+.search-btn {
+  height: 34px;
+  padding: 0 13px;
+
+  border: none;
+  border-radius: 20px;
+
+  background: #ffd600;
+  color: #14213d;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #ecc600;
+}
+
+/* ==========================================
+   LIVE SEARCH SUGGESTIONS
+========================================== */
+
+.search-results {
+  position: absolute;
+
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 10000;
+
+  max-height: 320px;
+  overflow-y: auto;
+
+  padding: 7px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+.search-result {
+  width: 100%;
+  padding: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+
+  color: #14213d;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: #fff5bf;
+}
+
+.no-results {
+  padding: 14px;
+
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* ==========================================
+   PLAN YOUR EVENT BUTTON
+========================================== */
+
+.plan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+
+  padding: 13px 16px;
+
+  background: #ffd600;
+  color: #14213d;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  box-shadow: 0 5px 18px rgba(255, 214, 0, 0.18);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.plan:hover {
+  background: #f0c900;
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   MOBILE MENU — HIDDEN ON DESKTOP
+========================================== */
+
+.hamburger {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #ffd600;
+  color: #14213d;
+
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ACCESSIBILITY */
+
+.header a:focus-visible,
+.header button:focus-visible,
+.header input:focus-visible {
+  outline: 3px solid #ffd600;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   NAVBAR TEXT VISIBILITY FIX
+   KEEP BACKGROUND TRANSPARENT
+========================================== */
+
+/* Keep navbar completely transparent */
+.header,
+.header.scrolled {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Navigation links */
+.header nav > a:not(.plan) {
+  color: #ffffff !important;
+
+  font-weight: 800;
+  font-size: 14px;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(0, 0, 0, 0.75);
+
+  -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover and active links */
+.header nav > a:not(.plan):hover,
+.header nav > a:not(.plan).active {
+  color: #ffd600 !important;
+}
+
+/* Language switch */
+.header .language button,
+.header .language span {
+  color: #ffffff !important;
+
+  opacity: 1;
+
+  font-weight: 800;
+
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.95),
+    0 0 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Selected language */
+.header .language button.selected {
+  color: #ffd600 !important;
+  border-bottom: 2px solid #ffd600;
+}
+
+/* Logo visibility */
+.header .brand img {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.4));
+}
+
+/* Preserve yellow CTA */
+.header .plan {
+  background: #ffd600;
+  color: #14213d;
+}
+
+/* Mobile navigation has a white dropdown background */
+@media (max-width: 1200px) {
+  .header nav.open > a:not(.plan),
+  .header nav.open .language button,
+  .header nav.open .language span {
+    color: #14213d !important;
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+
+  .header nav.open > a.active,
+  .header nav.open .language button.selected {
+    color: #b48a00 !important;
+  }
+}
+
+/* ==========================================
+   DYNAMIC SEARCH RESULTS
+========================================== */
+
+.search-result-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+
+  min-width: 0;
+  text-align: left;
+}
+
+.search-result-content strong {
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.search-result-content small {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.search-result {
+  width: 100%;
+  gap: 12px;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.search-result:last-child {
+  border-bottom: 0;
+}
+
+.search-state {
+  padding: 15px;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.search-state button {
+  margin-left: 8px;
+  border: 0;
+  background: transparent;
+  color: #b48a00;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================
+   AAAM EVENTS — CLEAN SEARCH DROPDOWN
+========================================== */
+
+.nav-search {
+  position: relative;
+}
+
+.search-results {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  left: 0;
+
+  width: max(100%, 380px);
+  max-width: min(420px, calc(100vw - 32px));
+  max-height: 350px;
+
+  padding: 8px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: #ffffff;
+  border: 1px solid #e7eaf0;
+  border-radius: 16px;
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.16);
+
+  box-sizing: border-box;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 58px;
+
+  padding: 11px 13px;
+
+  border: 0;
+  border-bottom: 1px solid #eef0f4;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #14213d;
+
+  cursor: pointer;
+}
+
+.search-result:last-child {
+  border-bottom: 0;
+}
+
+.search-result:hover {
+  background: #fff9da;
+}
+
+.search-result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+  text-align: left;
+}
+
+.search-result-content strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.search-result-content small {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.search-result > span:last-child {
+  color: #b48a00;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   AAAM EVENTS — PREMIUM TRANSPARENT NAVBAR
+========================================== */
+
+/* Subtle dark glass overlay */
+.header {
+  background: rgba(12, 15, 20, 0.28) !important;
+
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Slightly stronger overlay while scrolling */
+.header.scrolled {
+  background: rgba(12, 15, 20, 0.48) !important;
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Keep navigation labels clear */
+.header nav > a:not(.plan),
+.header .language button,
+.header .language span {
+  text-shadow: 0 2px 7px rgba(0, 0, 0, 0.65);
+}
+.header nav .plan-mobile {
+  display: none;
+}

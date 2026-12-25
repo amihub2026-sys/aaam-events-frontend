@@ -1,25 +1,309 @@
 
-@media (max-width: 650px) {
-  .event-hero {
-    min-height: 55svh;
-  }
+/* ==========================================
+   AAAM EVENTS — EVENT DETAILS
+   COMPLETE RESPONSIVE CSS
+========================================== */
 
-  .event-hero h1 {
-    font-size: 2.5rem;
+/* ==========================================
+   TABLET — 651px TO 1024px
+========================================== */
+
+@media (min-width: 651px) and (max-width: 1024px) {
+
+  /* Premium hero */
+
+  .event-hero {
+    min-height: 75svh;
+    padding: 115px 0 65px;
+
+    background-position: center;
   }
 
   .event-hero-content {
-    padding: 50px 0;
+    width: calc(100% - 80px);
+    padding: 22px 0;
   }
+
+  .event-hero-content::before {
+    top: -12px;
+    bottom: -12px;
+    left: -22px;
+
+    width: min(650px, calc(100% + 22px));
+  }
+
+  .event-hero h1 {
+    max-width: 600px;
+
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.13;
+  }
+
+  .event-hero p {
+    max-width: 510px;
+
+    font-size: 17px;
+  }
+
+  /* Event categories */
+
+  .node-section {
+    padding: 55px 0;
+  }
+
+  .node-section h2 {
+    font-size: 32px;
+  }
+
+  .event-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .event-category-grid .node-card
+  .category-image-button {
+    height: 210px;
+    flex-basis: 210px;
+  }
+
+  .event-category-grid .node-card
+  .category-image-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .event-category-grid .node-card .card-pad {
+    padding: 19px;
+  }
+
+  .event-category-grid .node-card h3 {
+    font-size: 18px;
+  }
+
+  /* Packages */
+
+  .event-packages-grid {
+    gap: 18px;
+  }
+
+  .event-package-card,
+  .event-package-card .package-card-content {
+    min-height: 450px;
+  }
+
+  .event-package-card .package-card-content {
+    padding: 25px;
+  }
+
+  .event-package-card h3 {
+    font-size: 23px;
+  }
+
+  .event-package-card .package-price {
+    font-size: 38px;
+  }
+}
+
+/* ==========================================
+   MOBILE — 650px AND BELOW
+========================================== */
+
+@media (max-width: 650px) {
+
+  /* Premium hero */
+
+  .event-hero {
+    min-height: 70svh;
+
+    padding: 145px 0 65px;
+    align-items: center;
+
+    background-position: center;
+  }
+
+  .event-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.20),
+      rgba(0, 0, 0, 0.38)
+    );
+  }
+
+  .event-hero-content {
+    width: calc(100% - 48px);
+    padding: 16px 0;
+  }
+
+  /* Mobile glass panel */
+
+  .event-hero-content::before {
+    top: -14px;
+    bottom: -14px;
+    left: -14px;
+
+    width: calc(100% + 28px);
+
+    background: rgba(13, 16, 22, 0.64);
+    border-radius: 15px;
+  }
+
+  .event-hero .eyebrow {
+    margin-bottom: 15px;
+
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .event-hero .eyebrow::after {
+    width: 42px;
+    margin-top: 10px;
+  }
+
+  .event-hero h1 {
+    max-width: 100%;
+
+    margin-bottom: 18px;
+
+    font-size: clamp(30px, 8vw, 45px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .event-hero p {
+    max-width: 100%;
+
+    margin-bottom: 25px;
+
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .event-hero .button {
+    min-height: 44px;
+    padding: 12px 20px;
+
+    font-size: 13px;
+  }
+
+  /* Event intro */
+
+  .event-intro p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Event categories */
+
+  .node-section {
+    padding: 45px 0;
+  }
+
+  .node-section h2 {
+    margin-bottom: 24px;
+    font-size: 27px;
+  }
+
+  .node-section .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .event-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .event-category-grid .node-card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0 !important;
+    border-radius: 16px;
+  }
+
+  /* Full-width category image */
+
+  .event-category-grid .node-card
+  .category-image-button {
+    display: block;
+
+    width: 100% !important;
+    height: 190px;
+    flex-basis: 190px;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0;
+
+    overflow: hidden;
+  }
+
+  .event-category-grid .node-card
+  .category-image-button img,
+  .event-category-grid .node-card
+  .category-image-button .media-cover {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-width: 100%;
+    min-height: 100%;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: cover !important;
+    object-position: center;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Category text */
+
+  .event-category-grid .node-card .card-pad {
+    padding: 17px;
+  }
+
+  .event-category-grid .node-card h3 {
+    margin-bottom: 8px;
+
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .event-category-grid .node-card
+  .category-description {
+    margin-bottom: 14px;
+
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .event-category-grid .node-card
+  .category-explore {
+    font-size: 13px;
+  }
+
+  /* Event works */
 
   .event-works {
     padding: 60px 0;
   }
 
-  /* Package cards */
+  .event-works app-showcase-gallery {
+    margin-top: 24px;
+  }
+
+  /* Packages */
 
   .event-packages-grid {
     margin-top: 25px;
+    gap: 18px;
   }
 
   .event-package-card {
@@ -28,8 +312,8 @@
   }
 
   .event-package-card .package-card-content {
-    padding: 24px 20px;
     min-height: 420px;
+    padding: 24px 20px;
   }
 
   .event-package-card h3 {
@@ -45,6 +329,10 @@
     line-height: 1.7;
   }
 
+  .event-package-card .package-features h4 {
+    font-size: 15px;
+  }
+
   .event-package-card .package-features ul {
     font-size: 14px;
     line-height: 1.8;
@@ -54,68 +342,23 @@
     max-width: 100%;
     text-align: center;
   }
-}
 
-/* ==========================================
-   EVENT CATEGORY CARDS — TABLET
-========================================== */
+  /* Reviews */
 
-@media (min-width: 651px) and (max-width: 1024px) {
-  .event-category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+  .review-photo,
+  .review-video {
+    max-height: 200px;
   }
 
-  .event-category-grid .node-card .media-cover {
-    height: 200px;
+  /* Booking */
+
+  .booking-area {
+    padding-top: 45px;
+    padding-bottom: 45px;
   }
 
-  .node-section h2 {
-    font-size: 32px;
-  }
-}
+  /* Image lightbox */
 
-/* ==========================================
-   EVENT CATEGORY CARDS — MOBILE
-========================================== */
-
-@media (max-width: 650px) {
-  .node-section {
-    padding: 45px 0;
-  }
-
-  .node-section h2 {
-    font-size: 27px;
-    margin-bottom: 24px;
-  }
-
-  .event-category-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .event-category-grid .node-card {
-    border-radius: 16px;
-  }
-
-  .event-category-grid .node-card .media-cover {
-    height: 190px;
-  }
-
-  .event-category-grid .node-card .card-pad {
-    padding: 17px;
-  }
-
-  .event-category-grid .node-card h3 {
-    font-size: 18px;
-  }
-
-  .event-category-grid .node-card .category-description {
-    font-size: 13px;
-    line-height: 1.55;
-  }
-}
-@media (max-width: 650px) {
   .category-lightbox {
     padding: 70px 12px 20px;
   }
@@ -123,11 +366,92 @@
   .category-lightbox img {
     max-width: 100%;
     max-height: 80svh;
+
     border-radius: 8px;
   }
 
   .category-lightbox-close {
     top: 14px;
     right: 14px;
+  }
+
+  /* AAAM logo loader */
+
+  .aaam-page-loader {
+    min-height: 65dvh;
+    padding: 35px 15px;
+  }
+
+  .aaam-loader-animation {
+    width: 108px;
+    height: 108px;
+  }
+
+  .aaam-loader-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .aaam-page-loader h2 {
+    font-size: 17px;
+  }
+
+  .aaam-page-loader p {
+    font-size: 12px;
+  }
+
+  /* Error state */
+
+  .event-empty-state {
+    padding: 40px 16px;
+  }
+
+  .event-empty-state h2 {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE — 360px AND BELOW
+========================================== */
+
+@media (max-width: 360px) {
+
+  .event-hero {
+    padding-top: 140px;
+  }
+
+  .event-hero h1 {
+    font-size: 28px;
+  }
+
+  .event-hero p {
+    font-size: 14px;
+  }
+
+  .node-section h2 {
+    font-size: 24px;
+  }
+
+  .event-category-grid .node-card
+  .category-image-button {
+    height: 175px;
+    flex-basis: 175px;
+  }
+
+  .event-category-grid .node-card .card-pad {
+    padding: 15px;
+  }
+
+  .event-category-grid .node-card h3 {
+    font-size: 16px;
+  }
+
+  .event-package-card .package-card-content {
+    padding: 20px 16px;
+  }
+
+  .event-package-card .package-price {
+    font-size: 32px;
   }
 }

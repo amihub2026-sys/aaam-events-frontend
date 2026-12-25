@@ -1,1 +1,797 @@
-@media(max-width:1080px){.header nav{gap:12px;font-size:.75rem}.header-inner{padding-inline:16px}}@media(max-width:880px){.header-inner{min-height:72px}.brand img{height:52px}.hamburger{display:block}.header nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:18px 22px 28px;box-shadow:0 16px 22px #0002;flex-direction:column;align-items:stretch;gap:5px}.header nav.open{display:flex}.header nav>a{padding:10px}.language{padding:12px}.plan{text-align:center}}
+
+/* =============================================
+   AAAM EVENTS — RESPONSIVE SITE HEADER
+   TABLET + MOBILE
+============================================= */
+
+/* SMALL LAPTOP / TABLET */
+@media (max-width: 1200px) {
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    min-height: auto;
+    padding: 12px 20px;
+  }
+
+  /* ORIGINAL LOGO */
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .brand img {
+    height: 52px;
+    max-width: 145px;
+  }
+
+  /* MOBILE MENU BUTTON */
+
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    grid-column: 3;
+    grid-row: 1;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: #ffd600;
+    color: #14213d;
+
+    border: 0;
+    border-radius: 10px;
+
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* PLAN BUTTON */
+
+  .plan {
+    grid-column: 2;
+    grid-row: 1;
+
+    padding: 12px 14px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  /* FULL WIDTH SEARCH */
+
+  .nav-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-box {
+    width: 100%;
+    height: 46px;
+  }
+
+  .search-box input {
+    flex: 1;
+    font-size: 14px;
+  }
+
+  .search-btn {
+    height: 36px;
+    padding: 0 16px;
+  }
+
+  /* COLLAPSIBLE NAVIGATION */
+
+  .header nav {
+    display: none;
+
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    width: 100%;
+    max-height: min(65vh, 480px);
+
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 3px;
+    padding: 12px;
+
+    overflow-y: auto;
+
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(20, 40, 70, 0.08);
+    border-radius: 16px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.13);
+    box-sizing: border-box;
+  }
+
+  .header nav.open {
+    display: flex;
+  }
+
+  /* MOBILE NAV LINKS */
+
+  .header nav > a:not(.plan) {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px 14px;
+
+    color: #14213d;
+    font-size: 14px;
+    text-shadow: none;
+
+    border-radius: 9px;
+    box-sizing: border-box;
+  }
+
+  .header nav > a:hover,
+  .header nav > a.active {
+    background: #fff5c2;
+    color: #0759ad;
+  }
+
+  .header nav > a.active::after {
+    left: 14px;
+    right: auto;
+    bottom: 5px;
+    width: 30px;
+  }
+
+  /* LANGUAGE SWITCH */
+
+  .language {
+    padding: 10px 14px;
+    align-self: flex-start;
+  }
+
+  .language button {
+    font-size: 14px;
+  }
+
+  /* SEARCH RESULTS */
+
+  .search-results {
+    width: 100%;
+    max-height: 300px;
+    box-sizing: border-box;
+  }
+
+  .search-result {
+    padding: 13px;
+    font-size: 13px;
+  }
+}
+
+
+/* =============================================
+   MOBILE PHONES — 600px AND BELOW
+============================================= */
+
+@media (max-width: 600px) {
+
+  .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    padding: 10px 12px;
+  }
+
+  /* LOGO */
+
+  .brand img {
+    height: 45px;
+    max-width: 125px;
+  }
+
+  /* MOVE HAMBURGER NEXT TO LOGO */
+
+  .hamburger {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 42px;
+    height: 42px;
+    font-size: 21px;
+  }
+
+  /* PLAN BUTTON GOES BELOW SEARCH */
+
+  .plan {
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    width: 100%;
+    min-height: 40px;
+
+    padding: 10px;
+    font-size: 12px;
+    box-sizing: border-box;
+  }
+
+  /* SEARCH BAR */
+
+  .nav-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .search-box {
+    height: 44px;
+  }
+
+  .search-box input {
+    font-size: 13px;
+  }
+
+  .search-box input::placeholder {
+    font-size: 12px;
+  }
+
+  .search-btn {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  /* NAVIGATION BELOW PLAN BUTTON */
+
+  .header nav {
+    grid-column: 1 / -1;
+    grid-row: 4;
+
+    max-height: 55vh;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .header nav > a:not(.plan) {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .language {
+    padding: 12px;
+  }
+
+  .search-results {
+    max-height: 260px;
+  }
+}
+
+
+/* =============================================
+   VERY SMALL MOBILE PHONES
+============================================= */
+
+@media (max-width: 360px) {
+
+  .header-inner {
+    padding: 8px 10px;
+    column-gap: 8px;
+  }
+
+  .brand img {
+    height: 39px;
+    max-width: 110px;
+  }
+
+  .hamburger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .search-box {
+    gap: 5px;
+    padding-left: 10px;
+  }
+
+  .search-btn {
+    padding: 0 10px;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — MOBILE SEARCH FIX
+========================================== */
+
+@media (max-width: 650px) {
+
+  .header {
+    z-index: 9999;
+  }
+
+  .nav-search {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Make search field solid and readable */
+
+  .search-box {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 4px 5px 4px 12px;
+    gap: 8px;
+
+    background: #ffffff !important;
+    border: 1px solid #ffd600;
+    border-radius: 30px;
+
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    box-sizing: border-box;
+  }
+
+  .search-box input {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    background: #ffffff !important;
+    color: #14213d !important;
+
+    border: 0;
+    outline: 0;
+
+    font-size: 14px;
+    text-shadow: none;
+
+    opacity: 1;
+  }
+
+  .search-box input::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+
+  .search-btn {
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 14px;
+
+    background: #ffd600;
+    color: #14213d;
+
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* Search suggestions */
+
+  .search-results {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-width: 100%;
+    max-height: 320px;
+
+    padding: 8px;
+
+    background: #ffffff !important;
+    border: 1px solid #eeeeee;
+    border-radius: 17px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .search-result {
+    min-height: 65px;
+    padding: 12px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .search-result-content strong {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .search-result-content small {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .search-results {
+    width: 100%;
+    max-width: 100%;
+    max-height: 300px;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — HEADER SIZE IMPROVEMENTS
+========================================== */
+
+@media (min-width: 1201px) {
+
+  .header-inner {
+    max-width: 1800px;
+    min-height: 92px;
+    padding: 10px 32px;
+    gap: 14px;
+  }
+
+  /* BIGGER ORIGINAL LOGO */
+
+  .brand img {
+    height: 74px;
+    max-width: 110px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* BIGGER NAVIGATION TEXT */
+
+  .header nav {
+    gap: clamp(12px, 1.3vw, 22px);
+  }
+
+  .header nav > a:not(.plan) {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  /* LANGUAGE */
+
+  .language button,
+  .language span {
+    font-size: 15px;
+  }
+
+  /* SEARCH */
+
+  .nav-search {
+    width: clamp(205px, 17vw, 250px);
+  }
+
+  .search-box {
+    height: 46px;
+  }
+
+  .search-box input {
+    font-size: 13px;
+  }
+
+  /* PLAN BUTTON */
+
+  .plan {
+    padding: 14px 17px;
+    font-size: 13px;
+  }
+}
+
+/* Keep mobile dropdown white and readable */
+@media (max-width: 1200px) {
+  .header nav.open {
+    background: rgba(255, 255, 255, 0.98);
+  }
+
+  .header nav.open > a:not(.plan),
+  .header nav.open .language button,
+  .header nav.open .language span {
+    color: #14213d !important;
+    text-shadow: none;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — MOBILE HEADER
+   SEARCH + PLAN BUTTON IN SAME ROW
+========================================== */
+
+@media (max-width: 600px) {
+
+  .header-inner {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+
+    column-gap: 10px;
+    row-gap: 10px;
+
+    padding: 10px 12px;
+    align-items: center;
+  }
+
+  /* FIRST ROW — LOGO */
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .brand img {
+    height: 50px;
+    width: auto;
+  }
+
+  /* FIRST ROW — HAMBURGER */
+
+  .hamburger {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: end;
+    width: 43px;
+    height: 43px;
+  }
+
+  /* SECOND ROW — SEARCH */
+
+  .nav-search {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-box {
+    width: 100%;
+    height: 44px;
+
+    padding: 4px 5px 4px 10px;
+    gap: 5px;
+  }
+
+  .search-box svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 12px;
+  }
+
+  /* Hide the search button on smaller screens.
+     Enter/search from keyboard still works. */
+
+  .search-btn {
+    display: none;
+  }
+
+  /* SECOND ROW — PLAN BUTTON */
+
+  .header-inner > .plan {
+    grid-column: 2;
+    grid-row: 2;
+
+    width: auto;
+    min-height: 44px;
+
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+    white-space: nowrap;
+
+    box-sizing: border-box;
+  }
+
+  /* THIRD ROW — EXPANDED MENU */
+
+  .header nav {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  /* SEARCH RESULTS OVERLAY */
+
+  .search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+
+    width: min(350px, calc(100vw - 24px));
+    max-width: none;
+
+    z-index: 10002;
+  }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .header-inner {
+    column-gap: 7px;
+    padding-inline: 9px;
+  }
+
+  .brand img {
+    height: 44px;
+  }
+
+  .header-inner > .plan {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .search-box input {
+    font-size: 11px;
+  }
+}
+@media (max-width: 600px) {
+  .header-inner > .plan-desktop {
+    display: none !important;
+  }
+
+  .header nav .plan-mobile {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #ffd600;
+    color: #14213d !important;
+    border-radius: 10px;
+    text-shadow: none;
+    box-sizing: border-box;
+  }
+
+  .search-box .search-btn {
+    display: inline-flex !important;
+  }
+}
+
+/* ==========================================
+   FINAL MOBILE NAVBAR
+   LOGO + SEARCH + MENU
+========================================== */
+
+@media (max-width: 600px) {
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 42px;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+  }
+
+  /* LOGO */
+
+  .header-inner > .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .brand img {
+    width: 46px;
+    height: 46px;
+    max-width: 46px;
+    object-fit: contain;
+  }
+
+  /* SEARCH */
+
+  .header-inner > .nav-search {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-box {
+    height: 42px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .search-box svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .search-box input {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .search-box .search-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  /* HAMBURGER */
+
+  .header-inner > .hamburger {
+    grid-column: 3;
+    grid-row: 1;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+
+  /* REMOVE OUTSIDE PLAN BUTTON */
+
+  .header-inner > .plan-desktop {
+    display: none !important;
+  }
+
+  /* NAVIGATION OPENS BELOW HEADER */
+
+  .header nav.nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* PLAN BUTTON INSIDE MENU */
+
+  .header nav .plan-mobile {
+    display: flex !important;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+    background: #ffd600;
+    color: #14213d !important;
+    border-radius: 10px;
+    font-size: 13px;
+    text-shadow: none;
+    box-sizing: border-box;
+  }
+
+  /* SEARCH SUGGESTIONS */
+
+  .search-results {
+    width: min(340px, calc(100vw - 24px));
+    max-width: none;
+    z-index: 10002;
+  }
+}

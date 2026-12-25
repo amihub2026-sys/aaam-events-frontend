@@ -383,3 +383,103 @@
   font-size: 15px;
   font-weight: 800;
 }
+
+/* ==========================================
+   AAAM EVENTS — HOMEPAGE HERO REFINEMENT
+   DESKTOP
+========================================== */
+
+.film-intro {
+  min-height: 90svh;
+  align-items: center;
+}
+
+.intro-copy {
+  padding: 105px 0 65px;
+  max-width: 1200px;
+}
+
+/* MAIN WHITE HEADING */
+
+.intro-copy h1 {
+  max-width: 850px;
+
+  margin: 18px 0 24px;
+
+  font-family: Cinzel, "Noto Sans Tamil", serif;
+  font-size: clamp(36px, 3.5vw, 58px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+}
+
+/* YELLOW SECOND LINE */
+
+.intro-copy h1 em {
+  display: inline-block;
+
+  max-width: 850px;
+
+  margin-top: 12px;
+
+  color: #ffd600;
+  font-family: Cinzel, "Noto Sans Tamil", serif;
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* SMALL BRAND LINE */
+
+.intro-copy > .eyebrow {
+  color: #ffd600;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+/* DESCRIPTION */
+
+.intro-copy > p {
+  max-width: 620px;
+
+  font-size: 16px;
+  line-height: 1.7;
+
+  color: #ffffff;
+}
+
+/* HERO BUTTONS */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+
+  margin-top: 26px;
+}
+
+.hero-actions .button {
+  padding: 13px 23px;
+
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-hint {
+  margin-top: 46px;
+
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
