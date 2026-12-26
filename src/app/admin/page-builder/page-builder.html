@@ -267,6 +267,7 @@
         </div>
 
         <!-- CONTENT & BUTTONS -->
+        @if (s.type !== 'cards' && s.type !== 'stats') {
 
         <h3 class="admin-section-title">
           Content & Buttons
@@ -279,6 +280,18 @@
             [url]="s.imageUrl || ''"
             (urlChange)="s.imageUrl = $event"
           />
+
+<!-- Dedicated video uploader for Video sections only -->
+
+@if (s.type === 'video') {
+  <app-media-uploader
+    label="Section Video — Upload MP4"
+    accept="video/*"
+    [url]="s.videoUrl || ''"
+    (urlChange)="s.videoUrl = $event"
+  />
+}
+
 
 <!-- ADMIN CONTROL: IMAGE POSITION -->
 @if (s.type === 'image-text') {
@@ -309,6 +322,7 @@
           </label>
 
         </div>
+      }
 
         <!-- BACKGROUND -->
 
@@ -329,63 +343,124 @@
             </select>
           </label>
 
-          <label class="form-field">
-            Background Color
 
-            <input
-              type="color"
-              [(ngModel)]="s.background!.color"
-            />
-          </label>
+@if (s.background?.type === 'color') {
+  <label class="form-field">
+    Background Color
 
-          <app-media-uploader
-            label="Desktop Background Image"
-            [url]="s.background?.imageUrl || ''"
-            (urlChange)="s.background!.imageUrl = $event"
-          />
+    <input
+      type="color"
+      [(ngModel)]="s.background!.color"
+    />
+  </label>
+}
 
-          <app-media-uploader
-            label="Mobile Background Image"
-            [url]="s.background?.mobileImageUrl || ''"
-            (urlChange)="s.background!.mobileImageUrl = $event"
-          />
 
-          <app-media-uploader
-            label="Background Video"
-            accept="video/*"
-            [url]="s.background?.videoUrl || ''"
-            (urlChange)="s.background!.videoUrl = $event"
-          />
 
-          <app-media-uploader
-            label="Video Poster"
-            [url]="s.background?.posterUrl || ''"
-            (urlChange)="s.background!.posterUrl = $event"
-          />
 
-          <label class="form-field">
-            Background Position
+<!-- IMAGE BACKGROUND SETTINGS -->
 
-            <select [(ngModel)]="s.background!.position">
-              <option value="center">Center</option>
-              <option value="top">Top</option>
-              <option value="bottom">Bottom</option>
-            </select>
-          </label>
+@if (s.background?.type === 'image') {
 
-          <label class="form-field">
-            Overlay Opacity · Default 0
+  <app-media-uploader
+    label="Desktop Background Image"
+    [url]="s.background?.imageUrl || ''"
+    (urlChange)="s.background!.imageUrl = $event"
+  />
 
-            <input
-              type="number"
-              min="0"
-              max="0.6"
-              step="0.05"
-              [(ngModel)]="s.background!.overlayOpacity"
-            />
-          </label>
+  <app-media-uploader
+    label="Mobile Background Image"
+    [url]="s.background?.mobileImageUrl || ''"
+    (urlChange)="s.background!.mobileImageUrl = $event"
+  />
+
+}
+
+
+
+
+
+<!-- VIDEO BACKGROUND SETTINGS -->
+
+@if (s.background?.type === 'video') {
+
+  <app-media-uploader
+    label="Background Video"
+    accept="video/*"
+    [url]="s.background?.videoUrl || ''"
+    (urlChange)="s.background!.videoUrl = $event"
+  />
+
+  <app-media-uploader
+    label="Video Poster"
+    [url]="s.background?.posterUrl || ''"
+    (urlChange)="s.background!.posterUrl = $event"
+  />
+
+}
+
+
+
+
+        
+<!-- Background Position — Image Only -->
+
+
+@if (s.background?.type === 'image') {
+  <label class="form-field">
+    Background Position
+
+    <select
+      [ngModel]="
+        s.settings?.['imageFit'] === 'contain'
+          ? 'full'
+          : (s.background?.position || 'center')
+      "
+      (ngModelChange)="
+        setImageFit(s, $event === 'full' ? 'contain' : 'cover');
+        s.background!.position = $event === 'full' ? 'center' : $event
+      "
+    >
+      <option value="center">Center</option>
+      <option value="top">Top</option>
+      <option value="bottom">Bottom</option>
+      <option value="full">
+        Show Full Image (No Cropping)
+      </option>
+    </select>
+  </label>
+}
+
+        
+<label class="form-field">
+  Overlay Opacity · Default 0
+
+  <input
+    type="number"
+    min="0"
+    max="0.6"
+    step="0.05"
+    [(ngModel)]="s.background!.overlayOpacity"
+  />
+
+  <!-- OPACITY GUIDE FOR ADMIN -->
+
+  <div class="opacity-guide">
+    <small>
+      Choose how dark the background should appear:
+    </small>
+
+    <div><strong>0.00</strong> — Original image, no darkening</div>
+    <div><strong>0.15</strong> — Light darkening</div>
+    <div><strong>0.30</strong> — Balanced (Recommended)</div>
+    <div><strong>0.45</strong> — Darker, stronger text contrast</div>
+    <div><strong>0.60</strong> — Very dark background</div>
+  </div>
+</label>
+
 
         </div>
+      
 
         <!-- SECTION ITEMS -->
 
@@ -410,22 +485,22 @@
               <div class="form-grid">
 
                 <label class="form-field">
-                  Item Title · English
+                  {{ s.type === 'stats' ? 'Counter Value · English' : s.type === 'faq' ? 'Question · English' : 'Item Title · English' }}
                   <input [(ngModel)]="item.title.en" />
                 </label>
 
                 <label class="form-field">
-                  Item Title · தமிழ்
+                  {{ s.type === 'stats' ? 'Counter Value · தமிழ்' : s.type === 'faq' ? 'Question · தமிழ்' : 'Item Title · தமிழ்' }}
                   <input [(ngModel)]="item.title.ta" />
                 </label>
 
                 <label class="form-field">
-                  Details · English
+                  {{ s.type === 'stats' ? 'Counter Label · English' : s.type === 'faq' ? 'Answer · English' : 'Details · English' }}
                   <textarea [(ngModel)]="item.body!.en"></textarea>
                 </label>
 
                 <label class="form-field">
-                  Details · தமிழ்
+                  {{ s.type === 'stats' ? 'Counter Label · தமிழ்' : s.type === 'faq' ? 'Answer · தமிழ்' : 'Details · தமிழ்' }}
                   <textarea [(ngModel)]="item.body!.ta"></textarea>
                 </label>
 
@@ -436,6 +511,57 @@
                 [url]="item.imageUrl || ''"
                 (urlChange)="item.imageUrl = $event"
               />
+
+<!-- ======================================
+     INDIVIDUAL CARD / SERVICE BUTTON
+====================================== -->
+
+@if (s.type === 'cards' || s.type === 'services') {
+
+  <div class="form-grid">
+
+    <label class="form-field">
+      Item Button Text · English
+
+      <input
+        [ngModel]="item.buttonText?.en || ''"
+        (ngModelChange)="
+          item.buttonText = {
+            en: $event,
+            ta: item.buttonText?.ta || ''
+          }
+        "
+        placeholder="View Details"
+      />
+    </label>
+
+    <label class="form-field">
+      Item Button Text · தமிழ்
+
+      <input
+        [ngModel]="item.buttonText?.ta || ''"
+        (ngModelChange)="
+          item.buttonText = {
+            en: item.buttonText?.en || '',
+            ta: $event
+          }
+        "
+        placeholder="விவரங்களை பார்க்க"
+      />
+    </label>
+
+    <label class="form-field">
+      Item Button Link
+
+      <input
+        [(ngModel)]="item.buttonUrl"
+        placeholder="/events"
+      />
+    </label>
+
+  </div>
+
+}
 
               <button
                 type="button"

@@ -1,19 +1,29 @@
+
+/* ==========================================
+   AAAM EVENTS — EXISTING RESPONSIVE STYLES
+   Preserved without layout changes
+========================================== */
+
 @media (max-width: 900px) {
   .section-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .section-copy.split {
     gap: 25px;
   }
 }
+
 @media (max-width: 600px) {
   .dynamic-section {
     padding: 60px 0;
   }
+
   .section-cards,
   .section-copy.split {
     grid-template-columns: 1fr;
   }
+
   .section-copy.split img {
     max-height: 300px;
   }
@@ -24,14 +34,121 @@
     display: block;
     z-index: 0;
   }
+
   .dynamic-section:has(.section-mobile-image) {
     background-image: none !important;
   }
 }
+
 @media (max-width: 600px) {
   .section-copy.split.image-left > div,
   .section-copy.split.image-left > img {
     grid-column: 1;
     grid-row: auto;
+  }
+}
+
+/* ==========================================
+   NEW SECTIONS — TABLET
+========================================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .dynamic-section.section-stats .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dynamic-section.section-video .section-video-player {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================
+   NEW SECTIONS — MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Stats: two counters per row */
+
+  .dynamic-section.section-stats .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dynamic-section.section-stats .stat-card {
+    min-width: 0;
+  }
+
+  .dynamic-section.section-stats .stat-value {
+    overflow-wrap: anywhere;
+  }
+
+  /* Services: one card per row */
+
+  .dynamic-section.section-services .service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dynamic-section.section-services .section-card img {
+    height: 200px;
+  }
+
+  /* FAQ: full-width touch targets */
+
+  .dynamic-section.section-faq .faq-list {
+    max-width: 100%;
+  }
+
+  .dynamic-section.section-faq .faq-question {
+    min-height: 54px;
+  }
+
+  /* Video: fit mobile screen */
+
+  .dynamic-section.section-video .section-video-player {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .dynamic-section.section-video .section-video-player video {
+    width: 100%;
+    max-height: 360px;
+  }
+
+  /* CTA: center the action */
+
+  .dynamic-section.section-cta .cta-content {
+    width: 100%;
+  }
+
+  .dynamic-section.section-cta .section-action {
+    justify-content: center;
+  }
+
+  .dynamic-section.section-cta .section-action .button {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .dynamic-section.section-stats .stats-grid {
+    gap: 10px;
+  }
+
+  .dynamic-section.section-stats .stat-card .section-card-body {
+    padding: 15px 8px;
+  }
+
+  .dynamic-section.section-stats .stat-label {
+    font-size: 0.78rem;
+  }
+
+  .dynamic-section.section-faq .faq-question {
+    padding: 14px;
   }
 }

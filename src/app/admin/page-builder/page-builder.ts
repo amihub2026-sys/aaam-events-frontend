@@ -43,9 +43,20 @@ const blankSection = (
   pageKey,
   type,
 
-  title: { en: "", ta: "" },
-  subtitle: { en: "", ta: "" },
-  body: { en: "", ta: "" },
+  title: {
+    en: "",
+    ta: "",
+  },
+
+  subtitle: {
+    en: "",
+    ta: "",
+  },
+
+  body: {
+    en: "",
+    ta: "",
+  },
 
   items: [],
   media: [],
@@ -63,8 +74,10 @@ const blankSection = (
   },
 
   imageUrl: "",
-  /* Image position controlled by Admin */
-imagePosition: "right",
+  imagePosition: "right",
+
+  /* Dedicated playable video for Video sections */
+  videoUrl: "",
 
   buttonText: {
     en: "",
@@ -239,6 +252,22 @@ export class PageBuilder implements OnInit {
     return this.sections[index] || null;
   }
 
+/* ======================================
+   IMAGE DISPLAY MODE
+   Preserve existing section settings
+====================================== */
+
+setImageFit(
+  section: PageSection,
+  mode: string
+): void {
+  section.settings = {
+    ...(section.settings || {}),
+    imageFit: mode === "contain" ? "contain" : "cover",
+  };
+}
+
+
   /* ======================================
      ADD SECTION
   ====================================== */
@@ -316,7 +345,15 @@ export class PageBuilder implements OnInit {
   ====================================== */
 
   addItem(): void {
-    this.current?.items?.push({
+    const section = this.current;
+
+    if (!section) {
+      return;
+    }
+
+    section.items ??= [];
+
+    section.items.push({
       title: {
         en: "",
         ta: "",
@@ -328,6 +365,14 @@ export class PageBuilder implements OnInit {
       },
 
       imageUrl: "",
+
+      /* Individual button for Cards and Services */
+      buttonText: {
+        en: "",
+        ta: "",
+      },
+
+      buttonUrl: "",
     });
   }
 

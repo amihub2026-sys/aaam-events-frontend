@@ -1248,3 +1248,57 @@ video.preview-background-media {
     opacity: 1;
   }
 }
+
+/* ==========================================
+   AAAM EVENTS — OVERLAY OPACITY GUIDE
+========================================== */
+
+.opacity-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-top: 5px;
+  padding: 14px 16px;
+
+  background: #fffdf3;
+  border: 1px solid #f0e3a4;
+  border-radius: 10px;
+
+  color: #535353;
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.opacity-guide small {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #2d2d2d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.opacity-guide strong {
+  display: inline-block;
+  min-width: 38px;
+  color: #202020;
+  font-weight: 800;
+}
+
+/* Highlight the recommended value */
+
+.opacity-guide div:nth-of-type(3) {
+  color: #171717;
+  font-weight: 700;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .opacity-guide {
+    padding: 12px;
+    font-size: 11px;
+  }
+}

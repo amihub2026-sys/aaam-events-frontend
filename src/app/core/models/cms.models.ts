@@ -22,10 +22,20 @@ export interface PageSection {
   title: Translated;
   subtitle?: Translated;
   body?: Translated;
-  items?: Array<{ title: Translated; body?: Translated; imageUrl?: string }>;
+  items?: Array<{
+  title: Translated;
+  body?: Translated;
+  imageUrl?: string;
+
+  // Optional individual button for Cards and Services
+  buttonText?: Translated;
+  buttonUrl?: string;
+}>;
    media?: MediaItem[];
   background?: Background;
   imageUrl?: string;
+  // Playable video uploaded for a Video section
+videoUrl?: string;
   imagePosition?: "left" | "right";
   buttonText?: Translated;
   buttonUrl?: string;
