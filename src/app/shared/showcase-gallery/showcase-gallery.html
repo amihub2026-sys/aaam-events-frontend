@@ -1,135 +1,155 @@
 
 <!-- ==========================================
-     AAAM EVENTS — SHOWCASE GALLERY
+     AAAM EVENTS — INFINITE SHOWCASE GALLERY
 ========================================== -->
 
 <div class="showcase">
 
   @if (items.length) {
 
-    <div
-      class="showcase-stage"
-      [class.in-motion]="motion()"
-    >
+    <!-- ROW 1 — LEFT TO RIGHT -->
 
-      <!-- PREVIOUS ARROW -->
-      <button
-        type="button"
-        class="arrow left"
-        aria-label="Previous gallery item"
-        (click)="step(-1)"
-      >
-        ‹
-      </button>
+    <div class="showcase-marquee marquee-right">
 
-      <!-- SHOWCASE ITEMS -->
-      @for (item of items; track item._id; let i = $index) {
+      <div class="showcase-track">
 
-        <button
-          class="showcase-slide"
-          type="button"
-          [class.active]="i === index()"
-          [class.before]="
-            items.length > 1 &&
-            i === (index() - 1 + items.length) % items.length
-          "
-          [class.after]="
-            items.length > 1 &&
-            i === (index() + 1) % items.length
-          "
-          (click)="show(i)"
-          [attr.aria-label]="
-            'Open ' + language.t(item.title)
-          "
-        >
+        @for (
+          entry of rowOne;
+          track $index;
+          let i = $index
+        ) {
 
-          <!-- MEDIA THUMBNAIL -->
-         
-<!-- IMAGE OR VIDEO PREVIEW -->
+          <button
+            type="button"
+            class="showcase-card"
+            (click)="show(entry.originalIndex)"
+            [attr.aria-label]="
+              'Open ' + language.t(entry.media.title)
+            "
+          >
 
-@if (item.type === 'video') {
+            @if (entry.media.type === 'video') {
 
-  @if (item.thumbnailUrl) {
-    <img
-      [src]="item.thumbnailUrl"
-      [alt]="language.t(item.title)"
-      loading="lazy"
-    />
-  } @else {
-    <video
-      class="showcase-video-preview"
-      [src]="item.url"
-      muted
-      playsinline
-      preload="metadata"
-      [attr.aria-label]="language.t(item.title)"
-    ></video>
-  }
+              @if (entry.media.thumbnailUrl) {
 
-} @else {
+                <img
+                  [src]="entry.media.thumbnailUrl"
+                  [alt]="language.t(entry.media.title)"
+                  loading="lazy"
+                />
 
-  <img
-    [src]="item.thumbnailUrl || item.url"
-    [alt]="language.t(item.title)"
-    loading="lazy"
-  />
+              } @else {
 
-}
+                <video
+                  class="showcase-video-preview"
+                  [src]="entry.media.url"
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
 
+              }
 
-          <!-- SMALL VIDEO BADGE -->
-          @if (item.type === 'video') {
-            <span class="showcase-video-badge">
-              <span class="video-symbol">▶</span>
-              VIDEO
+              <span class="showcase-video-badge">
+                ▶ VIDEO
+              </span>
+
+            } @else {
+
+              <img
+                [src]="entry.media.thumbnailUrl || entry.media.url"
+                [alt]="language.t(entry.media.title)"
+                loading="lazy"
+              />
+
+            }
+
+            <span class="item-caption">
+              {{ language.t(entry.media.title) }}
             </span>
-          }
 
-          <!-- IMAGE / VIDEO TITLE -->
-          <span class="item-caption">
-            {{ language.t(item.title) }}
-          </span>
+          </button>
 
-        </button>
+        }
 
-      }
-
-      <!-- NEXT ARROW -->
-      <button
-        type="button"
-        class="arrow right"
-        aria-label="Next gallery item"
-        (click)="step(1)"
-      >
-        ›
-      </button>
+      </div>
 
     </div>
 
-    <!-- BOTTOM CONTROLS -->
-    <div class="showcase-controls">
 
-      <!-- IMAGE COUNTER -->
-      <span>
-        {{ (index() + 1).toString().padStart(2, '0') }}
-        /
-        {{ items.length.toString().padStart(2, '0') }}
-      </span>
+    <!-- ROW 2 — RIGHT TO LEFT -->
 
-      <!-- FULLSCREEN BUTTON -->
-      <button
-        type="button"
-        (click)="show(index())"
-        aria-label="View gallery fullscreen"
-      >
-        ⛶
-      </button>
+    <div class="showcase-marquee marquee-left">
+
+      <div class="showcase-track">
+
+        @for (
+          entry of rowTwo;
+          track $index;
+          let i = $index
+        ) {
+
+          <button
+            type="button"
+            class="showcase-card"
+            (click)="show(entry.originalIndex)"
+            [attr.aria-label]="
+              'Open ' + language.t(entry.media.title)
+            "
+          >
+
+            @if (entry.media.type === 'video') {
+
+              @if (entry.media.thumbnailUrl) {
+
+                <img
+                  [src]="entry.media.thumbnailUrl"
+                  [alt]="language.t(entry.media.title)"
+                  loading="lazy"
+                />
+
+              } @else {
+
+                <video
+                  class="showcase-video-preview"
+                  [src]="entry.media.url"
+                  muted
+                  playsinline
+                  preload="metadata"
+                ></video>
+
+              }
+
+              <span class="showcase-video-badge">
+                ▶ VIDEO
+              </span>
+
+            } @else {
+
+              <img
+                [src]="entry.media.thumbnailUrl || entry.media.url"
+                [alt]="language.t(entry.media.title)"
+                loading="lazy"
+              />
+
+            }
+
+            <span class="item-caption">
+              {{ language.t(entry.media.title) }}
+            </span>
+
+          </button>
+
+        }
+
+      </div>
 
     </div>
 
   } @else {
 
     <!-- EMPTY GALLERY -->
+
     <div class="empty">
       {{
         language.lang() === 'ta'
@@ -159,6 +179,7 @@
   >
 
     <!-- CLOSE -->
+
     <button
       type="button"
       class="lightbox-close"
@@ -169,6 +190,7 @@
     </button>
 
     <!-- PREVIOUS -->
+
     <button
       type="button"
       class="lightbox-prev"
@@ -179,11 +201,11 @@
     </button>
 
     <!-- FULLSCREEN CONTENT -->
+
     <div class="lightbox-body">
 
       @if (item.type === 'video') {
 
-        <!-- VIDEO WITH PLAYBACK CONTROLS -->
         <video
           [src]="item.url"
           controls
@@ -196,7 +218,6 @@
 
       } @else {
 
-        <!-- COMPLETE ORIGINAL IMAGE -->
         <img
           [src]="item.url"
           [alt]="language.t(item.title)"
@@ -204,7 +225,6 @@
 
       }
 
-      <!-- MEDIA TITLE & CAPTION -->
       <p>
         {{ language.t(item.title) }}
         {{ language.t(item.caption) }}
@@ -213,6 +233,7 @@
     </div>
 
     <!-- NEXT -->
+
     <button
       type="button"
       class="lightbox-next"

@@ -1,217 +1,568 @@
+
 <div class="home-page">
+
+  <!-- ==========================================
+       GLOBAL HOMEPAGE VIDEO
+  ========================================== -->
+
   <div class="global-film">
- <video
-  [attr.src]="hero?.background?.videoUrl || '/assets/videos/aaam1.mp4'"
-  [attr.poster]="hero?.background?.posterUrl || '/assets/videos/aaam-story-poster.jpg'"
-  autoplay
-  muted
-  loop
-  playsinline
-  preload="auto"
-  aria-label="AAAM Events homepage background video"
-></video>
+    <video
+      [attr.src]="hero?.background?.videoUrl || '/assets/videos/aaam1.mp4'"
+      [attr.poster]="hero?.background?.posterUrl || '/assets/videos/aaam-story-poster.jpg'"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-label="AAAM Events homepage background video"
+    ></video>
   </div>
+
+  <!-- ==========================================
+       HOMEPAGE HERO
+  ========================================== -->
+
   <section class="film-intro">
+
     <div class="container intro-copy" appReveal>
-      <span class="eyebrow">AAAM EVENTS · SINCE 2015</span>
+
+      <span class="eyebrow">
+        AAAM EVENTS · SINCE 2015
+      </span>
+
       <h1>
-        {{lang.t(hero?.title)||'What are you celebrating?'}}<br /><em
-          >{{lang.t(hero?.subtitle)||'U Think. V Create. All Celebrate.'}}</em
-        >
+        {{
+          lang.t(hero?.title) ||
+          'What are you celebrating?'
+        }}
+        <br />
+        <em>
+          {{
+            lang.t(hero?.subtitle) ||
+            'U Think. V Create. All Celebrate.'
+          }}
+        </em>
       </h1>
-      <p>{{lang.t(hero?.body)}}</p>
+
+      <p>{{ lang.t(hero?.body) }}</p>
+
+      <!-- HERO BUTTONS -->
+
       <div class="hero-actions">
-        <a class="button" routerLink="/events">{{lang.ui('all')}} ↗</a
-        ><a class="button outline" routerLink="/plan-your-event"
-          >{{lang.ui('plan')}}</a
+
+        <a
+          class="button"
+          routerLink="/events"
         >
+          {{ lang.ui('all') }} ↗
+        </a>
+
+        <a
+          class="button outline"
+          routerLink="/plan-your-event"
+        >
+          {{ lang.ui('plan') }}
+        </a>
+
       </div>
-      <a class="scroll-hint" href="#story">SCROLL TO EXPLORE ↓</a>
+
     </div>
+
+
+    <!-- ==========================================
+         ANIMATED SMILING EMOJI
+         RIGHT SIDE OF HERO
+    ========================================== -->
+
+    <a
+      class="scroll-emoji"
+      href="#story"
+      aria-label="Scroll to explore"
+    >
+
+      <span
+        class="scroll-emoji-face"
+        aria-hidden="true"
+      >
+        😄
+      </span>
+
+      <span class="scroll-emoji-text">
+        {{
+          lang.lang() === 'ta'
+            ? 'கீழே பார்க்கவும்'
+            : 'SCROLL TO EXPLORE'
+        }}
+      </span>
+
+      <span
+        class="scroll-emoji-arrows"
+        aria-hidden="true"
+      >
+        ↓↓
+      </span>
+
+    </a>
+
+
+    <!-- ==========================================
+         OUR SERVICES IN — MINI-MAP
+         MADURAI · DINDIGUL · KARAIKUDI
+    ========================================== -->
+
+    <div class="hero-mini-map">
+
+      <!-- SERVICE AREA HEADING -->
+
+      <div class="hero-mini-map-heading">
+
+        <span>
+          {{
+            lang.lang() === 'ta'
+              ? 'எங்கள் சேவைகள் கிடைக்கும் இடங்கள்'
+              : 'OUR SERVICES IN'
+          }}
+        </span>
+
+        <strong>
+          {{
+            lang.lang() === 'ta'
+              ? 'மதுரை • திண்டுக்கல் • காரைக்குடி'
+              : 'Madurai • Dindigul • Karaikudi'
+          }}
+        </strong>
+
+      </div>
+
+      <!-- ILLUSTRATIVE LOCATION MAP -->
+
+      <svg
+        viewBox="0 0 300 170"
+        role="img"
+        aria-label="AAAM Events service areas: Madurai, Dindigul and Karaikudi"
+      >
+
+        <!-- CONNECTING ROUTE -->
+
+        <path
+          d="M65 40 Q45 105 115 130 Q180 105 245 65"
+          fill="none"
+          stroke="#FFD600"
+          stroke-width="2"
+          stroke-dasharray="5 6"
+          stroke-linecap="round"
+        />
+
+        <!-- DINDIGUL -->
+
+        <circle
+          cx="65"
+          cy="40"
+          r="13"
+          fill="rgba(255,214,0,0.2)"
+        />
+
+        <circle
+          cx="65"
+          cy="40"
+          r="7"
+          fill="#FFD600"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+        <text
+          x="65"
+          y="23"
+          text-anchor="middle"
+          fill="#FFFFFF"
+          font-size="12"
+          font-weight="800"
+        >
+          {{
+            lang.lang() === 'ta'
+              ? 'திண்டுக்கல்'
+              : 'DINDIGUL'
+          }}
+        </text>
+
+        <!-- MADURAI -->
+
+        <circle
+          cx="115"
+          cy="130"
+          r="13"
+          fill="rgba(255,214,0,0.2)"
+        />
+
+        <circle
+          cx="115"
+          cy="130"
+          r="7"
+          fill="#FFD600"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+        <text
+          x="115"
+          y="155"
+          text-anchor="middle"
+          fill="#FFFFFF"
+          font-size="12"
+          font-weight="800"
+        >
+          {{
+            lang.lang() === 'ta'
+              ? 'மதுரை'
+              : 'MADURAI'
+          }}
+        </text>
+
+        <!-- KARAIKUDI -->
+
+        <circle
+          cx="245"
+          cy="65"
+          r="13"
+          fill="rgba(255,214,0,0.2)"
+        />
+
+        <circle
+          cx="245"
+          cy="65"
+          r="7"
+          fill="#FFD600"
+          stroke="#FFFFFF"
+          stroke-width="2"
+        />
+
+        <text
+          x="245"
+          y="47"
+          text-anchor="middle"
+          fill="#FFFFFF"
+          font-size="12"
+          font-weight="800"
+        >
+          {{
+            lang.lang() === 'ta'
+              ? 'காரைக்குடி'
+              : 'KARAIKUDI'
+          }}
+        </text>
+
+      </svg>
+
+    </div>
+
   </section>
+
+
+  <!-- ==========================================
+       MAIN HOMEPAGE CONTENT
+  ========================================== -->
+
   <main id="story">
-    <app-section-renderer [sections]="customSections" />
+
+    <!-- DYNAMIC CMS SECTIONS -->
+
+    <app-section-renderer
+      [sections]="customSections"
+    />
+
+
+    <!-- ==========================================
+         FEATURED EVENTS
+    ========================================== -->
+
     <section class="featured-section" appReveal>
+
       <div class="container">
+
         <div class="heading-row">
+
           <div>
             <span class="eyebrow">AAAM EVENTS</span>
-            <h2>{{lang.ui('featured')}}</h2>
+            <h2>{{ lang.ui('featured') }}</h2>
           </div>
-          <a routerLink="/events" class="button">{{lang.ui('all')}} ↗</a>
-        </div>
-        @if(featured().length){
-        <div class="featured-grid">
-          @for(event of featured();track event._id){<a
-            class="featured-card"
-            [routerLink]="['/events',event.slug]"
-            ><img
-              [src]="event.featuredImageUrl||event.imageUrl||event.heroImageUrl"
-              [alt]="lang.t(event.title)"
-              loading="lazy"
-            />
-            <div class="featured-card-body">
-              <small>EXPLORE</small>
-              <h3>{{lang.t(event.title)}}</h3>
-              <span>↗</span>
-            </div></a
-          >}
-        </div>
-        }@else{
-        <p class="empty">
-          {{lang.lang()==='ta'?'நிகழ்வுகள் விரைவில் சேர்க்கப்படும்':'Featured
-          events will appear here when published in Admin.'}}
-        </p>
-        }
-      </div>
-    </section>
-    <section class="showcase-home section-space" appReveal>
-      <div class="container">
-        <div class="heading-row">
-          <div>
-            <span class="eyebrow">MOMENTS WE'VE CREATED</span>
-            <h2>{{lang.ui('works')}}</h2>
-          </div>
-          <a routerLink="/gallery" class="button outline"
-            >{{lang.ui('gallery')}} ↗</a
+
+          <a
+            routerLink="/events"
+            class="button"
           >
+            {{ lang.ui('all') }} ↗
+          </a>
+
         </div>
-        <app-showcase-gallery [items]="gallery()" />
+
+        @if (featured().length) {
+
+          <div class="featured-grid">
+
+            @for (event of featured(); track event._id) {
+
+              <a
+                class="featured-card"
+                [routerLink]="['/events', event.slug]"
+              >
+
+                <img
+                  [src]="event.featuredImageUrl || event.imageUrl || event.heroImageUrl"
+                  [alt]="lang.t(event.title)"
+                  loading="lazy"
+                />
+
+                <div class="featured-card-body">
+
+                  <small>EXPLORE</small>
+
+                  <h3>{{ lang.t(event.title) }}</h3>
+
+                  <span>↗</span>
+
+                </div>
+
+              </a>
+
+            }
+
+          </div>
+
+        } @else {
+
+          <p class="empty">
+            {{
+              lang.lang() === 'ta'
+                ? 'நிகழ்வுகள் விரைவில் சேர்க்கப்படும்'
+                : 'Featured events will appear here when published in Admin.'
+            }}
+          </p>
+
+        }
+
       </div>
+
     </section>
 
 
-<!-- ==========================================
-     CLIENT EXPERIENCES
-========================================== -->
+    <!-- ==========================================
+         OUR WORKS — COMMON SHOWCASE GALLERY
+    ========================================== -->
 
-<section class="testimonials-home section-space" appReveal>
-  <div class="container">
+    <section
+      class="showcase-home section-space"
+      appReveal
+    >
 
-    <span class="eyebrow">AAAM EXPERIENCES</span>
-    <h2>{{ lang.ui('clients') }}</h2>
+      <div class="container">
 
-    <div class="grid-cards">
+        <div class="heading-row">
 
-      @for (t of testimonials(); track t._id) {
+          <div>
 
-        <article class="review-card">
+            <span class="eyebrow">
+              MOMENTS WE'VE CREATED
+            </span>
 
-          <!-- CUSTOMER MEDIA: PHOTO FIRST, VIDEO NEXT -->
-          @if (t.imageUrl || t.videoUrl) {
+            <h2>{{ lang.ui('works') }}</h2>
 
-            <div class="testimonial-media">
+          </div>
 
-              <div class="testimonial-media-frame">
+          <a
+            routerLink="/gallery"
+            class="button outline"
+          >
+            {{ lang.ui('gallery') }} ↗
+          </a>
 
-                <!-- PHOTO FIRST -->
-                @if (
-                  t.imageUrl &&
-                  (!t.videoUrl || getTestimonialMediaIndex(t) === 0)
-                ) {
+        </div>
 
-                  <a
-                    class="testimonial-photo-link"
-                    [href]="t.imageUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    [attr.aria-label]="'View full photo of ' + t.customerName"
-                  >
-                    <img
-                      [src]="t.imageUrl"
-                      [alt]="t.customerName"
-                      loading="lazy"
-                    />
-                  </a>
+        <app-showcase-gallery
+          [items]="gallery()"
+        />
 
-                } @else if (t.videoUrl) {
+      </div>
 
-                  <!-- VIDEO: ONLY DISPLAY WHEN SELECTED -->
-                  <video
-                    class="testimonial-video"
-                    [src]="t.videoUrl"
-                    controls
-                    playsinline
-                    preload="metadata"
-                    [attr.aria-label]="'Video review by ' + t.customerName"
-                  >
-                    Your browser does not support video playback.
-                  </video>
+    </section>
 
-                }
 
-              </div>
+    <!-- ==========================================
+         CLIENT EXPERIENCES
+    ========================================== -->
 
-              <!-- ARROWS ONLY WHEN BOTH PHOTO AND VIDEO EXIST -->
-              @if (t.imageUrl && t.videoUrl) {
+    <section
+      class="testimonials-home section-space"
+      appReveal
+    >
 
-                <div class="testimonial-media-navigation">
+      <div class="container">
 
-                  <button
-                    type="button"
-                    class="testimonial-media-arrow"
-                    (click)="changeTestimonialMedia(t, -1)"
-                    aria-label="Previous testimonial media"
-                  >
-                    ‹
-                  </button>
+        <span class="eyebrow">
+          AAAM EXPERIENCES
+        </span>
 
-                  <span class="testimonial-media-count">
-                    {{ getTestimonialMediaIndex(t) + 1 }} / 2
-                  </span>
+        <h2>{{ lang.ui('clients') }}</h2>
 
-                  <button
-                    type="button"
-                    class="testimonial-media-arrow"
-                    (click)="changeTestimonialMedia(t, 1)"
-                    aria-label="Next testimonial media"
-                  >
-                    ›
-                  </button>
+        <div class="grid-cards">
+
+          @for (t of testimonials(); track t._id) {
+
+            <article class="review-card">
+
+              <!-- CUSTOMER PHOTO OR VIDEO -->
+
+              @if (t.imageUrl || t.videoUrl) {
+
+                <div class="testimonial-media">
+
+                  <div class="testimonial-media-frame">
+
+                    <!-- CUSTOMER PHOTO -->
+
+                    @if (
+                      t.imageUrl &&
+                      (!t.videoUrl || getTestimonialMediaIndex(t) === 0)
+                    ) {
+
+                      <a
+                        class="testimonial-photo-link"
+                        [href]="t.imageUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        [attr.aria-label]="'View full photo of ' + t.customerName"
+                      >
+
+                        <img
+                          [src]="t.imageUrl"
+                          [alt]="t.customerName"
+                          loading="lazy"
+                        />
+
+                      </a>
+
+                    } @else if (t.videoUrl) {
+
+                      <!-- CUSTOMER VIDEO -->
+
+                      <video
+                        class="testimonial-video"
+                        [src]="t.videoUrl"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        [attr.aria-label]="'Video review by ' + t.customerName"
+                      >
+                        Your browser does not support video playback.
+                      </video>
+
+                    }
+
+                  </div>
+
+
+                  <!-- PHOTO / VIDEO NAVIGATION -->
+
+                  @if (t.imageUrl && t.videoUrl) {
+
+                    <div class="testimonial-media-navigation">
+
+                      <button
+                        type="button"
+                        class="testimonial-media-arrow"
+                        (click)="changeTestimonialMedia(t, -1)"
+                        aria-label="Previous testimonial media"
+                      >
+                        ‹
+                      </button>
+
+                      <span class="testimonial-media-count">
+                        {{ getTestimonialMediaIndex(t) + 1 }} / 2
+                      </span>
+
+                      <button
+                        type="button"
+                        class="testimonial-media-arrow"
+                        (click)="changeTestimonialMedia(t, 1)"
+                        aria-label="Next testimonial media"
+                      >
+                        ›
+                      </button>
+
+                    </div>
+
+                  }
 
                 </div>
 
               }
 
-            </div>
+
+              <!-- CUSTOMER REVIEW -->
+
+              <div class="card-pad">
+
+                <span class="stars">
+                  ★★★★★
+                </span>
+
+                <p class="quote">
+                  “{{ lang.t(t.review) }}”
+                </p>
+
+                <strong>{{ t.customerName }}</strong>
+
+              </div>
+
+            </article>
 
           }
 
-          <!-- CUSTOMER REVIEW -->
-          <div class="card-pad">
+        </div>
 
-            <span class="stars">★★★★★</span>
+      </div>
 
-            <p class="quote">
-              “{{ lang.t(t.review) }}”
-            </p>
+    </section>
 
-            <strong>{{ t.customerName }}</strong>
 
-          </div>
-
-        </article>
-
-      }
-
-    </div>
-
-  </div>
-</section>
-
+    <!-- ==========================================
+         FINAL CALL TO ACTION
+    ========================================== -->
 
     <section class="end-cta" appReveal>
+
       <div class="container">
-        <span class="eyebrow">LET'S CELEBRATE</span>
+
+        <span class="eyebrow">
+          LET'S CELEBRATE
+        </span>
+
         <h2>
-          {{lang.lang()==='ta'?'உங்கள் விழாவை சிறப்பாக மாற்றுவோம்':'Every
-          Occasion Deserves an Extraordinary Story.'}}
+          {{
+            lang.lang() === 'ta'
+              ? 'உங்கள் விழாவை சிறப்பாக மாற்றுவோம்'
+              : 'Every Occasion Deserves an Extraordinary Story.'
+          }}
         </h2>
-        <a class="button" routerLink="/plan-your-event"
-          >{{lang.ui('plan')}} ↗</a
+
+        <a
+          class="button"
+          routerLink="/plan-your-event"
         >
+          {{ lang.ui('plan') }} ↗
+        </a>
+
       </div>
+
     </section>
+
   </main>
+
+
+  <!-- ==========================================
+       SPIN WHEEL
+  ========================================== -->
+
   <app-spin-wheel />
+
 </div>

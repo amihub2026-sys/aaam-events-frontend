@@ -280,3 +280,246 @@
     font-size: 0.78em;
   }
 }
+
+/* ==========================================
+   AAAM EVENTS — RESPONSIVE SCROLL EMOJI
+========================================== */
+
+/* TABLET */
+
+/* TABLET */
+
+@media (min-width: 601px) and (max-width: 992px) {
+  .hero-mini-map {
+    left: 60%;
+    top: 53%;
+    bottom: auto;
+    width: 210px;
+    max-width: 30vw;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero-mini-map {
+    left: auto;
+    right: 12px;
+    top: 48%;
+    bottom: auto;
+
+    width: 135px;
+    max-width: 38vw;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .hero-mini-map {
+    right: 8px;
+    top: 50%;
+
+    width: 115px;
+    max-width: 34vw;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mini-map svg circle {
+    animation: none;
+  }
+}
+
+/* MINI MAP UNDER PLAN YOUR EVENT */
+
+.intro-copy .hero-mini-map {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  transform: none;
+
+  width: 250px;
+  max-width: 100%;
+
+  margin: 18px 0 0 230px;
+}
+
+@media (max-width: 600px) {
+  .intro-copy .hero-mini-map {
+    width: 190px;
+    margin: 15px 0 0 auto;
+  }
+}
+
+/* RESPONSIVE MAP ALIGNMENT */
+
+@media (max-width: 992px) {
+  .intro-copy .hero-mini-map {
+    width: 225px;
+    margin-left: 150px;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-copy .hero-mini-map {
+    width: 195px;
+    max-width: 100%;
+    margin: 18px 0 0 auto;
+  }
+
+  .intro-copy .hero-mini-map-heading span {
+    font-size: 12px;
+  }
+
+  .intro-copy .hero-mini-map-heading strong {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — MOBILE HERO LAYOUT FIX
+   DOES NOT CHANGE DESKTOP DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* Allow content to grow naturally */
+
+  .film-intro {
+    min-height: 100svh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 24px;
+  }
+
+  /* Hero text */
+
+  .intro-copy {
+    width: calc(100% - 30px);
+    max-width: 100%;
+    padding: 145px 0 12px;
+    margin: 0 auto;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(27px, 7vw, 36px);
+    line-height: 1.2;
+  }
+
+  .intro-copy h1 em {
+    font-size: 0.78em;
+  }
+
+  /* Keep buttons clearly visible */
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Mini-map becomes part of mobile layout */
+
+  .film-intro .hero-mini-map,
+  .intro-copy .hero-mini-map {
+    position: relative !important;
+    inset: auto !important;
+
+    display: block;
+
+    width: min(100% - 30px, 300px) !important;
+    max-width: 300px !important;
+
+    margin: 18px auto 0 !important;
+    padding: 14px !important;
+
+    transform: none !important;
+
+    background: rgba(10, 15, 22, 0.78) !important;
+    border: 1px solid #ffd600 !important;
+    border-radius: 16px !important;
+
+    box-shadow: 0 10px 28px rgba(0,0,0,.25);
+    box-sizing: border-box;
+  }
+
+  .hero-mini-map-heading {
+    text-align: center;
+  }
+
+  .hero-mini-map-heading span {
+    color: #ffd600;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .hero-mini-map-heading strong {
+    color: #fff;
+    font-size: 11px;
+  }
+
+  .hero-mini-map svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Emoji below the mini-map */
+
+  .film-intro .scroll-emoji {
+    position: relative !important;
+    inset: auto !important;
+
+    display: flex;
+    align-self: center;
+
+    margin: 20px auto 0;
+    gap: 3px;
+    transform: none;
+  }
+
+  .scroll-emoji-face {
+    font-size: 50px;
+  }
+
+  .scroll-emoji-text {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .scroll-emoji-arrows {
+    font-size: 22px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .intro-copy {
+    padding-top: 135px;
+  }
+
+  .intro-copy h1 {
+    font-size: 27px;
+  }
+
+  .film-intro .hero-mini-map,
+  .intro-copy .hero-mini-map {
+    max-width: 270px !important;
+  }
+}

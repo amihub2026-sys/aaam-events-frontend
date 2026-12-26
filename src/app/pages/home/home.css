@@ -483,3 +483,461 @@
   font-size: 11px;
   letter-spacing: 0.16em;
 }
+
+/* ==========================================
+   AAAM EVENTS — ANIMATED SCROLL EMOJI
+========================================== */
+
+.film-intro {
+  position: relative;
+}
+
+/* EMOJI ON RIGHT SIDE OF HERO */
+
+.scroll-emoji {
+  position: absolute;
+  right: 5%;
+  bottom: 40px;
+  z-index: 8;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* LARGE ANIMATED SMILING FACE */
+
+.scroll-emoji-face {
+  display: block;
+  font-size: 95px;
+  line-height: 1.1;
+
+  transform-origin: center bottom;
+
+  animation: aaam-smile-bounce 2s ease-in-out infinite;
+
+  filter: drop-shadow(
+    0 8px 15px rgba(0, 0, 0, 0.45)
+  );
+}
+
+/* SCROLL TO EXPLORE TEXT */
+
+.scroll-emoji-text {
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  text-align: center;
+  white-space: nowrap;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* ANIMATED YELLOW ARROWS */
+
+.scroll-emoji-arrows {
+  color: #ffd600;
+
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+
+  animation: aaam-scroll-arrows 1.2s ease-in-out infinite;
+}
+
+/* SMILING EMOJI BOUNCE */
+
+@keyframes aaam-smile-bounce {
+
+  0%, 100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(6deg);
+  }
+
+}
+
+/* ARROW ANIMATION */
+
+@keyframes aaam-scroll-arrows {
+
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateY(9px);
+    opacity: 1;
+  }
+
+}
+
+/* HOVER EFFECT */
+
+.scroll-emoji:hover .scroll-emoji-face {
+  animation-play-state: paused;
+  transform: scale(1.08);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-emoji-face,
+  .scroll-emoji-arrows {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — COMPACT HERO MINI-MAP
+========================================== */
+
+.film-intro {
+  position: relative;
+}
+
+/* MINI MAP OVER HERO VIDEO */
+
+
+/* MINI MAP — RIGHT OF PLAN YOUR EVENT BUTTON */
+
+.hero-mini-map {
+  position: absolute;
+
+  left: 52%;
+  top: 50%;
+  bottom: auto;
+  right: auto;
+
+  z-index: 6;
+
+  width: 255px;
+  max-width: 24vw;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  pointer-events: none;
+}
+
+
+/* MAP SVG */
+
+.hero-mini-map svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+
+  filter: drop-shadow(
+    0 3px 7px rgba(0, 0, 0, 0.65)
+  );
+}
+
+/* LOCATION LABELS */
+
+.hero-mini-map svg text {
+  font-family: Manrope, "Noto Sans Tamil", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.65);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+/* LOCATION PIN ANIMATION */
+
+.hero-mini-map svg circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aaam-map-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes aaam-map-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* KEEP SCROLL EMOJI ON OPPOSITE SIDE */
+
+.scroll-emoji {
+  right: 5%;
+  left: auto;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mini-map svg circle {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   MINI MAP — BELOW HERO BUTTONS
+========================================== */
+
+@media (min-width: 993px) {
+
+  .hero-mini-map {
+    position: absolute;
+
+    top: auto;
+    bottom: 55px;
+    left: 50%;
+    right: auto;
+
+    width: 250px;
+    max-width: 25vw;
+
+    padding: 8px;
+
+    transform: translateX(-10%);
+    z-index: 6;
+  }
+}
+
+/* FINAL MINI-MAP ALIGNMENT */
+
+.intro-copy .hero-mini-map {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  transform: none;
+
+  width: 290px;
+  max-width: 100%;
+
+  margin: 18px 0 0 225px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.intro-copy .hero-mini-map-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.intro-copy .hero-mini-map-heading span {
+  color: #FFD600;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.intro-copy .hero-mini-map-heading strong {
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.intro-copy .hero-mini-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================
+   AAAM EVENTS — BOXED SERVICE MINI-MAP
+========================================== */
+
+.intro-copy .hero-mini-map {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+
+  transform: none;
+
+  width: 310px;
+  max-width: 100%;
+
+  margin: 18px 0 0 225px;
+  padding: 16px 18px 12px;
+
+  background: rgba(10, 15, 22, 0.68);
+
+  border: 1px solid rgba(255, 214, 0, 0.65);
+  border-radius: 18px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  pointer-events: none;
+}
+
+/* HEADING */
+
+.intro-copy .hero-mini-map-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.intro-copy .hero-mini-map-heading span {
+  color: #ffd600;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.intro-copy .hero-mini-map-heading strong {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* MAP */
+
+.intro-copy .hero-mini-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.4));
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .intro-copy .hero-mini-map {
+    width: 230px;
+    max-width: 100%;
+
+    margin: 18px 0 0 auto;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .intro-copy .hero-mini-map-heading span {
+    font-size: 12px;
+  }
+
+  .intro-copy .hero-mini-map-heading strong {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   AAAM EVENTS — INDEPENDENT MINI-MAP
+   DOES NOT AFFECT HERO TEXT
+========================================== */
+
+.film-intro > .hero-mini-map {
+  position: absolute;
+  top: auto;
+  left: 42%;
+  right: auto;
+  bottom: 7%;
+
+  z-index: 5;
+
+  width: 290px;
+  max-width: 26vw;
+
+  margin: 0;
+  padding: 12px 14px;
+
+  transform: none;
+
+  background: rgba(10, 15, 22, 0.76);
+  border: 1px solid #ffd600;
+  border-radius: 16px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  backdrop-filter: blur(8px);
+}
+
+.film-intro > .hero-mini-map .hero-mini-map-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.film-intro > .hero-mini-map .hero-mini-map-heading span {
+  color: #ffd600;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.film-intro > .hero-mini-map .hero-mini-map-heading strong {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.film-intro > .hero-mini-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .film-intro > .hero-mini-map {
+    left: auto;
+    right: 12px;
+    bottom: 130px;
+
+    width: 185px;
+    max-width: 52vw;
+    padding: 9px;
+  }
+
+  .film-intro > .hero-mini-map .hero-mini-map-heading span {
+    font-size: 11px;
+  }
+
+  .film-intro > .hero-mini-map .hero-mini-map-heading strong {
+    font-size: 9px;
+  }
+}
