@@ -806,3 +806,110 @@
   border-radius: 0 !important;
   padding: 0 !important;
 }
+
+/* ==========================================
+   AAAM EVENTS — STATS DESIGN 1
+   MINIMAL COUNTERS — DESKTOP
+========================================== */
+
+
+.dynamic-section.section-stats
+.stats-grid.stats-minimal {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
+  gap: 0;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  align-items: stretch;
+}
+
+
+/* Remove individual card backgrounds */
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 170px;
+  padding: 20px 12px;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  transform: none;
+}
+
+/* Vertical separator lines */
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-card:not(:first-child) {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Counter content */
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .section-card-body {
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+}
+
+/* Animated counter number */
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-value {
+  color: #ffffff;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Counter label */
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-label {
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Disable hover movement */
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+/* Individual Stats Counter Background Image */
+
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-card.has-item-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+}
+
+/* Improve counter text visibility on images */
+
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-card.has-item-image .stat-value,
+.dynamic-section.section-stats
+.stats-grid.stats-minimal .stat-card.has-item-image .stat-label {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}

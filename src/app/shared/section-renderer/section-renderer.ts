@@ -1,9 +1,13 @@
 import {
+  AfterViewInit,
   ChangeDetectorRef,
   Component,
   DoCheck,
+  ElementRef,
   Input,
   OnDestroy,
+  QueryList,
+  ViewChildren,
   inject,
   signal,
 } from "@angular/core";
@@ -37,7 +41,8 @@ import { RevealDirective } from "../reveal/reveal.directive";
     "./section-renderer.responsive.css",
   ],
 })
-export class SectionRenderer implements DoCheck, OnDestroy {
+export class SectionRenderer
+  implements DoCheck, AfterViewInit, OnDestroy {
 
   @Input({ required: true })
   sections: PageSection[] = [];
@@ -167,59 +172,85 @@ getSectionVideoUrl(section: PageSection): string {
     );
   }
 
+
   /* ==========================================
-     ANIMATED STATS
+     ANIMATED STATS — START WHEN VISIBLE
   ========================================== */
 
-  readonly statsValues =
-    signal<Record<string, string>>({});
+  @ViewChildren("statsGrid", { read: ElementRef })
+  statsGrids!: QueryList<ElementRef<HTMLElement>>;
+
+  readonly statsValues = signal<Record<string, string>>({});
 
   private statTimers: ReturnType<typeof setInterval>[] = [];
 
+  private statsObserver?: IntersectionObserver;
 
-private lastStatsSignature = "";
+  private statsGridSubscription?: {
+    unsubscribe(): void;
+  };
 
+  private lastStatsSignature = "";
 
-ngDoCheck(): void {
-  const signature = JSON.stringify(
-    this.sections.map((section, sectionIndex) => ({
-      sectionIndex,
-      type: section.type,
-      active: section.active,
-      values:
-        section.type === "stats"
-          ? (section.items || []).map((item) => ({
-              en: item.title?.en || "",
-              ta: item.title?.ta || "",
-            }))
-          : [],
-    }))
-  );
+  private startedStats = new Set<number>();
 
-  if (signature === this.lastStatsSignature) {
-    return;
-  }
-
-  this.lastStatsSignature = signature;
-  this.prepareStats();
-}
-
-
-
-  private prepareStats(): void {
-
-    this.clearStatTimers();
-
-    const initialValues: Record<string, string> = {};
-
-    const counters: Array<{
+  private statsTargets = new Map<
+    number,
+    Array<{
       key: string;
       target: number;
       suffix: string;
-    }> = [];
+    }>
+  >();
+
+  ngDoCheck(): void {
+    const signature = JSON.stringify(
+      this.sections.map((section, sectionIndex) => ({
+        sectionIndex,
+        type: section.type,
+        active: section.active,
+        values:
+          section.type === "stats"
+            ? (section.items || []).map((item) => ({
+                en: item.title?.en || "",
+                ta: item.title?.ta || "",
+              }))
+            : [],
+      }))
+    );
+
+    if (signature === this.lastStatsSignature) {
+      return;
+    }
+
+    this.lastStatsSignature = signature;
+
+    this.prepareStats();
+
+    if (this.statsGrids) {
+      this.observeStatsGrids();
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.observeStatsGrids();
+
+    this.statsGridSubscription =
+      this.statsGrids.changes.subscribe(() => {
+        this.observeStatsGrids();
+      });
+  }
+
+  private prepareStats(): void {
+    this.clearStatTimers();
+
+    this.statsObserver?.disconnect();
+    this.startedStats.clear();
+    this.statsTargets.clear();
+
+    const initialValues: Record<string, string> = {};
 
     this.sections.forEach((section, sectionIndex) => {
-
       if (
         section.type !== "stats" ||
         section.active === false
@@ -227,19 +258,22 @@ ngDoCheck(): void {
         return;
       }
 
-      (section.items || []).forEach((item, itemIndex) => {
+      const counters: Array<{
+        key: string;
+        target: number;
+        suffix: string;
+      }> = [];
 
+      (section.items || []).forEach((item, itemIndex) => {
         const key = `${sectionIndex}-${itemIndex}`;
 
-        const rawTitle = this.language.t(item.title).trim();
+        const rawValue =
+          this.language.t(item.title).trim();
 
-        // Examples: 500+, 1,000+, 10+
-        const match = rawTitle.match(
-          /^([\d,]+)(.*)$/
-        );
+        const match = rawValue.match(/^([\d,]+)(.*)$/);
 
         if (!match) {
-          initialValues[key] = rawTitle;
+          initialValues[key] = rawValue;
           return;
         }
 
@@ -248,88 +282,169 @@ ngDoCheck(): void {
         );
 
         if (!Number.isFinite(target)) {
-          initialValues[key] = rawTitle;
+          initialValues[key] = rawValue;
           return;
         }
 
-        initialValues[key] = `0${match[2]}`;
+        const suffix = match[2];
+
+        initialValues[key] = `0${suffix}`;
 
         counters.push({
           key,
           target,
-          suffix: match[2],
+          suffix,
         });
-
       });
 
+      this.statsTargets.set(sectionIndex, counters);
     });
 
     this.statsValues.set(initialValues);
 
+    // Server-side rendering: display final values.
     if (typeof window === "undefined") {
-      const finalValues = { ...initialValues };
-
-      counters.forEach((counter) => {
-        finalValues[counter.key] =
-          `${counter.target.toLocaleString("en-IN")}${counter.suffix}`;
+      this.statsTargets.forEach((_, sectionIndex) => {
+        this.setFinalStats(sectionIndex);
       });
+    }
+  }
 
-      this.statsValues.set(finalValues);
+  private observeStatsGrids(): void {
+    if (typeof window === "undefined" || !this.statsGrids) {
       return;
     }
 
-    const reduceMotion = window.matchMedia(
+    this.statsObserver?.disconnect();
+
+    if (!("IntersectionObserver" in window)) {
+      this.statsTargets.forEach((_, sectionIndex) => {
+        this.startStats(sectionIndex);
+      });
+      return;
+    }
+
+    this.statsObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          const element = entry.target as HTMLElement;
+
+          const sectionIndex = Number(
+            element.dataset["sectionIndex"]
+          );
+
+          if (!Number.isInteger(sectionIndex)) {
+            return;
+          }
+
+          this.statsObserver?.unobserve(element);
+
+          this.startStats(sectionIndex);
+        });
+      },
+      {
+        threshold: 0.15,
+      }
+    );
+
+    this.statsGrids.forEach((grid) => {
+      const element = grid.nativeElement;
+
+      const sectionIndex = Number(
+        element.dataset["sectionIndex"]
+      );
+
+      if (
+        Number.isInteger(sectionIndex) &&
+        !this.startedStats.has(sectionIndex)
+      ) {
+        this.statsObserver?.observe(element);
+      }
+    });
+  }
+
+  private startStats(sectionIndex: number): void {
+    
+    if (this.startedStats.has(sectionIndex)) {
+      return;
+    }
+
+    const counters = this.statsTargets.get(sectionIndex);
+
+    if (!counters?.length) {
+      return;
+    }
+
+    this.startedStats.add(sectionIndex);
+
+    const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (reduceMotion) {
-      const finalValues = { ...initialValues };
-
-      counters.forEach((counter) => {
-        finalValues[counter.key] =
-          `${counter.target.toLocaleString("en-IN")}${counter.suffix}`;
-      });
-
-      this.statsValues.set(finalValues);
+    if (reducedMotion) {
+      this.setFinalStats(sectionIndex);
       return;
     }
 
-    counters.forEach((counter) => {
+    const duration = 2000;
+    const startTime = performance.now();
 
-      const duration = 1200;
-      const startTime = performance.now();
+    const timer = setInterval(() => {
+      const elapsed = performance.now() - startTime;
 
-   
-const timer = setInterval(() => {
-  const elapsed = performance.now() - startTime;
-  const progress = Math.min(elapsed / duration, 1);
+      const progress = Math.min(
+        elapsed / duration,
+        1
+      );
 
-  const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const easedProgress =
+        1 - Math.pow(1 - progress, 3);
 
-  const currentNumber = Math.round(
-    counter.target * easedProgress
-  );
+      this.statsValues.update((values) => {
+        const updated = { ...values };
 
-  const displayValue =
-    `${currentNumber.toLocaleString("en-IN")}${counter.suffix}`;
+        counters.forEach((counter) => {
+          const number = Math.round(
+            counter.target * easedProgress
+          );
 
-  this.statsValues.update((values) => ({
-    ...values,
-    [counter.key]: displayValue,
-  }));
+          updated[counter.key] =
+            `${number.toLocaleString("en-IN")}${counter.suffix}`;
+        });
 
-  // Ensure Angular checks the updated counter value
-  this.cdr.markForCheck();
+        return updated;
+      });
 
-  if (progress >= 1) {
-    clearInterval(timer);
+      this.cdr.markForCheck();
+
+      if (progress >= 1) {
+        clearInterval(timer);
+      }
+    }, 30);
+
+    this.statTimers.push(timer);
   }
-}, 30);
 
+  private setFinalStats(sectionIndex: number): void {
+    const counters =
+      this.statsTargets.get(sectionIndex) || [];
 
-      this.statTimers.push(timer);
+    this.statsValues.update((values) => {
+      const updated = { ...values };
 
+      counters.forEach((counter) => {
+        updated[counter.key] =
+          `${counter.target.toLocaleString("en-IN")}${counter.suffix}`;
+      });
+
+      return updated;
     });
+
+    this.cdr.markForCheck();
   }
 
   statValue(
@@ -337,7 +452,6 @@ const timer = setInterval(() => {
     itemIndex: number,
     fallback: string
   ): string {
-
     const key = `${sectionIndex}-${itemIndex}`;
 
     return this.statsValues()[key] ?? fallback;
@@ -353,5 +467,7 @@ const timer = setInterval(() => {
 
   ngOnDestroy(): void {
     this.clearStatTimers();
+    this.statsObserver?.disconnect();
+    this.statsGridSubscription?.unsubscribe();
   }
-}
+  }

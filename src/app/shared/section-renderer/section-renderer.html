@@ -258,7 +258,15 @@
             </p>
           </div>
 
-          <div class="section-cards stats-grid">
+          
+
+<div
+  class="section-cards stats-grid stats-minimal"
+  #statsGrid
+  [attr.data-section-index]="sectionIndex"
+>
+
+
 
             @for (
               item of section.items || [];
@@ -266,27 +274,37 @@
               let itemIndex = $index
             ) {
 
-              <article class="section-card stat-card">
+             
+<article
+  class="section-card stat-card"
+  [class.has-item-image]="!!item.imageUrl"
+  [style.background-image]="item.imageUrl ? 'url(' + item.imageUrl + ')' : null"
+>
 
-                <div class="section-card-body">
+  <div class="section-card-body">
 
-                  <div class="stat-value">
-                    {{
-                      statValue(
-                        sectionIndex,
-                        itemIndex,
-                        language.t(item.title)
-                      )
-                    }}
-                  </div>
+ 
 
-                  <p class="stat-label">
-                    {{ language.t(item.body) }}
-                  </p>
+    <!-- Existing animated counter: unchanged -->
+    <div class="stat-value">
+      {{
+        statValue(
+          sectionIndex,
+          itemIndex,
+          language.t(item.title)
+        )
+      }}
+    </div>
 
-                </div>
+    <!-- Existing bilingual label -->
+    <p class="stat-label">
+      {{ language.t(item.body) }}
+    </p>
 
-              </article>
+  </div>
+
+</article>
+
 
             }
 

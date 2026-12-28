@@ -152,3 +152,64 @@
     padding: 14px;
   }
 }
+
+/* ==========================================
+   AAAM EVENTS — STATS DESIGN 1
+   MINIMAL COUNTERS — RESPONSIVE
+========================================== */
+
+/* TABLET — TWO COLUMNS */
+
+@media (max-width: 900px) {
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal .stat-card:nth-child(odd) {
+    border-left: none;
+  }
+
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal .stat-value {
+    font-size: clamp(2.3rem, 6vw, 3.8rem);
+  }
+}
+
+/* MOBILE — TWO COLUMNS */
+
+@media (max-width: 600px) {
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    row-gap: 16px;
+  }
+
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal .stat-card {
+    min-height: 125px;
+    padding: 14px 6px;
+  }
+
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal .section-card-body {
+    padding: 8px 4px;
+  }
+
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal .stat-value {
+    font-size: clamp(2rem, 8vw, 3rem);
+    letter-spacing: -1px;
+  }
+
+  .dynamic-section.section-stats
+  .stats-grid.stats-minimal .stat-label {
+    margin-top: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+}

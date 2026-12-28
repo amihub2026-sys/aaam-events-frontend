@@ -471,6 +471,9 @@
           s.type === 'faq'
         ) {
 
+
+
+
           <h3 class="admin-section-title">
             Section Items
           </h3>
@@ -506,12 +509,11 @@
 
               </div>
 
-              <app-media-uploader
-                label="Item Image"
-                [url]="item.imageUrl || ''"
-                (urlChange)="item.imageUrl = $event"
-              />
-
+<app-media-uploader
+  label="Item Image"
+  [url]="item.imageUrl || ''"
+  (urlChange)="item.imageUrl = $event"
+/>
 <!-- ======================================
      INDIVIDUAL CARD / SERVICE BUTTON
 ====================================== -->
