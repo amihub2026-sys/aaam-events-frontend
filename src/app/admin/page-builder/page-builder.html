@@ -335,12 +335,16 @@
           <label class="form-field">
             Background Type
 
-            <select [(ngModel)]="s.background!.type">
-              <option value="none">Transparent</option>
-              <option value="image">Image</option>
-              <option value="video">Video</option>
-              <option value="color">Color</option>
-            </select>
+           <select [(ngModel)]="s.background!.type">
+  <option value="none">Transparent</option>
+  <option value="image">Image</option>
+
+  @if (s.type !== 'video') {
+    <option value="video">Video</option>
+  }
+
+  <option value="color">Color</option>
+</select>
           </label>
 
 
@@ -485,17 +489,36 @@
           ) {
 
             <div class="builder-item">
-              <div class="form-grid">
+             <div
+  class="form-grid"
+  [class.stats-item-fields]="s.type === 'stats'"
+>
 
-                <label class="form-field">
-                  {{ s.type === 'stats' ? 'Counter Value · English' : s.type === 'faq' ? 'Question · English' : 'Item Title · English' }}
-                  <input [(ngModel)]="item.title.en" />
-                </label>
+              @if (s.type === 'stats') {
 
-                <label class="form-field">
-                  {{ s.type === 'stats' ? 'Counter Value · தமிழ்' : s.type === 'faq' ? 'Question · தமிழ்' : 'Item Title · தமிழ்' }}
-                  <input [(ngModel)]="item.title.ta" />
-                </label>
+  <label class="form-field">
+    Counter Value
+
+    <input
+      [ngModel]="item.title.en"
+      (ngModelChange)="item.title.en = $event; item.title.ta = $event"
+      placeholder="100+"
+    />
+  </label>
+
+} @else {
+
+  <label class="form-field">
+    {{ s.type === 'faq' ? 'Question · English' : 'Item Title · English' }}
+    <input [(ngModel)]="item.title.en" />
+  </label>
+
+  <label class="form-field">
+    {{ s.type === 'faq' ? 'Question · தமிழ்' : 'Item Title · தமிழ்' }}
+    <input [(ngModel)]="item.title.ta" />
+  </label>
+
+}
 
                 <label class="form-field">
                   {{ s.type === 'stats' ? 'Counter Label · English' : s.type === 'faq' ? 'Answer · English' : 'Details · English' }}
@@ -509,11 +532,13 @@
 
               </div>
 
-<app-media-uploader
-  label="Item Image"
-  [url]="item.imageUrl || ''"
-  (urlChange)="item.imageUrl = $event"
-/>
+@if (s.type !== 'faq') {
+  <app-media-uploader
+    label="Item Image"
+    [url]="item.imageUrl || ''"
+    (urlChange)="item.imageUrl = $event"
+  />
+}
 <!-- ======================================
      INDIVIDUAL CARD / SERVICE BUTTON
 ====================================== -->
