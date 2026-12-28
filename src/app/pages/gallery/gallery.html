@@ -1,101 +1,341 @@
-<section class="top">
 
-  <span>
-    AAAM EVENT GALLERY
-  </span>
+<!-- ==========================================
+     AAAM EVENTS — PREMIUM GALLERY PAGE
+========================================== -->
 
-  <h1>
-    Moments speak<br>
-    louder than words.
-  </h1>
+<section class="gallery-hero">
+  <div class="gallery-hero-content">
 
+    <span class="gallery-eyebrow">
+      AAAM EVENT EXPERIENCES
+    </span>
+
+    <h1>
+      Moments Worth
+      <span>Remembering.</span>
+    </h1>
+
+    <p>
+      Explore the celebrations, beautiful decorations,
+      and unforgettable experiences created by AAAM EVENTS.
+    </p>
+
+    <div class="gallery-hero-meta">
+      <span>✦ REAL CELEBRATIONS</span>
+      <span>✦ BEAUTIFUL MEMORIES</span>
+      <span>✦ CREATIVE EVENTS</span>
+    </div>
+
+  </div>
+
+  <div class="gallery-hero-decoration"
+       aria-hidden="true">
+    ✦
+  </div>
 </section>
 
 
 <section class="gallery-page">
 
-  <div class="filters">
+  <!-- PAGE INTRO -->
+
+  <div class="gallery-intro">
+    <div>
+      <span class="gallery-small-title">
+        OUR PORTFOLIO
+      </span>
+
+      <h2>
+        Explore Our <span>Gallery</span>
+      </h2>
+
+      <p>
+        Every picture tells a story.
+        Discover our favorite event moments.
+      </p>
+    </div>
+
+    <div class="gallery-count">
+      <strong>{{ filtered.length }}</strong>
+      <span>
+        {{ filtered.length === 1 ? 'Moment' : 'Moments' }}
+      </span>
+    </div>
+  </div>
+
+
+  <!-- SEARCH AND VIEW OPTIONS -->
+
+  <div class="gallery-toolbar">
+
+    <div class="gallery-search">
+      <span aria-hidden="true">⌕</span>
+
+      <input
+        type="search"
+        placeholder="Search events, celebrations..."
+        aria-label="Search gallery"
+        [value]="searchQuery"
+        (input)="search($any($event.target).value)"
+      />
+
+      @if (searchQuery) {
+        <button
+          type="button"
+          class="clear-search"
+          aria-label="Clear search"
+          (click)="search('')">
+          ×
+        </button>
+      }
+    </div>
+
+    <div class="gallery-view-options">
+
+      <button
+        type="button"
+        [class.active]="layout === 'grid'"
+        (click)="setLayout('grid')"
+        aria-label="Grid layout"
+        [attr.aria-pressed]="layout === 'grid'"
+      >
+        ▦
+      </button>
+
+      <button
+        type="button"
+        [class.active]="layout === 'masonry'"
+        (click)="setLayout('masonry')"
+        aria-label="Masonry layout"
+        [attr.aria-pressed]="layout === 'masonry'"
+      >
+        ▥
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- CATEGORY FILTERS -->
+
+  <div class="gallery-filters">
 
     @for (f of filters; track f) {
 
       <button
         type="button"
         [class.active]="filter === f"
+        [attr.aria-pressed]="filter === f"
         (click)="apply(f)"
       >
-
-        {{ f.replaceAll('-', ' ') }}
-
+        {{ categoryLabel(f) }}
       </button>
 
     }
 
   </div>
 
+
+  <!-- LOADING -->
 
   @if (loading) {
 
-    <p>
-      Loading gallery...
-    </p>
+    <div class="gallery-loading" role="status">
+      <div class="gallery-spinner"></div>
+      <p>Loading beautiful moments...</p>
+    </div>
 
   }
 
 
-  @if (errorMessage) {
+  <!-- ERROR -->
 
-    <p>
-      {{ errorMessage }}
-    </p>
+  @if (errorMessage && !loading) {
+
+    <div class="gallery-empty" role="alert">
+      <div class="empty-symbol">!</div>
+      <h3>Unable to Load Gallery</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button type="button" (click)="loadGallery()">
+        Try Again
+      </button>
+    </div>
 
   }
 
 
-  <div class="grid">
+  <!-- GALLERY IMAGES -->
 
-    @for (p of filtered; track p._id) {
+  @if (!loading && !errorMessage && filtered.length > 0) {
 
-      <button
-        type="button"
-        (click)="selected = p"
-      >
+    <div
+      class="gallery-grid"
+      [class.masonry-layout]="layout === 'masonry'"
+    >
 
-        <img
-          [src]="p.imageUrl"
-          [alt]="p.altText || p.title"
+      @for (p of visiblePhotos; track p._id || $index) {
+
+        <button
+          type="button"
+          class="gallery-card"
+          (click)="openPhoto(p)"
+          [attr.aria-label]="'View ' + (p.title || 'gallery image')"
         >
 
-        <span>
-          {{ p.title }}
-        </span>
+          <img
+            [src]="p.imageUrl"
+            [alt]="p.altText || p.title || 'AAAM event'"
+            loading="lazy"
+          />
 
-      </button>
+          <div class="gallery-card-overlay">
+
+            <span class="gallery-card-category">
+              {{ categoryLabel(p.eventType || p.section || 'Event') }}
+            </span>
+
+            <div class="gallery-card-bottom">
+              <h3>{{ p.title }}</h3>
+
+              <span class="gallery-open-icon"
+                    aria-hidden="true">
+                ↗
+              </span>
+            </div>
+
+          </div>
+
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- LOAD MORE -->
+
+    @if (visiblePhotos.length < filtered.length) {
+
+      <div class="gallery-load-more">
+
+        <p>
+          Showing {{ visiblePhotos.length }}
+          of {{ filtered.length }} moments
+        </p>
+
+        <button
+          type="button"
+          (click)="loadMore()"
+        >
+          Load More Moments
+          <span aria-hidden="true">↓</span>
+        </button>
+
+      </div>
 
     }
 
-  </div>
+  }
+
+
+  <!-- EMPTY SEARCH RESULTS -->
+
+  @if (!loading && !errorMessage && filtered.length === 0) {
+
+    <div class="gallery-empty">
+
+      <div class="empty-symbol">⌕</div>
+
+      <h3>No Moments Found</h3>
+
+      <p>
+        Try another keyword or explore all categories.
+      </p>
+
+      <button type="button" (click)="resetFilters()">
+        View All Photos
+      </button>
+
+    </div>
+
+  }
 
 </section>
 
 
+<!-- ==========================================
+     FULL SCREEN IMAGE LIGHTBOX
+========================================== -->
+
 @if (selected) {
 
   <div
-    class="lightbox"
-    (click)="selected = null"
+    class="gallery-lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="selected.title || 'Gallery photo viewer'"
+    (click)="closePhoto()"
   >
 
-    <img
-      [src]="selected.imageUrl"
-      [alt]="selected.altText || selected.title"
-    >
+    <div class="lightbox-top">
+
+      <div class="lightbox-brand">
+        <strong>AAAM EVENTS</strong>
+        <span>{{ selected.title }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="lightbox-close"
+        (click)="closePhoto()"
+        aria-label="Close gallery"
+      >
+        ×
+      </button>
+
+    </div>
+
 
     <button
       type="button"
-      aria-label="Close"
+      class="lightbox-arrow prev"
+      aria-label="Previous image"
+      (click)="$event.stopPropagation(); previousPhoto()"
     >
-      ×
+      ‹
     </button>
+
+
+    <div class="lightbox-image-wrap"
+         (click)="$event.stopPropagation()">
+
+      <img
+        [src]="selected.imageUrl"
+        [alt]="selected.altText || selected.title || 'Event photo'"
+      />
+
+    </div>
+
+
+    <button
+      type="button"
+      class="lightbox-arrow next"
+      aria-label="Next image"
+      (click)="$event.stopPropagation(); nextPhoto()"
+    >
+      ›
+    </button>
+
+
+    <div class="lightbox-footer">
+      <span>{{ selected.title }}</span>
+
+      <span>
+        {{ selectedIndex + 1 }} / {{ filtered.length }}
+      </span>
+    </div>
 
   </div>
 

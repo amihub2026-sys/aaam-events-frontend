@@ -4,7 +4,7 @@ import { DynamicPage } from "./pages/dynamic-page/dynamic-page";
 import { EventsList } from "./pages/events-list/events-list";
 import { EventDetail } from "./pages/event-detail/event-detail";
 import { CategoryDetail } from "./pages/category-detail/category-detail";
-import { MediaPage } from "./pages/media-page/media-page";
+import { Gallery } from "./pages/gallery/gallery";
 import { PackagesPage } from "./pages/packages-page/packages-page";
 import { PlanEvent } from "./pages/plan-event/plan-event";
 import { AdminLogin } from "./admin/login/admin-login";
@@ -27,7 +27,7 @@ export const routes: Routes = [
   { path: "events", component: EventsList, title: "Events | AAAM EVENTS" },
   { path: "events/:slug/category/:nodeSlug", component: CategoryDetail },
   { path: "events/:slug", component: EventDetail },
-  { path: "gallery", component: MediaPage },
+ { path: "gallery", component: Gallery },
   { path: "packages", component: PackagesPage },
   { path: "plan-your-event", component: PlanEvent },
   { path: "contact", component: DynamicPage, data: { pageKey: "contact" } },
